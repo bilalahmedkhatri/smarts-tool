@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# SmartTools - High Traffic Financial Calculators
 
-# Run and deploy your AI Studio app
+SmartTools is a suite of premium, SEO-optimized financial calculators designed for high performance and user engagement. Built with Next.js 15, Tailwind CSS, and a modular architecture.
 
-This contains everything you need to run your app locally.
+## 🚀 Features
+- **Mortgage Calculator**: Advanced breakdown of monthly payments, taxes, insurance, and amortization schedules.
+- **Salary Tax Calculator (2025)**: Accurate US federal and state income tax estimates including FICA and net pay breakdowns.
+- **Modern UI**: Clean, professional aesthetics with responsive design and interactive charts.
+- **SEO Ready**: Semantic HTML, meta tags, and educational content for search engine ranking.
 
-View your app in AI Studio: https://ai.studio/apps/634cc0dd-4c3e-429a-a016-62f6d672760d
+## 📂 Project Structure
+- `/app`: Next.js App Router (pages and layouts)
+- `/components`: Reusable UI components (`/common` for base elements)
+- `/sections`: Page-level logic split into modular sections (e.g., `mortgage`, `salary-tax`)
+- `/hooks`: Custom React hooks for business logic and state management
+- `/lib`: Pure utility functions and calculation engines
 
-## Run Locally
+## 🛠️ Getting Started
 
-**Prerequisites:**  Node.js
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
+2. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+3. **Open the app:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 📈 Roadmap
+- [x] Mortgage Calculator
+- [x] Salary Tax Calculator
+- [ ] BMI Calculator
+- [ ] Loan Comparison Tool
+- [ ] Investment Growth Calculator
+
+---
+*Created by Bilal Ahmed Khatri*
