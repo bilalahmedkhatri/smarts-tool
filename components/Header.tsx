@@ -15,8 +15,9 @@ export default function Header() {
       <nav className="hidden md:flex gap-6 text-sm font-bold text-slate-600 uppercase tracking-wider">
         <Link href="/" className="hover:text-blue-600 transition-colors">Mortgage</Link>
         <Link href="/salary-tax" className="hover:text-blue-600 transition-colors">Salary Tax</Link>
-        <a href="#" className="hover:text-blue-600 transition-colors">BMI</a>
-        <a href="#" className="hover:text-blue-600 transition-colors">Loan</a>
+        <Link href="/bmi" className="hover:text-blue-600 transition-colors">BMI</Link>
+        <Link href="/investment" className="hover:text-blue-600 transition-colors">Investment</Link>
+        <Link href="/loan-comparison" className="hover:text-blue-600 transition-colors">Loan-Comparison</Link>
       </nav>
       <div className="flex gap-2">
         <button className="bg-slate-900 text-white px-4 py-2 rounded font-bold text-xs uppercase tracking-widest hover:bg-slate-800 transition-all shadow-sm hidden sm:block">

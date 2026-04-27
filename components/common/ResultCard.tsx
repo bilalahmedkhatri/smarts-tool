@@ -1,26 +1,44 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 
 interface ResultCardProps {
   label: string;
   value: string;
   subtitle?: string;
   highlight?: boolean;
+  icon?: ReactNode;
+  trend?: {
+    value: string;
+    isPositive?: boolean;
+  };
 }
 
-export default function ResultCard({ label, value, subtitle, highlight }: ResultCardProps) {
+export default function ResultCard({ label, value, subtitle, highlight, icon, trend }: ResultCardProps) {
   return (
-    <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between h-full transition-all hover:border-blue-200">
+    <div className={`group bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between h-full transition-all hover:border-blue-200 hover:shadow-md ${highlight ? 'ring-2 ring-blue-100 border-blue-200' : ''}`}>
+      <div className="flex justify-between items-start mb-4">
+        <div className="bg-slate-50 p-2.5 rounded-xl group-hover:bg-blue-50 transition-colors">
+          {icon || <div className="w-5 h-5 bg-slate-200 rounded-full animate-pulse" />}
+        </div>
+        {trend && (
+          <span className={`text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-tighter ${
+            trend.isPositive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+          }`}>
+            {trend.value}
+          </span>
+        )}
+      </div>
+      
       <div>
         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 truncate">{label}</p>
-        <h3 className={`text-3xl lg:text-4xl font-black tracking-tight ${highlight ? 'text-blue-600' : 'text-slate-800'}`}>
+        <h3 className={`text-2xl lg:text-3xl font-black tracking-tight ${highlight ? 'text-blue-600' : 'text-slate-900'}`}>
           {value}
         </h3>
+        {subtitle && (
+          <p className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wide">
+            {subtitle}
+          </p>
+        )}
       </div>
-      {subtitle && (
-        <p className={`text-xs font-bold mt-4 tracking-wide uppercase ${highlight ? 'text-emerald-600' : 'text-slate-400'}`}>
-          {subtitle}
-        </p>
-      )}
     </div>
   );
 }
