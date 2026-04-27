@@ -29,7 +29,10 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-  }
+  },
+  verification: {
+    google: 'pXPMtvKec159OY5_wptGEzit49xu-ppD6Qhynq0RvFQ',
+  },
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
