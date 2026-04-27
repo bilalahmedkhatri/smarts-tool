@@ -1,0 +1,46 @@
+{
+  "title": "Comprehensive Guide to US Income Tax (2025)",
+  "introduction": "Navigating the complexities of the US tax system can be challenging. Our calculator is designed to provide you with a clear, detailed estimate of your take-home pay by accounting for federal tax brackets, state-specific regulations, and mandatory insurance contributions. Understanding where your money goes is the first step toward effective financial planning and wealth management.",
+  "educationalSections": [
+    {
+      "title": "The Progressive Federal Tax System",
+      "content": "The United States employs a progressive tax system, meaning your tax rate increases as your income reaches higher thresholds. For 2025, there are seven federal tax brackets: 10%, 12%, 22%, 24%, 32%, 35%, and 37%. It is important to note that you only pay the higher rate on the portion of your income that falls within that specific bracket, not your entire salary. This is why your 'effective tax rate' is always lower than your top marginal bracket."
+    },
+    {
+      "title": "Understanding FICA Contributions",
+      "content": "FICA stands for the Federal Insurance Contributions Act. It is a mandatory payroll tax that funds Social Security and Medicare. For 2025, the Social Security tax rate is 6.2% on earnings up to the wage base limit of $176,100. The Medicare tax rate is 1.45% on all earnings, with an additional 0.9% tax for high-income earners. These contributions are essential for your future retirement benefits and healthcare coverage."
+    },
+    {
+      "title": "Standard vs. Itemized Deductions",
+      "content": "Before federal taxes are applied, you can reduce your taxable income using deductions. Most taxpayers choose the Standard Deduction, which has been adjusted for inflation in 2025 to $15,000 for single filers and $30,000 for married couples filing jointly. If you have significant expenses like mortgage interest, charitable donations, or high medical bills, you might benefit more from itemizing your deductions instead."
+    },
+    {
+      "title": "State and Local Income Taxes",
+      "content": "In addition to federal taxes, most residents must pay state income taxes. Some states, like California or New York, have progressive brackets similar to the federal level. Others, like Pennsylvania, use a flat tax rate. Nine states currently have no state income tax at all, which can significantly increase your take-home pay. Local taxes (city or county) may also apply depending on your specific residence."
+    }
+  ],
+  "proTips": [
+    {
+      "tag": "Retirement",
+      "text": "Contributing to a traditional 401(k) or IRA reduces your taxable income dollar-for-dollar, potentially dropping you into a lower tax bracket while building your future wealth."
+    },
+    {
+      "tag": "Withholding",
+      "text": "If you consistently receive a large tax refund, you are essentially giving the government an interest-free loan. Consider adjusting your W-4 form to increase your monthly take-home pay instead."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between Gross and Net Pay?",
+      "answer": "Gross pay is the total amount you earn before any deductions or taxes. Net pay, often called 'take-home pay,' is the amount remaining after federal, state, and FICA taxes have been withheld, along with any voluntary deductions like health insurance or retirement contributions."
+    },
+    {
+      "question": "How are bonuses taxed differently?",
+      "answer": "Technically, bonuses are taxed at the same marginal rate as your regular income. However, they are often 'withheld' at a flat supplemental rate (usually 22%), which might lead to a discrepancy between your withholding and your actual tax liability at the end of the year."
+    },
+    {
+      "question": "Does my filing status really matter?",
+      "answer": "Yes, significantly. Filing as 'Married Filing Jointly' typically provides wider tax brackets and a much higher standard deduction compared to filing as 'Single,' which often results in lower overall tax liability for households with two earners or one primary earner."
+    }
+  ]
+}
