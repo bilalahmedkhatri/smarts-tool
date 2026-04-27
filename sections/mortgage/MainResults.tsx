@@ -50,7 +50,7 @@ export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
         {/* Payment Breakdown List */}
         <div className="bg-white p-6 lg:p-8 rounded-2xl border border-slate-200 flex flex-col gap-4 shadow-sm h-full justify-center">
           <h4 className="font-bold text-slate-800 border-b border-slate-100 pb-3 mb-2">Payment Breakdown</h4>
-          
+
           {pieData.map((item, index) => (
             <div key={index} className="flex justify-between items-center text-sm font-medium">
               <div className="flex items-center gap-3 text-slate-700">
@@ -62,7 +62,7 @@ export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
               </span>
             </div>
           ))}
-          
+
           <div className="mt-4 pt-5 border-t border-slate-100 flex justify-between items-center">
             <span className="text-lg font-black text-slate-900 tracking-tight">Monthly Total</span>
             <span className="text-xl font-black text-blue-600">{formatCurrency(outputs.totalMonthlyPayment)}</span>
@@ -90,7 +90,7 @@ export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip 
+                  <Tooltip
                     formatter={(value: any) => formatCurrency(Number(value))}
                     contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', fontWeight: 500 }}
                   />
@@ -105,16 +105,16 @@ export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
             </div>
             <p className="mt-8 text-[10px] font-bold text-slate-400 tracking-widest uppercase">Cost Distribution</p>
           </div>
-        
+
           {/* Call to action card */}
           <div className="bg-blue-600 p-6 sm:p-8 rounded-2xl text-white relative overflow-hidden shadow-lg border border-blue-500/50">
-             <div className="absolute -right-4 -bottom-4 w-32 h-32 bg-white/20 rounded-full blur-3xl pointer-events-none"></div>
-             <div className="absolute -left-10 top-0 w-32 h-32 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
-             <h5 className="font-extrabold text-xl leading-tight mb-2 tracking-tight relative z-10">Ready to lock in a rate?</h5>
-             <p className="text-sm text-blue-100/90 mb-5 relative z-10 font-medium leading-relaxed max-w-[90%]">Lenders are competing for your business. Get your personalized quotes in 2 minutes.</p>
-             <button className="bg-white text-blue-600 px-6 py-2.5 rounded shadow-lg shadow-blue-900/20 hover:bg-slate-50 transition-colors relative z-10 w-full sm:w-auto font-bold text-sm tracking-wide">
-               See My Rates &rarr;
-             </button>
+            <div className="absolute -right-4 -bottom-4 w-32 h-32 bg-white/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute -left-10 top-0 w-32 h-32 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
+            <h5 className="font-extrabold text-xl leading-tight mb-2 tracking-tight relative z-10">Ready to lock in a rate?</h5>
+            <p className="text-sm text-blue-100/90 mb-5 relative z-10 font-medium leading-relaxed max-w-[90%]">Lenders are competing for your business. Get your personalized quotes in 2 minutes.</p>
+            <button className="bg-white text-blue-600 px-6 py-2.5 rounded shadow-lg shadow-blue-900/20 hover:bg-slate-50 transition-colors relative z-10 w-full sm:w-auto font-bold text-sm tracking-wide">
+              See My Rates &rarr;
+            </button>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { DollarSign, Landmark } from 'lucide-react';
 import CalculatorInput from '@/components/common/CalculatorInput';
 
 interface TaxSidebarProps {
@@ -44,24 +45,29 @@ export default function TaxSidebar({
           label="Gross Annual Salary"
           value={grossSalary}
           onChange={onGrossSalaryChange}
-          icon="$"
+          icon={<DollarSign className="w-4 h-4" />}
+          suffix="$"
         />
 
-        <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Filing Status</label>
-          <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-2">
+          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block px-1">Filing Status</label>
+          <div className="flex bg-slate-100 p-1 rounded-xl">
             <button
               onClick={() => onFilingStatusChange('single')}
-              className={`py-2 px-3 text-xs font-bold rounded border transition-all ${
-                filingStatus === 'single' ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300'
+              className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                filingStatus === 'single'
+                  ? 'bg-white text-blue-600 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-700'
               }`}
             >
               Single
             </button>
             <button
               onClick={() => onFilingStatusChange('married')}
-              className={`py-2 px-3 text-xs font-bold rounded border transition-all ${
-                filingStatus === 'married' ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300'
+              className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                filingStatus === 'married'
+                  ? 'bg-white text-blue-600 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-700'
               }`}
             >
               Married
@@ -69,25 +75,31 @@ export default function TaxSidebar({
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">State</label>
-          <select
-            value={state}
-            onChange={(e) => onStateChange(e.target.value)}
-            title="Select State"
-            className="w-full px-3 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none font-medium text-slate-900 text-sm"
-          >
-            {states.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
+        <div className="space-y-2">
+          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block px-1">State</label>
+          <div className="relative">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+              <Landmark className="w-4 h-4" />
+            </span>
+            <select
+              value={state}
+              onChange={(e) => onStateChange(e.target.value)}
+              title="Select State"
+              className="w-full pl-11 pr-4 h-11 bg-slate-50 border-2 border-slate-100 rounded-xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 hover:border-slate-200 outline-none font-bold text-slate-800 transition-all appearance-none"
+            >
+              {states.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <CalculatorInput
           label="Pre-Tax Deductions (401k, etc.)"
           value={preTaxDeductions}
           onChange={onPreTaxDeductionsChange}
-          icon="$"
+          icon={<DollarSign className="w-4 h-4" />}
+          suffix="$"
           helpText="Annual total deductions"
         />
       </div>

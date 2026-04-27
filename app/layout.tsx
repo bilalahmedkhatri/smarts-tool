@@ -3,6 +3,8 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SettingsPanel from '@/components/SettingsPanel';
+import { SettingsProvider } from '@/context/SettingsContext';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -11,15 +13,15 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Free Mortgage Calculator | Calculate Monthly Payments',
-    template: '%s | Mortgage Master'
+    default: 'SmartTools — Free Online Calculators',
+    template: '%s | SmartTools'
   },
-  description: 'Easily calculate your monthly mortgage payment including principal, interest, taxes, and insurance. See your amortization schedule instantly.',
+  description: 'Free online calculators for mortgage, salary tax, BMI, investments, and loan comparisons. Fast, accurate, and easy to use.',
   openGraph: {
-    title: 'Free Mortgage Calculator',
-    description: 'Calculate your true monthly mortgage payment costs in seconds.',
-    url: 'https://mortgage-master.vercel.app',
-    siteName: 'Mortgage Master',
+    title: 'SmartTools — Free Online Calculators',
+    description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
+    url: 'https://smarts-tool.vercel.app',
+    siteName: 'SmartTools',
     locale: 'en_US',
     type: 'website',
   },
@@ -33,9 +35,12 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="bg-slate-50 text-slate-900 font-sans flex flex-col min-h-screen" suppressHydrationWarning>
-        <Header />
-        {children}
-        <Footer />
+        <SettingsProvider>
+          <Header />
+          {children}
+          <Footer />
+          <SettingsPanel />
+        </SettingsProvider>
       </body>
     </html>
   );

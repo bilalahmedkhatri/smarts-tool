@@ -6,33 +6,45 @@ import ResultCard from '../../components/common/ResultCard';
 import SectionHeader from '../../components/common/SectionHeader';
 import { TrendingUp, Coins, BarChart3 } from 'lucide-react';
 
-// Dynamically import Recharts to avoid SSR issues
-const AreaChart = dynamic(() => import('recharts').then(mod => mod.AreaChart), { ssr: false });
-const Area = dynamic(() => import('recharts').then(mod => mod.Area), { ssr: false });
-const XAxis = dynamic(() => import('recharts').then(mod => mod.XAxis), { ssr: false });
-const YAxis = dynamic(() => import('recharts').then(mod => mod.YAxis), { ssr: false });
-const CartesianGrid = dynamic(() => import('recharts').then(mod => mod.CartesianGrid), { ssr: false });
-const Tooltip = dynamic(() => import('recharts').then(mod => mod.Tooltip), { ssr: false });
-const ResponsiveContainer = dynamic(() => import('recharts').then(mod => mod.ResponsiveContainer), { ssr: false });
+// Single dynamic boundary for the entire chart to avoid SSR issues
+const InvestmentChart = dynamic(() => import('./InvestmentChart'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[350px] flex items-center justify-center">
+      <div className="flex gap-1 items-end h-16">
+        {[40, 60, 45, 80, 55, 90, 70].map((h, i) => (
+          <div
+            key={i}
+            className="w-5 bg-indigo-200 rounded-t animate-pulse"
+            style={{ height: `${h}%` }}
+          />
+        ))}
+      </div>
+    </div>
+  ),
+});
 
 interface InvestmentResultsProps {
   results: IResults;
 }
 
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
-};
+const formatCurrency = (value: number) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
 
 export function InvestmentResults({ results }: InvestmentResultsProps) {
+  const growthMultiple = results.totalContributions > 0
+    ? (results.endBalance / results.totalContributions).toFixed(1)
+    : '0';
+
+  const interestPercent = results.endBalance > 0
+    ? Math.round((results.totalInterest / results.endBalance) * 100)
+    : 0;
+
   return (
     <div className="flex flex-col gap-6 sm:gap-8">
       <SectionHeader
         title="Wealth Projection"
-        description="See how your money grows over time with compound interest."
+        description="See how your money grows over time through the power of compound interest."
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -41,7 +53,8 @@ export function InvestmentResults({ results }: InvestmentResultsProps) {
           value={formatCurrency(results.endBalance)}
           subtitle="Estimated total"
           icon={<TrendingUp className="w-5 h-5 text-indigo-600" />}
-          trend={{ value: "Target", isPositive: true }}
+          trend={{ value: `${growthMultiple}x growth`, isPositive: true }}
+          highlight
         />
         <ResultCard
           label="Total Contributions"
@@ -50,73 +63,28 @@ export function InvestmentResults({ results }: InvestmentResultsProps) {
           icon={<Coins className="w-5 h-5 text-amber-600" />}
         />
         <ResultCard
-          label="Total Interest"
+          label="Interest Earned"
           value={formatCurrency(results.totalInterest)}
           subtitle="Growth from returns"
           icon={<BarChart3 className="w-5 h-5 text-emerald-600" />}
-          trend={{ value: `${Math.round((results.totalInterest / results.endBalance) * 100)}% of total`, isPositive: true }}
+          trend={{ value: `${interestPercent}% of total`, isPositive: true }}
         />
       </div>
 
       <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-        <h3 className="text-sm font-bold text-slate-800 mb-6 uppercase tracking-wider">Growth Over Time</h3>
-        <div className="h-[350px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={results.yearlyBreakdown}>
-              <defs>
-                <linearGradient id="colorBalance" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.1}/>
-                  <stop offset="95%" stopColor="#4f46e5" stopOpacity={0}/>
-                </linearGradient>
-                <linearGradient id="colorContributions" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#94a3b8" stopOpacity={0.1}/>
-                  <stop offset="95%" stopColor="#94a3b8" stopOpacity={0}/>
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-              <XAxis 
-                dataKey="year" 
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: '#64748b', fontSize: 12 }}
-                dy={10}
-              />
-              <YAxis 
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: '#64748b', fontSize: 12 }}
-                tickFormatter={(value) => `$${value/1000}k`}
-              />
-              <Tooltip 
-                contentStyle={{ 
-                  borderRadius: '12px', 
-                  border: 'none', 
-                  boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
-                  padding: '12px'
-                }}
-                formatter={(value: any) => formatCurrency(Number(value))}
-              />
-              <Area 
-                type="monotone" 
-                dataKey="balance" 
-                name="Total Balance"
-                stroke="#4f46e5" 
-                strokeWidth={3}
-                fillOpacity={1} 
-                fill="url(#colorBalance)" 
-              />
-              <Area 
-                type="monotone" 
-                dataKey="totalContributions" 
-                name="Contributions"
-                stroke="#94a3b8" 
-                strokeWidth={2}
-                fillOpacity={1} 
-                fill="url(#colorContributions)" 
-                strokeDasharray="5 5"
-              />
-            </AreaChart>
-          </ResponsiveContainer>
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Growth Over Time</h3>
+          <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-0.5 bg-indigo-500 rounded inline-block" />Balance
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-px bg-slate-400 inline-block border-t-2 border-dashed border-slate-400" />Contributions
+            </span>
+          </div>
+        </div>
+        <div className="h-[320px] w-full">
+          <InvestmentChart data={results.yearlyBreakdown} />
         </div>
       </div>
 
@@ -125,15 +93,22 @@ export function InvestmentResults({ results }: InvestmentResultsProps) {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <p className="text-indigo-300 text-xs font-bold uppercase tracking-widest mb-2">Compound Magic</p>
-              <h3 className="text-xl font-bold">Your money multiplied by <span className="text-indigo-400">{(results.endBalance / results.totalContributions).toFixed(1)}x</span></h3>
+              <h3 className="text-xl font-bold">
+                Your money multiplied by{' '}
+                <span className="text-indigo-400">{growthMultiple}x</span>
+              </h3>
+              <p className="text-slate-400 text-sm mt-1">
+                {interestPercent}% of your final balance comes from interest, not contributions.
+              </p>
             </div>
-            <div className="text-left sm:text-right">
-              <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Interest Earned</p>
+            <div className="text-left sm:text-right shrink-0">
+              <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Free Money Earned</p>
               <p className="text-3xl font-bold text-emerald-400">{formatCurrency(results.totalInterest)}</p>
             </div>
           </div>
         </div>
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
       </div>
     </div>
   );

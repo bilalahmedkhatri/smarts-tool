@@ -1,0 +1,137 @@
+"use client";
+
+import React, { createContext, useContext, useEffect, useState } from 'react';
+
+export type Currency = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD';
+export type NumberFormat = 'us' | 'eu' | 'in';
+export type Theme = 'light' | 'dark' | 'system';
+export type DefaultUnit = 'imperial' | 'metric';
+
+export interface Settings {
+  currency: Currency;
+  numberFormat: NumberFormat;
+  theme: Theme;
+  defaultUnit: DefaultUnit;
+  compactNumbers: boolean;
+}
+
+const DEFAULT_SETTINGS: Settings = {
+  currency: 'USD',
+  numberFormat: 'us',
+  theme: 'light',
+  defaultUnit: 'imperial',
+  compactNumbers: false,
+};
+
+const CURRENCY_SYMBOLS: Record<Currency, string> = {
+  USD: '$',
+  EUR: '€',
+  GBP: '£',
+  CAD: 'CA$',
+  AUD: 'A$',
+};
+
+const CURRENCY_LOCALES: Record<Currency, string> = {
+  USD: 'en-US',
+  EUR: 'de-DE',
+  GBP: 'en-GB',
+  CAD: 'en-CA',
+  AUD: 'en-AU',
+};
+
+export function formatMoney(value: number, settings: Settings): string {
+  const { currency, numberFormat, compactNumbers } = settings;
+  const locale = numberFormat === 'us' ? 'en-US' : numberFormat === 'eu' ? 'de-DE' : 'en-IN';
+
+  if (compactNumbers && Math.abs(value) >= 1_000_000) {
+    const compact = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      notation: 'compact',
+      maximumFractionDigits: 1,
+    }).format(value);
+    return compact;
+  }
+
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+interface SettingsContextValue {
+  settings: Settings;
+  update: (partial: Partial<Settings>) => void;
+  currencySymbol: string;
+  formatMoney: (value: number) => string;
+  settingsOpen: boolean;
+  setSettingsOpen: (open: boolean) => void;
+}
+
+const SettingsContext = createContext<SettingsContextValue>({
+  settings: DEFAULT_SETTINGS,
+  update: () => {},
+  currencySymbol: '$',
+  formatMoney: (v) => `$${v}`,
+  settingsOpen: false,
+  setSettingsOpen: () => {},
+});
+
+export function SettingsProvider({ children }: { children: React.ReactNode }) {
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('smarttools-settings');
+      if (saved) {
+        setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(saved) });
+      }
+    } catch {}
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+    try {
+      localStorage.setItem('smarttools-settings', JSON.stringify(settings));
+    } catch {}
+
+    // Apply theme
+    const root = document.documentElement;
+    if (settings.theme === 'dark') {
+      root.classList.add('dark');
+    } else if (settings.theme === 'light') {
+      root.classList.remove('dark');
+    } else {
+      // system
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.classList.toggle('dark', prefersDark);
+    }
+  }, [settings, mounted]);
+
+  const update = (partial: Partial<Settings>) => {
+    setSettings((prev) => ({ ...prev, ...partial }));
+  };
+
+  const value: SettingsContextValue = {
+    settings,
+    update,
+    currencySymbol: CURRENCY_SYMBOLS[settings.currency],
+    formatMoney: (v) => formatMoney(v, settings),
+    settingsOpen,
+    setSettingsOpen,
+  };
+
+  return (
+    <SettingsContext.Provider value={value}>
+      {children}
+    </SettingsContext.Provider>
+  );
+}
+
+export function useSettings() {
+  return useContext(SettingsContext);
+}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, RotateCcw, Copy } from 'lucide-react';
+import { ChevronDown, ChevronUp, RotateCcw, Copy, Home, Percent, Calendar, DollarSign, Shield, Building } from 'lucide-react';
 import CalculatorInput from '@/components/common/CalculatorInput';
 
 interface CalculatorSidebarProps {
@@ -59,7 +59,8 @@ export default function CalculatorSidebar({
           id="homePrice"
           value={homePrice || ''}
           onChange={onHomePriceChange}
-          icon="$"
+          icon={<Home className="w-4 h-4" />}
+          suffix="$"
           error={errors.homePrice}
         />
 
@@ -68,36 +69,36 @@ export default function CalculatorSidebar({
             label="Down Payment"
             value={downPaymentAmount === 0 && downPaymentPercent === 0 ? '' : downPaymentAmount}
             onChange={onDownPaymentAmountChange}
-            icon="$"
+            icon={<DollarSign className="w-4 h-4" />}
             error={errors.downPayment}
           />
           <CalculatorInput
             label="Percent"
             value={downPaymentPercent === 0 && downPaymentAmount === 0 ? '' : downPaymentPercent}
             onChange={onDownPaymentPercentChange}
-            suffix="%"
+            icon={<Percent className="w-4 h-4" />}
             error={errors.downPaymentPercent}
-            className="text-right"
           />
         </div>
 
         <CalculatorInput
-          label="Interest Rate (%)"
+          label="Interest Rate"
           id="interestRate"
           step="0.01"
           value={interestRate || ''}
           onChange={onInterestRateChange}
+          icon={<Percent className="w-4 h-4" />}
           suffix="%"
           error={errors.interestRate}
-          helpText="Enter a value between 0 and 100"
         />
 
         <CalculatorInput
-          label="Loan Term (Years)"
+          label="Loan Term"
           id="loanTerm"
           value={loanTerm || ''}
           onChange={onLoanTermChange}
-          suffix="Years"
+          icon={<Calendar className="w-4 h-4" />}
+          suffix="yrs"
           error={errors.loanTerm}
         />
 
@@ -119,14 +120,16 @@ export default function CalculatorSidebar({
                 label="Prop. Tax (Yr)"
                 value={propertyTaxYearly}
                 onChange={onPropertyTaxChange}
-                icon="$"
+                icon={<Shield className="w-4 h-4" />}
+                suffix="$"
                 error={errors.propertyTaxYearly}
               />
               <CalculatorInput
-                label="Home Ins. (Yr)"
+                label="Home Ins."
                 value={homeInsuranceYearly}
                 onChange={onHomeInsuranceChange}
-                icon="$"
+                icon={<Shield className="w-4 h-4" />}
+                suffix="$"
                 error={errors.homeInsuranceYearly}
               />
             </div>
@@ -134,30 +137,30 @@ export default function CalculatorSidebar({
               label="HOA Fees (Monthly)"
               value={hoaFeesMonthly === 0 ? '' : hoaFeesMonthly}
               onChange={onHoaFeesChange}
-              icon="$"
+              icon={<Building className="w-4 h-4" />}
+              suffix="$"
               error={errors.hoaFeesMonthly}
             />
           </div>
         )}
       </div>
 
-      <div className="mt-8 flex gap-3">
+      <div className="mt-6 flex gap-3">
         <button
           onClick={onReset}
-          className="flex-1 flex items-center justify-center gap-2 py-2 px-4 border border-slate-200 rounded text-xs font-bold text-slate-500 hover:bg-slate-50 transition-colors uppercase tracking-widest"
+          className="flex-1 flex items-center justify-center gap-2 h-10 border-2 border-slate-100 rounded-xl text-[10px] font-black text-slate-500 hover:bg-slate-50 hover:border-slate-200 transition-all uppercase tracking-widest"
         >
-          <RotateCcw className="w-3 h-3" />
+          <RotateCcw className="w-3.5 h-3.5" />
           Reset
         </button>
         <button
           onClick={() => {
             navigator.clipboard.writeText(window.location.href);
-            alert('Calculation link copied to clipboard!');
           }}
-          className="flex-1 flex items-center justify-center gap-2 py-2 px-4 border border-slate-200 rounded text-xs font-bold text-slate-500 hover:bg-slate-50 transition-colors uppercase tracking-widest"
+          className="flex-1 flex items-center justify-center gap-2 h-10 border-2 border-slate-100 rounded-xl text-[10px] font-black text-slate-500 hover:bg-slate-50 hover:border-slate-200 transition-all uppercase tracking-widest"
         >
-          <Copy className="w-3 h-3" />
-          Copy Link
+          <Copy className="w-3.5 h-3.5" />
+          Share
         </button>
       </div>
 

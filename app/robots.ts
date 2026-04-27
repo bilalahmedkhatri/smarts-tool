@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: `${process.env.APP_URL || 'https://mortgage-master.vercel.app'}/sitemap.xml`,
+    sitemap: 'https://smarts-tool.vercel.app/sitemap.xml',
   };
 }
