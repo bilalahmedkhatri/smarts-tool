@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: 'Salary Tax Calculator 2025 | Free US Take-Home Pay Estimator',
   description: 'Calculate your US take-home pay for 2025. Includes federal tax, state tax, Social Security, and Medicare. Get a detailed monthly and bi-weekly breakdown.',
   keywords: ['salary calculator', 'tax calculator 2025', 'take home pay', 'net income calculator', 'federal tax calculator'],
+  alternates: {
+    canonical: '/salary-tax',
+  },
+  openGraph: {
+    title: 'Salary Tax Calculator 2025 | Free US Take-Home Pay Estimator',
+    description: 'Calculate your US take-home pay for 2025 with our free estimator.',
+    url: '/salary-tax',
+    type: 'website',
+  },
 };
 
 export default function Page() {

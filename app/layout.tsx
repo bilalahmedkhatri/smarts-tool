@@ -12,6 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://smarts-tool.vercel.app'),
   title: {
     default: 'SmartTools — Free Online Calculators',
     template: '%s | SmartTools'

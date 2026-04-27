@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: 'Free BMI Calculator | Health & Body Mass Index Tool',
   description: 'Calculate your Body Mass Index (BMI) quickly and accurately. Understand your weight category and health status with our free health tool.',
   keywords: ['bmi calculator', 'body mass index', 'health tool', 'weight category', 'fitness calculator', 'body fat estimator'],
+  alternates: {
+    canonical: '/bmi',
+  },
+  openGraph: {
+    title: 'Free BMI Calculator | Health & Body Mass Index Tool',
+    description: 'Calculate your Body Mass Index (BMI) quickly and accurately.',
+    url: '/bmi',
+    type: 'website',
+  },
 };
 
 export default function Page() {

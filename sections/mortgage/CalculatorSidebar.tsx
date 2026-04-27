@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, RotateCcw, Copy, Home, Percent, Calendar, DollarSign, Shield, Building } from 'lucide-react';
 import CalculatorInput from '@/components/common/CalculatorInput';

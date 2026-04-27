@@ -7,12 +7,12 @@ import SectionHeader from '../../components/common/SectionHeader';
 import { Suspense } from 'react';
 
 function LoanComparisonPageContent() {
-  const { 
-    loanA, loanB, 
-    resultsA, resultsB, 
-    diff, 
-    updateLoanA, updateLoanB, 
-    isLoaded 
+  const {
+    loanA, loanB,
+    resultsA, resultsB,
+    diff,
+    updateLoanA, updateLoanB,
+    isLoaded
   } = useLoanComparison();
 
   if (!isLoaded) {
@@ -25,11 +25,11 @@ function LoanComparisonPageContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Sidebar - Inputs */}
           <div className="lg:col-span-4 order-1">
-            <LoanSidebar 
-              loanA={loanA} 
-              loanB={loanB} 
-              onUpdateA={updateLoanA} 
-              onUpdateB={updateLoanB} 
+            <LoanSidebar
+              loanA={loanA}
+              loanB={loanB}
+              onUpdateA={updateLoanA}
+              onUpdateB={updateLoanB}
             />
           </div>
 
@@ -41,12 +41,12 @@ function LoanComparisonPageContent() {
               description="Easily compare two different loan options to see which one saves you more money. Adjust interest rates, loan amounts, and terms to find the best deal."
             />
 
-            <ComparisonResults 
-              resultsA={resultsA} 
-              resultsB={resultsB} 
-              diff={diff} 
+            <ComparisonResults
+              resultsA={resultsA}
+              resultsB={resultsB}
+              diff={diff}
             />
-            
+
             {/* SEO Content Section */}
             <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="max-w-3xl">
@@ -55,12 +55,12 @@ function LoanComparisonPageContent() {
                   <p>
                     When shopping for a loan—whether it's a mortgage, auto loan, or personal loan—the interest rate isn't the only factor. You also need to consider the loan term and any upfront fees.
                   </p>
-                  
+
                   <h3 className="text-xl font-bold text-slate-800">1. Compare the Total Interest</h3>
                   <p>
                     A lower monthly payment often comes from a longer loan term, which means you'll pay more in interest over the life of the loan. Always check the "Total Interest" metric to see the true cost.
                   </p>
-                  
+
                   <h3 className="text-xl font-bold text-slate-800">2. Watch Out for "Points" and Fees</h3>
                   <p>
                     Some lenders offer lower rates but charge higher upfront fees (points). Use this tool to see if the monthly savings from a lower rate justify the extra upfront cost.

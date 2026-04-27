@@ -34,7 +34,7 @@ function BMIPageContent() {
 
             {/* Results Section */}
             <BMIResultsView results={results} unitSystem={inputs.unitSystem} />
-            
+
             {/* Extended Content / SEO Section */}
             <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="max-w-3xl">
@@ -43,12 +43,12 @@ function BMIPageContent() {
                   <p>
                     Body Mass Index (BMI) is a simple index of weight-for-height that is commonly used to classify underweight, overweight and obesity in adults. It is defined as the weight in kilograms divided by the square of the height in metres (kg/m²).
                   </p>
-                  
+
                   <h3 className="text-xl font-bold text-slate-800">The BMI Formula</h3>
                   <p>
                     The formula for BMI was developed in the 1830s by Adolphe Quetelet. It is calculated the same way for both adults and children. For adults, BMI is interpreted as a weight status category that does not depend on sex or age.
                   </p>
-                  
+
                   <ul className="list-disc pl-5 space-y-2">
                     <li><strong>Metric Units:</strong> BMI = weight (kg) / [height (m)]²</li>
                     <li><strong>US Units:</strong> BMI = 703 x weight (lbs) / [height (in)]²</li>

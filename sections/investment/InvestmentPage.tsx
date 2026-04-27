@@ -15,9 +15,9 @@ function InvestmentCalculatorContent() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Sidebar / Inputs */}
         <div className="lg:col-span-4 order-2 lg:order-1">
-          <InvestmentSidebar 
-            inputs={inputs} 
-            onUpdate={updateInputs} 
+          <InvestmentSidebar
+            inputs={inputs}
+            onUpdate={updateInputs}
           />
         </div>
 

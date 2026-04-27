@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { DollarSign, Landmark } from 'lucide-react';
 import CalculatorInput from '@/components/common/CalculatorInput';

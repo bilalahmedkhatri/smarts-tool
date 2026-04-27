@@ -51,11 +51,11 @@ export default function TaxResults({ outputs }: TaxResultsProps) {
                 <span className="font-bold text-slate-900">{formatCurrency(item.value)}</span>
               </div>
               <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div 
-                  className="h-full rounded-full" 
-                  style={{ 
-                    backgroundColor: item.color, 
-                    width: `${(item.value / outputs.grossSalary) * 100}%` 
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    backgroundColor: item.color,
+                    width: `${(item.value / outputs.grossSalary) * 100}%`
                   }}
                 ></div>
               </div>

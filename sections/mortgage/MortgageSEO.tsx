@@ -2,11 +2,11 @@ import React from 'react';
 
 export default function MortgageSEO() {
   return (
-    <div className="w-full bg-slate-50 border-t border-slate-200">
-      <div className="max-w-screen-xl mx-auto p-6 sm:p-10 lg:p-12 text-slate-800">
+    <div className="w-full my-16 bg-slate-50 border-slate-200">
+      <div className="max-w-screen-xl mx-auto text-slate-800">
         <div className="prose prose-slate max-w-none">
           <h2 className="text-2xl font-bold text-slate-900 mb-6">How Our Mortgage Calculator Works</h2>
-          
+
           <p className="text-base leading-relaxed mb-6 text-slate-600">
             Buying a home is one of the most significant financial decisions you&apos;ll ever make. Our comprehensive mortgage calculator helps you estimate your true monthly payment by combining factors like your home price, down payment, interest rate, loan term, property taxes, home insurance, and HOA fees.
           </p>
@@ -39,7 +39,7 @@ export default function MortgageSEO() {
           </div>
 
           <h3 className="text-2xl font-bold text-slate-900 mt-12 mb-4">Frequently Asked Questions</h3>
-          
+
           <div className="space-y-6">
             <div className="bg-white p-6 rounded-xl border border-slate-200">
               <h4 className="font-bold text-sm uppercase tracking-wide text-slate-900">What is an amortization schedule?</h4>

@@ -4,7 +4,7 @@ export default function TaxSEO() {
   return (
     <div className="prose prose-slate max-w-none bg-white p-8 lg:p-12 rounded-2xl border border-slate-200 shadow-sm mt-12">
       <h2 className="text-3xl font-black text-slate-900 mb-6 tracking-tight">Understanding US Income Tax in 2025</h2>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
         <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
           <h3 className="text-lg font-bold text-blue-700 mb-3 flex items-center gap-2">

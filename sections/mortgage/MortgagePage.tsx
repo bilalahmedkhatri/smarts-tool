@@ -5,13 +5,13 @@ import { useMortgageCalculator } from '@/hooks/useMortgageCalculator';
 import CalculatorSidebar from '@/sections/mortgage/CalculatorSidebar';
 import MortgageSEO from '@/sections/mortgage/MortgageSEO';
 
-const MainResults = dynamic(() => import('@/sections/mortgage/MainResults'), { 
+const MainResults = dynamic(() => import('@/sections/mortgage/MainResults'), {
   ssr: false,
   loading: () => <div className="h-96 animate-pulse bg-slate-100 rounded-2xl" />
 });
 
-const AmortizationDetails = dynamic(() => import('@/sections/mortgage/AmortizationDetails'), { 
-  ssr: false 
+const AmortizationDetails = dynamic(() => import('@/sections/mortgage/AmortizationDetails'), {
+  ssr: false
 });
 
 
@@ -76,9 +76,7 @@ export default function MortgagePage() {
         </div>
 
         {/* SEO Section inside the same max-width container but full width of the grid */}
-        <div className="mt-16 pt-16 border-t border-slate-200">
-          <MortgageSEO />
-        </div>
+        <MortgageSEO />
       </div>
     </main>
 
