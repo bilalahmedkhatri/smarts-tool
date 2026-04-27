@@ -1,0 +1,37 @@
+{
+  "title": "How Our Mortgage Calculator Works",
+  "introduction": "Buying a home is one of the most significant financial decisions you'll ever make. Our comprehensive mortgage calculator helps you estimate your true monthly payment by combining factors like your home price, down payment, interest rate, loan term, property taxes, home insurance, and HOA fees.",
+  "sections": [
+    {
+      "id": 1,
+      "title": "Principal & Interest (P&I)",
+      "content": "The main portion of your mortgage payment goes towards the principal (the amount you borrowed) and interest (what the lender charges you to borrow the money). In the early years of your loan, mostly interest is paid. Over time, more of your payment goes towards the principal—a process called amortization."
+    },
+    {
+      "id": 2,
+      "title": "Down Payment",
+      "content": "Your down payment directly impacts your loan amount. Putting down 20% or more often helps you avoid paying Private Mortgage Insurance (PMI), saving you hundreds of dollars per month. Our calculator automatically adjusts loan amounts based on your down payment percentage or dollar value."
+    },
+    {
+      "id": 3,
+      "title": "Property Taxes & Insurance",
+      "content": "Lenders typically require you to pay a portion of your annual property taxes and homeowners insurance each month into an escrow account. These \"hidden\" costs can significantly increase your monthly payment, which is why our calculator lets you include them for a clear, complete picture."
+    },
+    {
+      "id": 4,
+      "title": "Loan Term & Rate",
+      "content": "The length of your loan and your interest rate dictate your total cost. A 15-year loan features higher monthly payments but saves you tens of thousands in interest compared to a 30-year term. Experiment with different rates and terms to find the perfect balance between monthly affordability and long-term savings."
+    }
+  ],
+  "faqTitle": "Frequently Asked Questions",
+  "faqs": [
+    {
+      "question": "What is an amortization schedule?",
+      "answer": "An amortization schedule is a complete table of periodic loan payments, showing the amount of principal and the amount of interest that comprise each payment until the loan is paid off. Our visual chart helps you quickly see how your balance decreases over the years."
+    },
+    {
+      "question": "How much should my down payment be?",
+      "answer": "While 20% is ideal to avoid PMI (Private Mortgage Insurance), many loans allow down payments as low as 3% or 3.5%. However, lower down payments mean larger loan amounts and higher monthly payments."
+    }
+  ]
+}

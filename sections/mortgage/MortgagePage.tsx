@@ -42,6 +42,12 @@ export default function MortgagePage() {
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="mb-8">
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Professional Mortgage Calculator
+          </h1>
+          <p className="text-slate-500 mt-2 font-medium">Estimate your monthly payments and see your full amortization schedule.</p>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Sidebar - Col 4 */}
           <div className="lg:col-span-4 order-1">
