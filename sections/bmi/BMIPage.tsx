@@ -4,6 +4,8 @@ import { useBMICalculator } from '../../hooks/useBMICalculator';
 import { BMISidebar } from './BMISidebar';
 import { BMIResultsView } from './BMIResults';
 import SectionHeader from '../../components/common/SectionHeader';
+import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
+import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
 
 
@@ -14,6 +16,8 @@ function BMIPageContent() {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
+  const { settings } = useSettings();
+
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -23,25 +27,20 @@ function BMIPageContent() {
           </h1>
           <p className="text-slate-500 mt-2 font-medium">Calculate your Body Mass Index (BMI) to understand your weight status.</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Sidebar - Inputs */}
-          <div className="lg:col-span-4 order-1">
-            <BMISidebar inputs={inputs} onUpdate={updateInputs} />
-          </div>
 
-          {/* Main Content Area */}
-          <div className="lg:col-span-8 order-2 space-y-12">
-            {/* Header Section */}
-            <SectionHeader
-              title="BMI Calculator"
-              subtitle="Calculate your Body Mass Index (BMI)"
-              description="Calculate your BMI to determine if you're at a healthy weight for your height. Supports both Metric (kg/cm) and Imperial (lbs/ft/in) units."
-            />
-
-            {/* Results Section */}
-            <BMIResultsView results={results} unitSystem={inputs.unitSystem} />
-
-            {/* Extended Content / SEO Section */}
+        <ResponsiveCalculatorLayout
+          sidebar={<BMISidebar inputs={inputs} onUpdate={updateInputs} />}
+          results={
+            <div className="space-y-12">
+              <SectionHeader
+                title="BMI Calculator"
+                subtitle="Calculate your Body Mass Index (BMI)"
+                description="Calculate your BMI to determine if you're at a healthy weight for your height. Supports both Metric (kg/cm) and Imperial (lbs/ft/in) units."
+              />
+              <BMIResultsView results={results} unitSystem={inputs.unitSystem} />
+            </div>
+          }
+          seo={!settings.expertMode ? (
             <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="max-w-3xl">
                 <h2 className="text-2xl font-bold text-slate-800 mb-6">Why BMI Matters</h2>
@@ -67,8 +66,8 @@ function BMIPageContent() {
                 </div>
               </div>
             </section>
-          </div>
-        </div>
+          ) : undefined}
+        />
       </div>
     </main>
   );

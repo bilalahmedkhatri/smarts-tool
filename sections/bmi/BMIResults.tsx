@@ -55,7 +55,13 @@ export function BMIResultsView({ results, unitSystem }: BMIResultsProps) {
           </div>
 
           {/* Gauge */}
-          <div className="flex-1 max-w-sm w-full">
+          <div 
+            className="flex-1 max-w-sm w-full"
+            style={{
+              '--gauge-percent': `${gaugePercent}%`,
+              ...GAUGE_WIDTHS.reduce((acc, w, i) => ({ ...acc, [`--gauge-width-${i}`]: `${w}%` }), {})
+            } as React.CSSProperties}
+          >
             <div className="relative h-4 bg-slate-100 rounded-full overflow-visible flex mb-3">
               {BMI_CATEGORIES.map((cat, i) => {
                 const catColors = COLOR_MAP[cat.color] ?? COLOR_MAP['#10b981'];
@@ -63,14 +69,20 @@ export function BMIResultsView({ results, unitSystem }: BMIResultsProps) {
                   <div
                     key={i}
                     className={`h-full ${catColors.bg} first:rounded-l-full last:rounded-r-full border-r-2 border-white/30 last:border-0 transition-all`}
-                    style={{ width: i < GAUGE_WIDTHS.length - 1 ? `${GAUGE_WIDTHS[i]}%` : undefined, flex: i === GAUGE_WIDTHS.length - 1 ? 1 : undefined }}
+                    style={{ 
+                      width: i < GAUGE_WIDTHS.length - 1 ? `var(--gauge-width-${i})` : undefined, 
+                      flex: i === GAUGE_WIDTHS.length - 1 ? 1 : undefined 
+                    } as React.CSSProperties}
                   />
                 );
               })}
               {/* Pointer */}
               <div
                 className="absolute -top-1 w-2 h-6 bg-white border-2 border-slate-700 shadow-lg rounded-full transition-all duration-500 ease-out z-10"
-                style={{ left: `${gaugePercent}%`, transform: 'translateX(-50%)' }}
+                style={{ 
+                  left: 'var(--gauge-percent)', 
+                  transform: 'translateX(-50%)' 
+                } as React.CSSProperties}
               />
             </div>
             <div className="flex justify-between text-[10px] font-bold text-slate-400">

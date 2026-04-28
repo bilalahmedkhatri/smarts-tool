@@ -16,7 +16,7 @@ const InvestmentChart = dynamic(() => import('./InvestmentChart'), {
           <div
             key={i}
             className="w-5 bg-indigo-200 rounded-t animate-pulse"
-            style={{ height: `${h}%` }}
+            style={{ '--bar-height': `${h}%`, height: 'var(--bar-height)' } as React.CSSProperties}
           />
         ))}
       </div>

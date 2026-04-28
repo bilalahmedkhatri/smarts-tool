@@ -1,7 +1,7 @@
 "use client";
 
 import { useSettings, Currency, Theme, DefaultUnit, NumberFormat } from '../context/SettingsContext';
-import { X, DollarSign, Globe, Moon, Sun, Monitor, Ruler, Hash, Check } from 'lucide-react';
+import { X, DollarSign, Globe, Moon, Sun, Monitor, Ruler, Hash, Check, Zap, Gauge } from 'lucide-react';
 
 interface OptionBtnProps {
   active: boolean;
@@ -166,6 +166,41 @@ export default function SettingsPanel() {
             </OptionBtn>
             <OptionBtn active={settings.defaultUnit === 'metric'} onClick={() => update({ defaultUnit: 'metric' as DefaultUnit })}>
               Metric
+            </OptionBtn>
+          </SettingRow>
+
+          <div className="border-t border-slate-100" />
+
+          {/* Expert Mode */}
+          <SettingRow
+            label="Expert Mode"
+            hint="Hide detailed instructions and SEO content"
+            icon={<Zap className="w-4 h-4" />}
+          >
+            <OptionBtn active={!settings.expertMode} onClick={() => update({ expertMode: false })}>
+              Standard
+            </OptionBtn>
+            <OptionBtn active={settings.expertMode} onClick={() => update({ expertMode: true })}>
+              Expert
+            </OptionBtn>
+          </SettingRow>
+
+          <div className="border-t border-slate-100" />
+
+          {/* Precision */}
+          <SettingRow
+            label="Precision"
+            hint="Decimal places in calculations"
+            icon={<Gauge className="w-4 h-4" />}
+          >
+            <OptionBtn active={settings.rounding === 'low'} onClick={() => update({ rounding: 'low' })}>
+              Low
+            </OptionBtn>
+            <OptionBtn active={settings.rounding === 'standard'} onClick={() => update({ rounding: 'standard' })}>
+              Auto
+            </OptionBtn>
+            <OptionBtn active={settings.rounding === 'high'} onClick={() => update({ rounding: 'high' })}>
+              High
             </OptionBtn>
           </SettingRow>
         </div>

@@ -13,6 +13,8 @@ export interface Settings {
   theme: Theme;
   defaultUnit: DefaultUnit;
   compactNumbers: boolean;
+  expertMode: boolean;
+  rounding: 'low' | 'standard' | 'high';
 }
 
 const DEFAULT_SETTINGS: Settings = {
@@ -21,6 +23,8 @@ const DEFAULT_SETTINGS: Settings = {
   theme: 'light',
   defaultUnit: 'imperial',
   compactNumbers: false,
+  expertMode: false,
+  rounding: 'standard',
 };
 
 const CURRENCY_SYMBOLS: Record<Currency, string> = {

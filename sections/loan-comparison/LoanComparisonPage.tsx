@@ -4,6 +4,8 @@ import { useLoanComparison } from '../../hooks/useLoanComparison';
 import { LoanSidebar } from './LoanSidebar';
 import { ComparisonResults } from './ComparisonResults';
 import SectionHeader from '../../components/common/SectionHeader';
+import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
+import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
 
 function LoanComparisonPageContent() {
@@ -19,6 +21,8 @@ function LoanComparisonPageContent() {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
+  const { settings } = useSettings();
+
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -28,32 +32,31 @@ function LoanComparisonPageContent() {
           </h1>
           <p className="text-slate-500 mt-2 font-medium">Compare two loan scenarios to find the best interest rates and savings.</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Sidebar - Inputs */}
-          <div className="lg:col-span-4 order-1">
+
+        <ResponsiveCalculatorLayout
+          sidebar={
             <LoanSidebar
               loanA={loanA}
               loanB={loanB}
               onUpdateA={updateLoanA}
               onUpdateB={updateLoanB}
             />
-          </div>
-
-          {/* Main Content Area */}
-          <div className="lg:col-span-8 order-2 space-y-12">
-            <SectionHeader
-              title="Loan Comparison Tool"
-              subtitle="Compare two loan scenarios side-by-side"
-              description="Easily compare two different loan options to see which one saves you more money. Adjust interest rates, loan amounts, and terms to find the best deal."
-            />
-
-            <ComparisonResults
-              resultsA={resultsA}
-              resultsB={resultsB}
-              diff={diff}
-            />
-
-            {/* SEO Content Section */}
+          }
+          results={
+            <div className="space-y-12">
+              <SectionHeader
+                title="Loan Comparison Tool"
+                subtitle="Compare two loan scenarios side-by-side"
+                description="Easily compare two different loan options to see which one saves you more money. Adjust interest rates, loan amounts, and terms to find the best deal."
+              />
+              <ComparisonResults
+                resultsA={resultsA}
+                resultsB={resultsB}
+                diff={diff}
+              />
+            </div>
+          }
+          seo={!settings.expertMode ? (
             <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="max-w-3xl">
                 <h2 className="text-2xl font-bold text-slate-800 mb-6">How to Compare Loans Effectively</h2>
@@ -79,8 +82,8 @@ function LoanComparisonPageContent() {
                 </div>
               </div>
             </section>
-          </div>
-        </div>
+          ) : undefined}
+        />
       </div>
     </main>
   );

@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 import { useMortgageCalculator } from '@/hooks/useMortgageCalculator';
 import CalculatorSidebar from '@/sections/mortgage/CalculatorSidebar';
 import MortgageSEO from '@/sections/mortgage/MortgageSEO';
+import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
+import { useSettings } from '@/context/SettingsContext';
 
 const MainResults = dynamic(() => import('@/sections/mortgage/MainResults'), {
   ssr: false,
@@ -39,6 +41,8 @@ export default function MortgagePage() {
     resetInputs
   } = useMortgageCalculator();
 
+  const { settings } = useSettings();
+
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -48,9 +52,9 @@ export default function MortgagePage() {
           </h1>
           <p className="text-slate-500 mt-2 font-medium">Estimate your monthly payments and see your full amortization schedule.</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Sidebar - Col 4 */}
-          <div className="lg:col-span-4 order-1">
+
+        <ResponsiveCalculatorLayout
+          sidebar={
             <CalculatorSidebar
               homePrice={homePrice}
               downPaymentAmount={downPaymentAmount}
@@ -71,20 +75,16 @@ export default function MortgagePage() {
               onHoaFeesChange={setHoaFeesMonthly}
               onReset={resetInputs}
             />
-          </div>
-
-          {/* Results - Col 8 */}
-          <section className="lg:col-span-8 order-2 flex flex-col gap-8">
-            <MainResults outputs={outputs} loanTerm={loanTerm} />
-            <AmortizationDetails schedule={schedule} outputs={outputs} loanTerm={loanTerm} />
-          </section>
-
-        </div>
-
-        {/* SEO Section inside the same max-width container but full width of the grid */}
-        <MortgageSEO />
+          }
+          results={
+            <>
+              <MainResults outputs={outputs} loanTerm={loanTerm} />
+              <AmortizationDetails schedule={schedule} outputs={outputs} loanTerm={loanTerm} />
+            </>
+          }
+          seo={!settings.expertMode ? <MortgageSEO /> : undefined}
+        />
       </div>
     </main>
-
   );
 }

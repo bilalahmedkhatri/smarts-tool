@@ -7,9 +7,13 @@ import TaxResults from './TaxResults';
 import TaxBreakdown from './TaxBreakdown';
 import TaxSEO from './TaxSEO';
 import SectionHeader from '@/components/common/SectionHeader';
+import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
+import { useSettings } from '@/context/SettingsContext';
 
 export default function TaxPage() {
   const { inputs, outputs, updateInput } = useTaxCalculator();
+
+  const { settings } = useSettings();
 
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
@@ -20,9 +24,9 @@ export default function TaxPage() {
           </h1>
           <p className="text-slate-500 mt-2 font-medium">Calculate your net income, federal tax, state tax, and FICA deductions.</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Sidebar - Inputs */}
-          <div className="lg:col-span-4 order-1">
+
+        <ResponsiveCalculatorLayout
+          sidebar={
             <TaxSidebar
               grossSalary={inputs.grossSalary}
               filingStatus={inputs.filingStatus}
@@ -33,30 +37,20 @@ export default function TaxPage() {
               onStateChange={(val) => updateInput('state', val)}
               onPreTaxDeductionsChange={(val) => updateInput('preTaxDeductions', val)}
             />
-          </div>
-
-          {/* Main Content Area */}
-          <div className="lg:col-span-8 order-2 space-y-12">
-            {/* Header Section */}
-            <SectionHeader
-              title="US Salary & Take-Home Tax Calculator"
-              subtitle="Calculate your 2025 net income, federal tax, state tax, and FICA deductions in seconds."
-            />
-
-            {/* Primary Results Section */}
-            <TaxResults outputs={outputs} />
-
-            {/* Detailed Breakdown Section */}
-            <TaxBreakdown outputs={outputs} />
-          </div>
-        </div>
-
-        {/* SEO/Educational Content Section */}
-        <div className="mt-16 pt-16 border-t border-slate-200">
-          <TaxSEO />
-        </div>
+          }
+          results={
+            <div className="space-y-12">
+              <SectionHeader
+                title="US Salary & Take-Home Tax Calculator"
+                subtitle="Calculate your 2025 net income, federal tax, state tax, and FICA deductions in seconds."
+              />
+              <TaxResults outputs={outputs} />
+              <TaxBreakdown outputs={outputs} />
+            </div>
+          }
+          seo={!settings.expertMode ? <TaxSEO /> : undefined}
+        />
       </div>
     </main>
-
   );
 }
