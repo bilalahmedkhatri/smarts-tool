@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: 'pXPMtvKec159OY5_wptGEzit49xu-ppD6Qhynq0RvFQ',
+    other: {
+      indexnow: '9262e3f53833446889f074d3209594e5',
+    },
   },
 };
 
