@@ -1,0 +1,69 @@
+{
+  "lastUpdated": "April 28, 2026",
+  "companyName": "SmartTools Systems",
+  "websiteUrl": "https://smarts-tool.vercel.app",
+  "privacy": {
+    "title": "Privacy Policy",
+    "sections": [
+      {
+        "title": "Information We Collect",
+        "content": "We do not require user accounts or personal registration. However, we process technical data such as your IP address via third-party services (ipinfo.io) to provide localized content like your current city. We also store your app preferences (currency, theme, units) locally on your device."
+      },
+      {
+        "title": "How We Use Data",
+        "content": "Data is used solely to provide and improve the calculation tools. We do not sell, trade, or otherwise transfer your information to outside parties for marketing purposes."
+      },
+      {
+        "title": "Third-Party Services",
+        "content": "Our website is hosted on Vercel and uses Google Search Console for performance monitoring. These services may collect technical logs inherent to web hosting and search engine operations."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "sections": [
+      {
+        "title": "Acceptance of Terms",
+        "content": "By accessing SmartTools, you agree to be bound by these terms. If you do not agree, please do not use our services."
+      },
+      {
+        "title": "Permitted Use",
+        "content": "Our calculators are provided for personal, non-commercial use only. Automated scraping or bulk data extraction from our tools is strictly prohibited."
+      },
+      {
+        "title": "Intellectual Property",
+        "content": "The design, code, and calculation logic of these tools are the exclusive property of SmartTools Systems and are protected by copyright laws."
+      }
+    ]
+  },
+  "disclaimer": {
+    "title": "Legal Disclaimers",
+    "sections": [
+      {
+        "title": "Financial Disclaimer",
+        "content": "All financial calculators (Mortgage, Tax, Investment, Loan) are for educational and informational purposes only. Results are estimates based on user inputs and standard formulas; they do not constitute professional financial, tax, or legal advice. Interest rates and tax laws change frequently; consult a qualified professional before making any financial decisions."
+      },
+      {
+        "title": "Health Disclaimer",
+        "content": "The BMI Calculator is a general screening tool and is not a substitute for professional medical advice, diagnosis, or treatment. BMI does not directly measure body fat and has limitations for athletes, elderly individuals, and pregnant women. Always seek the advice of your physician regarding any medical condition."
+      },
+      {
+        "title": "Accuracy of Results",
+        "content": "While we strive for precision, SmartTools provides results on an 'as-is' basis without any warranty of accuracy or completeness. Use of these tools is at your own risk."
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Cookie & Storage Policy",
+    "sections": [
+      {
+        "title": "Local Storage",
+        "content": "We use browser 'Local Storage' to remember your preferred settings, such as your selected currency, measurement units, and dark/light mode preference. This data stays on your device and is not sent to our servers."
+      },
+      {
+        "title": "Third-Party Cookies",
+        "content": "External services like Google may use cookies to analyze traffic patterns. You can disable cookies in your browser settings, though some site features may not function as intended."
+      }
+    ]
+  }
+}
