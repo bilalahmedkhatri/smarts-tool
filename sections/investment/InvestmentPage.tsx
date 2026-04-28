@@ -8,11 +8,10 @@ import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
 
 function InvestmentCalculatorContent() {
+  const { settings } = useSettings();
   const { inputs, results, updateInputs, isLoaded } = useInvestmentCalculator();
 
   if (!isLoaded) return null;
-
-  const { settings } = useSettings();
 
   return (
     <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">

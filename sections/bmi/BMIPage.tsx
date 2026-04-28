@@ -10,13 +10,12 @@ import { Suspense } from 'react';
 
 
 function BMIPageContent() {
+  const { settings } = useSettings();
   const { inputs, results, updateInputs, isLoaded } = useBMICalculator();
 
   if (!isLoaded) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
-
-  const { settings } = useSettings();
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">

@@ -9,6 +9,7 @@ import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
 
 function LoanComparisonPageContent() {
+  const { settings } = useSettings();
   const {
     loanA, loanB,
     resultsA, resultsB,
@@ -20,8 +21,6 @@ function LoanComparisonPageContent() {
   if (!isLoaded) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
-
-  const { settings } = useSettings();
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
