@@ -1,10 +1,11 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SettingsPanel from '@/components/SettingsPanel';
 import { SettingsProvider } from '@/context/SettingsContext';
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="bg-slate-50 text-slate-900 font-sans flex flex-col min-h-screen" suppressHydrationWarning>
@@ -45,6 +46,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           <Footer />
           <SettingsPanel />
         </SettingsProvider>
+        <Analytics />
       </body>
     </html>
   );

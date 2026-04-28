@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Settings2, X, SlidersHorizontal, ChevronUp } from 'lucide-react';
+import { X, SlidersHorizontal } from 'lucide-react';
+import { useFooterVisible } from '@/hooks/use-footer-visible';
 
 interface ResponsiveCalculatorLayoutProps {
   sidebar: React.ReactNode;
@@ -15,16 +16,7 @@ export default function ResponsiveCalculatorLayout({
   seo 
 }: ResponsiveCalculatorLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  // Track scroll for sticky button visibility/styling
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 200);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const isFooterVisible = useFooterVisible();
 
   // Close drawer on escape
   useEffect(() => {
@@ -57,13 +49,19 @@ export default function ResponsiveCalculatorLayout({
       )}
 
       {/* Mobile Input Toggle (FAB / Sticky) */}
-      <div className={`lg:hidden fixed bottom-6 right-6 z-40 transition-all duration-300 ${isSidebarOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}>
+      <div className={`lg:hidden fixed bottom-6 right-6 z-40 transition-all duration-500 ease-in-out ${isSidebarOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}>
         <button
           onClick={() => setIsSidebarOpen(true)}
-          className="flex items-center gap-2 px-6 py-4 bg-blue-600 text-white rounded-full shadow-2xl shadow-blue-200 hover:bg-blue-700 active:scale-95 transition-all font-black uppercase text-xs tracking-widest border-4 border-blue-100"
+          className={`flex items-center justify-center bg-blue-600 text-white shadow-2xl transition-all duration-500 ease-in-out font-black uppercase text-[10px] tracking-widest border-4 active:scale-90 ${
+            isFooterVisible 
+              ? 'w-14 h-14 rounded-2xl bg-slate-900 border-slate-100 shadow-slate-200' 
+              : 'px-6 py-4 rounded-full border-blue-50/50 shadow-blue-200 hover:bg-blue-700'
+          }`}
         >
-          <SlidersHorizontal className="w-4 h-4" />
-          Adjust Inputs
+          <SlidersHorizontal className={`w-4 h-4 transition-transform duration-500 ${isFooterVisible ? 'rotate-90 scale-110' : ''}`} />
+          <span className={`overflow-hidden transition-all duration-500 ease-in-out ${isFooterVisible ? 'w-0 opacity-0' : 'w-24 ml-2 opacity-100'}`}>
+            Adjust Inputs
+          </span>
         </button>
       </div>
 
