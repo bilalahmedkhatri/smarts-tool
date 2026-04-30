@@ -13,7 +13,7 @@ interface CalculatorInputProps {
   type?: 'number' | 'text';
   id?: string;
   className?: string;
-  step?: string;
+  step?: string | number;
   min?: number;
   max?: number;
 }

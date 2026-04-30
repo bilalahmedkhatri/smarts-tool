@@ -1,10 +1,14 @@
 import React, { ReactNode } from 'react';
 
 interface ResultCardProps {
-  label: string;
+  label?: string;
+  title?: string;
   value: string;
   subtitle?: string;
+  description?: string | ReactNode;
+  color?: string;
   highlight?: boolean;
+
   icon?: ReactNode;
   trend?: {
     value: string;
@@ -12,7 +16,9 @@ interface ResultCardProps {
   };
 }
 
-export default function ResultCard({ label, value, subtitle, highlight, icon, trend }: ResultCardProps) {
+export default function ResultCard({ label, title, value, subtitle, description, color, highlight, icon, trend }: ResultCardProps) {
+  const displayLabel = label || title || '';
+  const displaySubtitle = subtitle || description || '';
   return (
     <div className={`group bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between h-full transition-all hover:border-blue-200 hover:shadow-md ${highlight ? 'ring-2 ring-blue-100 border-blue-200' : ''}`}>
       <div className="flex justify-between items-start mb-4">
@@ -29,14 +35,14 @@ export default function ResultCard({ label, value, subtitle, highlight, icon, tr
       </div>
       
       <div>
-        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 truncate">{label}</p>
+        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 truncate">{displayLabel}</p>
         <h3 className={`text-2xl lg:text-3xl font-black tracking-tight ${highlight ? 'text-blue-600' : 'text-slate-900'}`}>
           {value}
         </h3>
-        {subtitle && (
-          <p className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wide">
-            {subtitle}
-          </p>
+        {displaySubtitle && (
+          <div className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wide">
+            {displaySubtitle}
+          </div>
         )}
       </div>
     </div>

@@ -101,7 +101,7 @@ export default function Header() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/50 p-1 rounded-2xl border border-slate-200/50">
           {NAV_LINKS.map((link) => {
-            if ('items' in link) {
+            if ('items' in link && link.items) {
               const isActive = link.items.some(item => 
                 item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
               );
@@ -121,7 +121,7 @@ export default function Header() {
                   {/* Dropdown Menu */}
                   <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                     <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-200/50 overflow-hidden min-w-[200px] p-1.5">
-                      {link.items.map((item) => {
+                      {link.items?.map((item) => {
                         const isItemActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
                         return (
                           <Link
@@ -221,7 +221,7 @@ export default function Header() {
           <nav className="flex-1 overflow-y-auto px-6 py-2 space-y-2">
             <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4 mb-4">Calculators</div>
             {NAV_LINKS.map((link) => {
-              if ('items' in link) {
+              if ('items' in link && link.items) {
                 const isOpen = openMobileSubmenu === link.label;
                 const isActive = link.items.some(item => 
                     item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
@@ -239,7 +239,7 @@ export default function Header() {
                     </button>
                     {isOpen && (
                       <div className="pl-4 space-y-1 mt-1 animate-in fade-in slide-in-from-top-2 duration-300">
-                        {link.items.map((item) => {
+                        {link.items?.map((item) => {
                           const isItemActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
                           return (
                             <Link
