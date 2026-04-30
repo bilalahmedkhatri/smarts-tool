@@ -7,7 +7,7 @@ const blogPosts = {
   "is-balance-transfer-worth-it": {
     title: "When Is a Balance Transfer Actually Worth It?",
     category: "Credit Cards",
-    publishDate: "2024-05-15",
+    publishDate: "2025-11-15",
     content: `
       <p>Credit card debt is notoriously expensive. With average APRs hovering around 20% to 24%, a high balance can keep you trapped in a cycle of minimum payments that barely touch the principal.</p>
       
@@ -32,7 +32,7 @@ const blogPosts = {
   "how-much-car-can-i-afford": {
     title: "How Much Car Can You Afford on a $60k Salary?",
     category: "Auto Loans",
-    publishDate: "2024-05-12",
+    publishDate: "2025-05-12",
     content: `
       <p>Buying a car is one of the largest financial decisions you'll make, second only to buying a home. But falling in love with a car on the lot before understanding how it fits into your budget is a recipe for financial stress.</p>
 
@@ -55,7 +55,7 @@ const blogPosts = {
   "maximize-401k-match": {
     title: "The 10% Rule: How to Maximize Your 401(k) Match",
     category: "Investing",
-    publishDate: "2024-05-08",
+    publishDate: "2025-10-08",
     content: `
       <p>If your employer offers a 401(k) match and you aren't taking full advantage of it, you are literally leaving free money on the table. It is the single highest-return investment available to most workers.</p>
 
@@ -80,13 +80,13 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts[slug as keyof typeof blogPosts];
-  
+
   if (!post) {
     return { title: 'Post Not Found' };
   }
 
   return {
-    title: \`\${post.title} – SmartTools Blog\`,
+    title: `${post.title} – SmartTools Blog`,
     description: post.content.substring(0, 160).replace(/<[^>]*>?/gm, '') + '...',
   };
 }
@@ -102,12 +102,6 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <article className="max-w-3xl mx-auto py-12 px-4">
       <div className="mb-8">
-        <Link href="/blog" className="text-blue-600 hover:text-blue-800 text-sm font-medium inline-flex items-center mb-6">
-          <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          Back to Blog
-        </Link>
         <div className="flex items-center gap-4 text-sm text-slate-500 mb-4">
           <span className="font-semibold text-blue-600 uppercase tracking-wider">{post.category}</span>
           <span>&bull;</span>
@@ -121,7 +115,7 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       {/* Tailwind Typography prose class is perfect for blog content */}
-      <div 
+      <div
         className="prose prose-lg prose-slate max-w-none prose-a:text-blue-600 hover:prose-a:text-blue-800"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
