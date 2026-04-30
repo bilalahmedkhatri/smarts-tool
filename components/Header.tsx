@@ -3,25 +3,72 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Settings2, Menu, X, ArrowRight } from 'lucide-react';
+import { Settings2, Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Mortgage' },
-  { href: '/salary-tax', label: 'Salary Tax' },
-  { href: '/bmi', label: 'BMI' },
-  { href: '/investment', label: 'Investment' },
-  { href: '/loan-comparison', label: 'Loan' },
+  {
+    label: 'Mortgage & Loans',
+    items: [
+      { href: '/', label: 'Mortgage' },
+      { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
+      { href: '/loans/loan-comparison', label: 'Comparison' },
+      { href: '/loans/personal-loan-calculator', label: 'Personal Loan' },
+      { href: '/loans/refinance-calculator', label: 'Refinance' },
+      { href: '/loans/debt-consolidation-calculator', label: 'Debt Consolidation' },
+      { href: '/loans/debt-to-income-calculator', label: 'Debt-to-Income' },
+      { href: '/loans/611-credit-score-auto-loan-calculator', label: '611 Credit Score' },
+    ]
+  },
+  {
+    label: 'Student',
+    items: [
+      { href: '/loans/student-loan-calculator', label: 'Student Loan' },
+      { href: '/loans/student-loan-forgiveness', label: 'Loan Forgiveness' },
+      { href: '/loans/student-loan-forgiveness-calculator', label: 'Forgiveness Estimator' },
+      { href: '/loans/student-loan-refinance', label: 'Student Refinance' },
+    ]
+  },
+  {
+    label: 'Credit',
+    items: [
+      { href: '/credit/credit-card-payoff-calculator', label: 'Card Payoff' },
+      { href: '/credit/balance-transfer-calculator', label: 'Balance Transfer' },
+      { href: '/credit/credit-score-loan-calculator', label: 'Credit Score' },
+      { href: '/credit/credit-utilization-calculator', label: 'Utilization' },
+    ]
+  },
+  {
+    label: 'Tax & Salary',
+    items: [
+      { href: '/tax/income-tax-calculator', label: 'Income Tax' },
+      { href: '/tax/capital-gains-tax-calculator', label: 'Capital Gains' },
+      { href: '/tax/paycheck-calculator', label: 'Paycheck' },
+    ]
+  },
+  {
+    label: 'Investing',
+    items: [
+      { href: '/investing/retirement-calculator', label: 'Retirement' },
+      { href: '/investing/401k-calculator', label: '401(k)' },
+      { href: '/investing/compound-interest-calculator', label: 'Interest' },
+      { href: '/investing/dividend-calculator', label: 'Dividend' },
+      { href: '/investing/roth-ira-calculator', label: 'Roth IRA' },
+    ]
+  },
+  { href: '/health-tools/bmi', label: 'Health' },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const { setSettingsOpen } = useSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
 
   // Close mobile menu on path change
   useEffect(() => {
     setMobileMenuOpen(false);
+    setOpenMobileSubmenu(null);
   }, [pathname]);
 
   // Handle escape key
@@ -53,19 +100,61 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/50 p-1 rounded-2xl border border-slate-200/50">
-          {NAV_LINKS.map(({ href, label }) => {
-            const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
+          {NAV_LINKS.map((link) => {
+            if ('items' in link) {
+              const isActive = link.items.some(item => 
+                item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+              );
+              return (
+                <div key={link.label} className="relative group">
+                  <button
+                    className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
+                      isActive
+                        ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200'
+                        : 'text-slate-500 hover:text-slate-900 hover:bg-white/50'
+                    }`}
+                  >
+                    {link.label}
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180`} />
+                  </button>
+                  
+                  {/* Dropdown Menu */}
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-200/50 overflow-hidden min-w-[200px] p-1.5">
+                      {link.items.map((item) => {
+                        const isItemActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`block px-4 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-colors ${
+                              isItemActive
+                                ? 'bg-blue-50 text-blue-600'
+                                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                            }`}
+                          >
+                            {item.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
             return (
               <Link
-                key={href}
-                href={href}
+                key={link.href}
+                href={link.href}
                 className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
                   isActive
                     ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200'
                     : 'text-slate-500 hover:text-slate-900 hover:bg-white/50'
                 }`}
               >
-                {label}
+                {link.label}
               </Link>
             );
           })}
@@ -110,12 +199,15 @@ export default function Header() {
 
         {/* Drawer Content */}
         <aside 
-          className={`absolute top-0 right-0 h-full w-full max-w-[300px] bg-white shadow-2xl transition-all duration-500 flex flex-col overflow-hidden ${
+          className={`absolute top-0 right-0 h-full w-full max-w-[320px] bg-white shadow-2xl transition-all duration-500 flex flex-col overflow-hidden ${
             mobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
           }`}
         >
           {/* Menu Header */}
-          <div className="p-6 flex items-center justify-end">
+          <div className="p-6 flex items-center justify-between">
+             <span className="font-black text-xl tracking-tight text-slate-900">
+                Menu
+             </span>
             <button 
               onClick={() => setMobileMenuOpen(false)}
               className="w-11 h-11 flex items-center justify-center text-slate-400 hover:bg-slate-100 rounded-2xl transition-all active:scale-90"
@@ -126,21 +218,60 @@ export default function Header() {
           </div>
 
           {/* Navigation Links */}
-          <nav className="flex-1 overflow-y-auto px-6 py-2 space-y-1">
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4 mb-6 mt-2">Calculators</div>
-            {NAV_LINKS.map(({ href, label }) => {
-              const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
+          <nav className="flex-1 overflow-y-auto px-6 py-2 space-y-2">
+            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4 mb-4">Calculators</div>
+            {NAV_LINKS.map((link) => {
+              if ('items' in link) {
+                const isOpen = openMobileSubmenu === link.label;
+                const isActive = link.items.some(item => 
+                    item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+                );
+                return (
+                  <div key={link.label} className="space-y-1">
+                    <button
+                      onClick={() => setOpenMobileSubmenu(isOpen ? null : link.label)}
+                      className={`w-full flex items-center justify-between py-4 px-4 rounded-xl transition-all duration-300 ${
+                        isActive ? 'text-blue-600 bg-blue-50/50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      }`}
+                    >
+                      <span className="text-sm font-black uppercase tracking-widest">{link.label}</span>
+                      <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {isOpen && (
+                      <div className="pl-4 space-y-1 mt-1 animate-in fade-in slide-in-from-top-2 duration-300">
+                        {link.items.map((item) => {
+                          const isItemActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              className={`flex items-center justify-between py-3 px-4 rounded-xl transition-all ${
+                                isItemActive ? 'text-blue-600' : 'text-slate-500 hover:text-slate-900'
+                              }`}
+                            >
+                              <span className="text-[11px] font-bold uppercase tracking-widest">{item.label}</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
               return (
                 <Link
-                  key={href}
-                  href={href}
+                  key={link.href}
+                  href={link.href}
                   className={`group flex items-center justify-between py-4 px-4 rounded-xl transition-all duration-300 ${
                     isActive 
-                      ? 'text-blue-600' 
+                      ? 'text-blue-600 bg-blue-50/50' 
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="text-sm font-black uppercase tracking-widest">{label}</span>
+                  <span className="text-sm font-black uppercase tracking-widest">{link.label}</span>
                   <ArrowRight className={`w-4 h-4 transition-all duration-300 ${
                     isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'
                   }`} />
@@ -162,7 +293,7 @@ export default function Header() {
               User Preferences
             </button>
             <p className="text-[10px] text-slate-400 text-center font-bold uppercase tracking-widest">
-              v1.0.4 Premium Edition
+              v1.0.5 Premium Edition
             </p>
           </div>
         </aside>

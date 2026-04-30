@@ -3,12 +3,40 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-const NAV_LINKS = [
-  { href: '/', label: 'Mortgage' },
-  { href: '/salary-tax', label: 'Salary Tax' },
-  { href: '/bmi', label: 'BMI' },
-  { href: '/investment', label: 'Investment' },
-  { href: '/loan-comparison', label: 'Loan Comparison' },
+const FOOTER_SECTIONS = [
+  {
+    title: 'Lending',
+    links: [
+      { href: '/', label: 'Mortgage' },
+      { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
+      { href: '/loans/personal-loan-calculator', label: 'Personal Loan' },
+      { href: '/loans/refinance-calculator', label: 'Refinance' },
+      { href: '/loans/loan-comparison', label: 'Comparison' },
+      { href: '/loans/debt-consolidation-calculator', label: 'Debt Consolidation' },
+    ]
+  },
+  {
+    title: 'Education & Debt',
+    links: [
+      { href: '/loans/student-loan-calculator', label: 'Student Loan' },
+      { href: '/loans/student-loan-forgiveness', label: 'Forgiveness' },
+      { href: '/loans/student-loan-refinance', label: 'Student Refinance' },
+      { href: '/credit/credit-card-payoff-calculator', label: 'Card Payoff' },
+      { href: '/credit/balance-transfer-calculator', label: 'Balance Transfer' },
+      { href: '/credit/credit-score-loan-calculator', label: 'Credit Score' },
+    ]
+  },
+  {
+    title: 'Finance & Health',
+    links: [
+      { href: '/tax/income-tax-calculator', label: 'Income Tax' },
+      { href: '/tax/paycheck-calculator', label: 'Paycheck' },
+      { href: '/investing/retirement-calculator', label: 'Retirement' },
+      { href: '/investing/401k-calculator', label: '401(k)' },
+      { href: '/investing/compound-interest-calculator', label: 'Interest' },
+      { href: '/health-tools/bmi', label: 'BMI Calculator' },
+    ]
+  }
 ];
 
 export default function Footer() {
@@ -37,7 +65,7 @@ export default function Footer() {
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
           {/* Brand Section */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="md:col-span-4 space-y-6">
             <Link href="/" className="flex items-center gap-2.5">
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm">
                 <svg className="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
@@ -52,46 +80,35 @@ export default function Footer() {
               Premium financial tools designed for precision and ease of use. 
               Helping you make smarter decisions with data-driven insights.
             </p>
-          </div>
-
-          {/* Links Section */}
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
-            <div className="col-span-1">
-              <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-6">Calculators</h4>
-              <ul className="space-y-4">
-                {NAV_LINKS.slice(0, 3).map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-slate-500 hover:text-blue-600 font-bold transition-colors uppercase tracking-tight">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="col-span-1">
-              <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-6 invisible md:visible">More</h4>
-              <ul className="space-y-4">
-                {NAV_LINKS.slice(3).map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-slate-500 hover:text-blue-600 font-bold transition-colors uppercase tracking-tight">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            
             {/* Conditional Location Section */}
             {(city || loading) && (
-              <div className="col-span-2 sm:col-span-1">
-                <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-6">Location</h4>
+              <div className="pt-4">
+                <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-2">Service Node</h4>
                 <div className="flex flex-col gap-4">
-                   <span className="text-sm font-bold text-slate-400 uppercase tracking-widest animate-in fade-in duration-500">
-                     {loading ? 'Detecting...' : city}
+                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                     {loading ? 'Detecting Location...' : `Regional Access: ${city}`}
                    </span>
                 </div>
               </div>
             )}
+          </div>
+
+          {/* Links Section */}
+          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {FOOTER_SECTIONS.map((section) => (
+              <div key={section.title} className="col-span-1">
+                <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-6">{section.title}</h4>
+                <ul className="space-y-4">
+                  {section.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="text-sm text-slate-500 hover:text-blue-600 font-bold transition-colors uppercase tracking-tight">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
