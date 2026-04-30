@@ -19,7 +19,7 @@ function BMIPageContent() {
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="max-w-screen-2xl mx-auto  pt-8">
         <div className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             BMI & Body Mass Index Calculator

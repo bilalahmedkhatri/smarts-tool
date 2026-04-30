@@ -64,11 +64,13 @@ export default function Header() {
   const { setSettingsOpen } = useSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   // Close mobile menu on path change
   useEffect(() => {
     setMobileMenuOpen(false);
     setOpenMobileSubmenu(null);
+    setIsNavigating(false);
   }, [pathname]);
 
   // Handle escape key
@@ -82,133 +84,138 @@ export default function Header() {
 
   return (
     <>
-      <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-3.5 flex justify-between items-center shrink-0 sticky top-0 z-40 transition-all duration-300">
-        {/* Logo */}
-        <Link 
-          href="/" 
-          className="flex items-center gap-2.5 shrink-0 hover:opacity-80 transition-opacity"
-        >
-          <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200/50">
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <span className="font-black text-xl tracking-tight text-slate-900 hidden xs:block">
-            Smart<span className="text-blue-600">Tools</span>
-          </span>
-        </Link>
+      {/* Top Loading Bar */}
+      {isNavigating && (
+        <div className="fixed top-0 left-0 right-0 h-1 z-[100] overflow-hidden">
+          <div className="h-full bg-blue-600 animate-loading-bar" />
+        </div>
+      )}
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/50 p-1 rounded-2xl border border-slate-200/50">
-          {NAV_LINKS.map((link) => {
-            if ('items' in link && link.items) {
-              const isActive = link.items.some(item => 
-                item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
-              );
-              return (
-                <div key={link.label} className="relative group">
-                  <button
-                    className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
-                      isActive
+      <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 transition-all duration-300">
+        <div className="container mx-auto px-4 py-3.5 flex justify-between items-center">
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 shrink-0 hover:opacity-80 transition-opacity"
+          >
+            <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200/50">
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span className="font-black text-xl tracking-tight text-slate-900 hidden xs:block">
+              Smart<span className="text-blue-600">Tools</span>
+            </span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/50 p-1 rounded-2xl border border-slate-200/50">
+            {NAV_LINKS.map((link) => {
+              if ('items' in link && link.items) {
+                const isActive = link.items.some(item =>
+                  item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+                );
+                return (
+                  <div key={link.label} className="relative group">
+                    <button
+                      className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${isActive
                         ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200'
                         : 'text-slate-500 hover:text-slate-900 hover:bg-white/50'
-                    }`}
-                  >
-                    {link.label}
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180`} />
-                  </button>
-                  
-                  {/* Dropdown Menu */}
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                    <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-200/50 overflow-hidden min-w-[200px] p-1.5">
-                      {link.items?.map((item) => {
-                        const isItemActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className={`block px-4 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-colors ${
-                              isItemActive
+                        }`}
+                    >
+                      {link.label}
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180`} />
+                    </button>
+
+                    {/* Dropdown Menu */}
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-200/50 overflow-hidden min-w-[200px] p-1.5">
+                        {link.items?.map((item) => {
+                          const isItemActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setIsNavigating(true)}
+                              className={`block px-4 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all active:scale-[0.98] ${isItemActive
                                 ? 'bg-blue-50 text-blue-600'
-                                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        );
-                      })}
+                                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100'
+                                }`}
+                            >
+                              {item.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-                </div>
+                );
+              }
+
+              const isActive = (link as any).href === '/' ? pathname === '/' : pathname.startsWith((link as any).href);
+              return (
+                <Link
+                  key={(link as any).href}
+                  href={(link as any).href}
+                  onClick={() => setIsNavigating(true)}
+                  className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all duration-200 active:scale-[0.98] ${isActive
+                    ? 'bg-white text-blue-600 shadow-lg ring-1 ring-slate-200'
+                    : 'text-slate-500 hover:text-blue-900 hover:bg-gray-500 active:bg-slate-100'
+                    }`}
+                >
+                  {link.label}
+                </Link>
               );
-            }
+            })}
+          </nav>
 
-            const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
-                  isActive
-                    ? 'bg-white text-blue-600 shadow-sm ring-1 ring-slate-200'
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-white/50'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+          {/* Action Buttons */}
+          <div className="flex items-center gap-2">
+            {/* Settings Button (Desktop Only) */}
+            <button
+              onClick={() => setSettingsOpen(true)}
+              className="hidden md:flex items-center justify-center gap-2 h-11 px-4 sm:px-5 bg-slate-900 text-white rounded-2xl text-[11px] font-black uppercase tracking-widest hover:bg-slate-800 active:scale-95 transition-all shadow-xl shadow-slate-200 hover:shadow-slate-300"
+              aria-label="App preferences"
+            >
+              <Settings2 className="w-4 h-4" />
+              <span className="hidden lg:inline">Preferences</span>
+            </button>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-2">
-          {/* Settings Button (Desktop Only) */}
-          <button
-            onClick={() => setSettingsOpen(true)}
-            className="hidden md:flex items-center justify-center gap-2 h-11 px-4 sm:px-5 bg-slate-900 text-white rounded-2xl text-[11px] font-black uppercase tracking-widest hover:bg-slate-800 active:scale-95 transition-all shadow-xl shadow-slate-200 hover:shadow-slate-300"
-            aria-label="App preferences"
-          >
-            <Settings2 className="w-4 h-4" />
-            <span className="hidden lg:inline">Preferences</span>
-          </button>
-
-          {/* Mobile Menu Toggle */}
-          <button 
-            onClick={() => setMobileMenuOpen(true)}
-            className="md:hidden w-11 h-11 flex items-center justify-center text-slate-600 hover:bg-slate-100/80 rounded-2xl transition-all active:scale-90"
-            aria-label="Open navigation menu"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden w-11 h-11 flex items-center justify-center text-slate-600 hover:bg-slate-100/80 rounded-2xl transition-all active:scale-90"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Mobile Drawer Navigation */}
-      <div 
-        className={`fixed inset-0 z-[100] md:hidden transition-all duration-500 ${
-          mobileMenuOpen ? 'visible' : 'invisible'
-        }`}
+      <div
+        className={`fixed inset-0 z-[100] md:hidden transition-all duration-500 ${mobileMenuOpen ? 'visible' : 'invisible'
+          }`}
       >
         {/* Glass Overlay */}
-        <div 
-          className={`absolute inset-0 bg-slate-900/60 backdrop-blur-md transition-opacity duration-500 ease-in-out ${
-            mobileMenuOpen ? 'opacity-100' : 'opacity-0'
-          }`}
+        <div
+          className={`absolute inset-0 bg-slate-900/60 backdrop-blur-md transition-opacity duration-500 ease-in-out ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'
+            }`}
           onClick={() => setMobileMenuOpen(false)}
         />
 
         {/* Drawer Content */}
-        <aside 
-          className={`absolute top-0 right-0 h-full w-full max-w-[320px] bg-white shadow-2xl transition-all duration-500 flex flex-col overflow-hidden ${
-            mobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
-          }`}
+        <aside
+          className={`absolute top-0 right-0 h-full w-full max-w-[320px] bg-white shadow-2xl transition-all duration-500 flex flex-col overflow-hidden ${mobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+            }`}
         >
           {/* Menu Header */}
           <div className="p-6 flex items-center justify-between">
-             <span className="font-black text-xl tracking-tight text-slate-900">
-                Menu
-             </span>
-            <button 
+            <span className="font-black text-xl tracking-tight text-slate-900">
+              Menu
+            </span>
+            <button
               onClick={() => setMobileMenuOpen(false)}
               className="w-11 h-11 flex items-center justify-center text-slate-400 hover:bg-slate-100 rounded-2xl transition-all active:scale-90"
               aria-label="Close menu"
@@ -223,16 +230,15 @@ export default function Header() {
             {NAV_LINKS.map((link) => {
               if ('items' in link && link.items) {
                 const isOpen = openMobileSubmenu === link.label;
-                const isActive = link.items.some(item => 
-                    item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+                const isActive = link.items.some(item =>
+                  item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
                 );
                 return (
                   <div key={link.label} className="space-y-1">
                     <button
                       onClick={() => setOpenMobileSubmenu(isOpen ? null : link.label)}
-                      className={`w-full flex items-center justify-between py-4 px-4 rounded-xl transition-all duration-300 ${
-                        isActive ? 'text-blue-600 bg-blue-50/50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                      }`}
+                      className={`w-full flex items-center justify-between py-4 px-4 rounded-xl transition-all duration-300 ${isActive ? 'text-blue-600 bg-blue-50/50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                        }`}
                     >
                       <span className="text-sm font-black uppercase tracking-widest">{link.label}</span>
                       <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
@@ -245,9 +251,9 @@ export default function Header() {
                             <Link
                               key={item.href}
                               href={item.href}
-                              className={`flex items-center justify-between py-3 px-4 rounded-xl transition-all ${
-                                isItemActive ? 'text-blue-600' : 'text-slate-500 hover:text-slate-900'
-                              }`}
+                              onClick={() => setIsNavigating(true)}
+                              className={`flex items-center justify-between py-3 px-4 rounded-xl transition-all active:scale-[0.98] active:bg-slate-50 ${isItemActive ? 'text-blue-600' : 'text-slate-500 hover:text-slate-900'
+                                }`}
                             >
                               <span className="text-[11px] font-bold uppercase tracking-widest">{item.label}</span>
                               <ArrowRight className="w-3 h-3" />
@@ -260,21 +266,19 @@ export default function Header() {
                 );
               }
 
-              const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+              const isActive = (link as any).href === '/' ? pathname === '/' : pathname.startsWith((link as any).href);
               return (
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`group flex items-center justify-between py-4 px-4 rounded-xl transition-all duration-300 ${
-                    isActive 
-                      ? 'text-blue-600 bg-blue-50/50' 
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                  }`}
+                  key={(link as any).href}
+                  href={(link as any).href}
+                  className={`group flex items-center justify-between py-4 px-4 rounded-xl transition-all duration-300 ${isActive
+                    ? 'text-blue-600 bg-blue-50/50'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    }`}
                 >
                   <span className="text-sm font-black uppercase tracking-widest">{link.label}</span>
-                  <ArrowRight className={`w-4 h-4 transition-all duration-300 ${
-                    isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'
-                  }`} />
+                  <ArrowRight className={`w-4 h-4 transition-all duration-300 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'
+                    }`} />
                 </Link>
               );
             })}

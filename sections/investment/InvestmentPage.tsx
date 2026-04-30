@@ -14,7 +14,7 @@ function InvestmentCalculatorContent() {
   if (!isLoaded) return null;
 
   return (
-    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-screen-2xl mx-auto  py-8 sm:py-12">
       <div className="mb-8">
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
           Investment Growth Calculator

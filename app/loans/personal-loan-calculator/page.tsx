@@ -21,9 +21,9 @@ export default function PersonalLoanCalculatorPage() {
   ];
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="container mx-auto py-8 max-w-4xl">
       <FaqSchema faqs={faqs} />
-      
+
       <header className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Personal Loan Calculator</h1>
         <p className="text-lg text-slate-600">
@@ -39,7 +39,7 @@ export default function PersonalLoanCalculatorPage() {
         <p>
           Enter the total amount you want to borrow, the expected interest rate (APR), and how long you want to take to repay it (the term). The calculator will show your expected monthly payment and total cost.
         </p>
-        
+
         <h3>Required Inputs</h3>
         <ul>
           <li><strong>Loan Amount:</strong> The total amount of money you are borrowing.</li>

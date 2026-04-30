@@ -62,7 +62,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto border-t border-slate-200 bg-white pt-16 pb-8">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-screen-2xl mx-auto ">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
           {/* Brand Section */}
           <div className="md:col-span-4 space-y-6">
@@ -77,7 +77,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-slate-500 text-sm max-w-sm leading-relaxed font-medium">
-              Premium financial tools designed for precision and ease of use. 
+              Premium financial tools designed for precision and ease of use.
               Helping you make smarter decisions with data-driven insights.
             </p>
             {/* Conditional Location Section */}
@@ -85,9 +85,9 @@ export default function Footer() {
               <div className="pt-4">
                 <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-2">Service Node</h4>
                 <div className="flex flex-col gap-4">
-                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-                     {loading ? 'Detecting Location...' : `Regional Access: ${city}`}
-                   </span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                    {loading ? 'Detecting Location...' : `Regional Access: ${city}`}
+                  </span>
                 </div>
               </div>
             )}
