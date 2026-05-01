@@ -1,5 +1,6 @@
 import RetirementPage from '@/sections/investing/RetirementPage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Retirement Calculator | Plan Your Nest Egg & Income',
@@ -11,5 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <RetirementPage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Retirement Calculator"
+        description="Estimate your total retirement savings and monthly retirement income."
+        url="/investing/retirement-calculator"
+      />
+      <RetirementPage />
+    </>
+  );
 }

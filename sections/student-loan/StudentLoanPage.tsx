@@ -7,6 +7,8 @@ import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
+import studentLoanContent from '@/lib/data/student-loan-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 function StudentLoanPageContent() {
   const { settings } = useSettings();
@@ -39,28 +41,7 @@ function StudentLoanPageContent() {
             </div>
           }
           seo={!settings.expertMode ? (
-            <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
-              <div className="max-w-3xl">
-                <h2 className="text-2xl font-bold text-slate-800 mb-6">How Student Loan Interest Works</h2>
-                <div className="prose prose-slate prose-indigo max-w-none space-y-6 text-slate-600">
-                  <p>
-                    Most student loans use <strong>simple daily interest</strong>. This means interest is calculated based on your principal balance every day. As you pay down your principal, the amount of interest that accrues each day decreases.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">The Power of Extra Payments</h3>
-                  <p>
-                    When you make a payment larger than your minimum requirement, the extra amount typically goes directly toward your principal balance (after any accrued interest is paid). Reducing your principal faster means less interest will accrue in the future, creating a "snowball effect" that can shave years off your repayment timeline.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">Standard vs. Extended Repayment</h3>
-                  <ul className="list-disc pl-5 space-y-2">
-                    <li><strong>Standard Plan:</strong> Fixed payments for up to 10 years. This usually results in the lowest total interest paid.</li>
-                    <li><strong>Extended Plan:</strong> Payments for up to 25 years. Lower monthly payments, but significantly more interest over time.</li>
-                    <li><strong>Income-Driven:</strong> Payments based on your income, not your balance. These may lead to loan forgiveness after 20-25 years.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+            <GenericSEO content={studentLoanContent as SEOContent} />
           ) : undefined}
         />
       </div>

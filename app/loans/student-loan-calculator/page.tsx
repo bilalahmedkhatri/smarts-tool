@@ -1,5 +1,6 @@
 import StudentLoanPage from '@/sections/student-loan/StudentLoanPage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Student Loan Calculator | Monthly Payment & Payoff Estimator',
@@ -11,5 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <StudentLoanPage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Student Loan Calculator"
+        description="Calculate your monthly student loan payments and payoff timeline."
+        url="/loans/student-loan-calculator"
+      />
+      <StudentLoanPage />
+    </>
+  );
 }

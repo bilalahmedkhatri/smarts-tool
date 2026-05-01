@@ -1,5 +1,6 @@
 import TaxPage from '@/sections/salary-tax/TaxPage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Salary Tax Calculator 2025 | Free US Take-Home Pay Estimator',
@@ -17,5 +18,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <TaxPage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Income Tax Calculator"
+        description="Calculate your US take-home pay for 2025 including federal and state taxes."
+        url="/tax/income-tax-calculator"
+      />
+      <TaxPage />
+    </>
+  );
 }

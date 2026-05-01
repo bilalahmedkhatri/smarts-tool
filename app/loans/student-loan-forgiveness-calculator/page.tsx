@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import StudentLoanForgivenessClient from './StudentLoanForgivenessClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Student Loan Forgiveness Calculator – PSLF & IDR Estimate',
   description: 'Estimate your Public Service Loan Forgiveness (PSLF) and Income-Driven Repayment (IDR) forgiveness timeline and amounts.',
+  keywords: ['student loan forgiveness calculator', 'PSLF calculator', 'IDR forgiveness estimator', 'loan discharge calculator'],
 };
 
 export default function StudentLoanForgivenessCalculatorPage() {
@@ -22,6 +24,11 @@ export default function StudentLoanForgivenessCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Student Loan Forgiveness Calculator"
+        description="Estimate your Public Service Loan Forgiveness (PSLF) and Income-Driven Repayment (IDR) forgiveness timeline."
+        url="/loans/student-loan-forgiveness-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

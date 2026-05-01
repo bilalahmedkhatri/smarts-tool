@@ -1,5 +1,6 @@
 import RefinancePage from '@/sections/loans/MortgageRefinancePage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Mortgage Refinance Calculator | Break-Even & Savings Estimator',
@@ -11,5 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <RefinancePage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Mortgage Refinance Calculator"
+        description="Calculate your monthly savings and break-even point when refinancing your mortgage."
+        url="/loans/refinance-calculator"
+      />
+      <RefinancePage />
+    </>
+  );
 }

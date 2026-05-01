@@ -7,6 +7,8 @@ import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
+import creditCardContent from '@/lib/data/credit-card-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 function CreditCardPageContent() {
   const { settings } = useSettings();
@@ -39,32 +41,7 @@ function CreditCardPageContent() {
             </div>
           }
           seo={!settings.expertMode ? (
-            <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
-              <div className="max-w-3xl">
-                <h2 className="text-2xl font-bold text-slate-800 mb-6">Mastering Your Credit Card Debt</h2>
-                <div className="prose prose-slate prose-indigo max-w-none space-y-6 text-slate-600">
-                  <p>
-                    Credit card debt is one of the most expensive forms of borrowing due to high interest rates. Developing a clear payoff plan is the first step toward financial freedom.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">The "Snowball" vs. "Avalanche" Methods</h3>
-                  <ul className="list-disc pl-5 space-y-2">
-                    <li><strong>Debt Avalanche:</strong> Pay off the card with the highest interest rate first. This saves you the most money in the long run.</li>
-                    <li><strong>Debt Snowball:</strong> Pay off the card with the smallest balance first. This provides quick psychological wins that help keep you motivated.</li>
-                  </ul>
-
-                  <h3 className="text-xl font-bold text-slate-800">Why Minimum Payments Are a Trap</h3>
-                  <p>
-                    Credit card companies usually set minimum payments at 2-3% of your balance. Because interest is charged on the remaining balance every month, paying only the minimum means you're barely touching the principal. This can lead to debt that takes decades to pay off.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">Strategies to Speed Up Payoff</h3>
-                  <p>
-                    Consider a **balance transfer** to a card with 0% introductory APR if you have good credit. Alternatively, a **debt consolidation loan** might offer a lower interest rate than your credit cards, allowing you to pay off the debt faster with a fixed monthly payment.
-                  </p>
-                </div>
-              </div>
-            </section>
+            <GenericSEO content={creditCardContent as SEOContent} />
           ) : undefined}
         />
       </div>

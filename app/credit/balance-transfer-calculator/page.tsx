@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import BalanceTransferClient from './BalanceTransferClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Balance Transfer Calculator – Credit Card Savings Estimate',
   description: 'Estimate savings from transferring credit card balances to lower APR or 0% introductory cards.',
+  keywords: ['balance transfer calculator', 'credit card balance transfer savings', '0 APR transfer calculator', 'debt transfer calculator'],
 };
 
 export default function BalanceTransferCalculatorPage() {
@@ -22,6 +24,11 @@ export default function BalanceTransferCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Balance Transfer Calculator"
+        description="Estimate savings from transferring credit card balances to lower APR cards."
+        url="/credit/balance-transfer-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

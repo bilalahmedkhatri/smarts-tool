@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import PaycheckClient from './PaycheckClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Paycheck Calculator – Salary After Tax Estimate',
   description: 'Calculate net salary, paycheck deductions, and take-home pay after federal taxes.',
+  keywords: ['paycheck calculator', 'salary after tax', 'take home pay calculator', 'net pay estimator', 'biweekly paycheck calculator'],
 };
 
 export default function PaycheckCalculatorPage() {
@@ -22,6 +24,11 @@ export default function PaycheckCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Paycheck Calculator"
+        description="Estimate your paycheck after federal taxes, FICA deductions, and benefits."
+        url="/tax/paycheck-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

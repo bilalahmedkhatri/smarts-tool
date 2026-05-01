@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import SixOneOneAutoLoanClient from './SixOneOneAutoLoanClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: '611 Credit Score Auto Loan Calculator – Subprime Rates & Payments',
   description: 'Estimate your monthly car payment and interest rate if you have a 611 credit score (subprime credit tier).',
+  keywords: ['611 credit score auto loan', 'bad credit car loan calculator', 'subprime auto loan calculator', 'poor credit car financing'],
 };
 
 export default function SixOneOneAutoLoanCalculatorPage() {
@@ -22,6 +24,11 @@ export default function SixOneOneAutoLoanCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="611 Credit Score Auto Loan Calculator"
+        description="Estimate your monthly car payment and interest rate if you have a 611 credit score."
+        url="/loans/611-credit-score-auto-loan-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

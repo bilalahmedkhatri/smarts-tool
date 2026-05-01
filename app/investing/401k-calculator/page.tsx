@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import Four01kClient from './Four01kClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: '401k Calculator – Retirement Contribution Growth Estimate',
   description: 'Estimate 401k growth, employer matching, and retirement account balance over time.',
+  keywords: ['401k calculator', 'retirement contribution calculator', '401k growth estimator', 'employer match calculator'],
 };
 
 export default function Four01kCalculatorPage() {
@@ -22,6 +24,11 @@ export default function Four01kCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="401k Calculator"
+        description="Estimate 401k growth, employer matching, and retirement account balance over time."
+        url="/investing/401k-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

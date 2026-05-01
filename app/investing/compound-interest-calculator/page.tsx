@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import CompoundInterestClient from './CompoundInterestClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Compound Interest Calculator – Investment Growth Estimator',
   description: 'Estimate future investment growth with compound interest, monthly contributions, and annual returns.',
+  keywords: ['compound interest calculator', 'investment growth calculator', 'savings calculator with compound interest', 'future value calculator'],
 };
 
 export default function CompoundInterestCalculatorPage() {
@@ -22,6 +24,11 @@ export default function CompoundInterestCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Compound Interest Calculator"
+        description="Estimate future investment growth with compound interest, monthly contributions, and annual returns."
+        url="/investing/compound-interest-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

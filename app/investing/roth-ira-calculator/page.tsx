@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import RothIraClient from './RothIraClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Roth IRA Calculator – Retirement Growth & Contribution Estimate',
   description: 'Estimate Roth IRA account growth and retirement contributions with our free calculator.',
+  keywords: ['Roth IRA calculator', 'roth ira contribution limit', 'roth vs traditional ira', 'retirement account calculator'],
 };
 
 export default function RothIraCalculatorPage() {
@@ -22,6 +24,11 @@ export default function RothIraCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Roth IRA Calculator"
+        description="Estimate Roth IRA account growth and retirement contributions."
+        url="/investing/roth-ira-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

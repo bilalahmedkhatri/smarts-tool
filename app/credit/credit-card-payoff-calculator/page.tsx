@@ -1,5 +1,6 @@
 import CreditCardPage from '@/sections/credit/CreditCardPage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Credit Card Payoff Calculator | Debt Reduction Strategy',
@@ -11,5 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <CreditCardPage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Credit Card Payoff Calculator"
+        description="Calculate how long it will take to pay off your credit card debt."
+        url="/credit/credit-card-payoff-calculator"
+      />
+      <CreditCardPage />
+    </>
+  );
 }

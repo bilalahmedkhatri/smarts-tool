@@ -1,0 +1,47 @@
+{
+  "title": "Personal Loan Calculator & Debt Consolidation Tool",
+  "valueProposition": "Simplify your finances with our personal loan calculator and debt consolidation tools. Compare monthly payments, total interest, and find the most cost-effective way to borrow money or pay off existing high-interest debt.",
+  "keyFeatures": [
+    "Versatile personal loan calculator for home improvements, weddings, or emergencies.",
+    "Integrated debt consolidation calculator to see how much you save by grouping payments.",
+    "Quickly estimate monthly costs based on your credit score and desired loan term."
+  ],
+  "educationalSections": [
+    {
+      "title": "The Benefits of Debt Consolidation",
+      "content": "Consolidating multiple high-interest debts into a single personal loan can lower your overall interest rate and simplify your monthly budget. Use our debt consolidation calculator to see the potential savings in both time and money."
+    },
+    {
+      "title": "Understanding APR and Fees",
+      "content": "When comparing loans, always look at the Annual Percentage Rate (APR), which includes both interest and origination fees. Our personal loan calculator helps you see the true cost of borrowing beyond just the advertised interest rate."
+    },
+    {
+      "title": "Choosing the Right Loan Term",
+      "content": "A shorter loan term means higher monthly payments but lower total interest. Use our loan comparison tools to find the perfect balance that fits your monthly cash flow while minimizing the total cost of the debt."
+    }
+  ],
+  "proTips": [
+    {
+      "tag": "Credit Impact",
+      "text": "Before applying, use our personal loan calculator to estimate payments. Multiple hard credit inquiries can temporarily lower your score, so research terms thoroughly first."
+    },
+    {
+      "tag": "Prepayment",
+      "text": "Look for loans without prepayment penalties. Making extra payments can significantly reduce your total interest cost and get you debt-free sooner."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a debt consolidation loan save money?",
+      "answer": "Yes, if the personal loan's APR is lower than the weighted average interest rate of your current debts. Our debt consolidation calculator can give you an exact savings figure."
+    },
+    {
+      "question": "How do I calculate a personal loan payment?",
+      "answer": "Input your loan amount, interest rate, and term into our personal loan calculator to get an instant breakdown of your monthly payment and total interest cost."
+    },
+    {
+      "question": "Can I use a personal loan for home improvements?",
+      "answer": "Absolutely. Personal loans are a popular alternative to home equity loans for smaller projects. Use our calculator to see if the monthly payment fits your renovation budget."
+    }
+  ]
+}

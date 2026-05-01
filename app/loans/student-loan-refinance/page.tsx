@@ -1,5 +1,6 @@
 import RefinancePage from '@/sections/student-loan/RefinancePage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Student Loan Refinance Calculator | Compare Rates & Savings',
@@ -11,5 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <RefinancePage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Student Loan Refinance Calculator"
+        description="See how much you can save by refinancing your student loans."
+        url="/loans/student-loan-refinance"
+      />
+      <RefinancePage />
+    </>
+  );
 }

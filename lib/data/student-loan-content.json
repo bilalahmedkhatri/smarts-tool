@@ -1,0 +1,47 @@
+{
+  "title": "Student Loan Calculator & Debt Payoff Estimator",
+  "valueProposition": "Take control of your educational debt with our comprehensive student loan calculator and payoff estimator. Map out your journey to financial freedom by comparing repayment plans, including the SAVE plan and PSLF forgiveness options.",
+  "keyFeatures": [
+    "Dynamic student debt payoff calculator with interest deduction estimates.",
+    "Integrated SAVE plan calculator and PSLF calculator for federal loan optimization.",
+    "Compare standard repayment against student loan forgiveness calculator projections."
+  ],
+  "educationalSections": [
+    {
+      "title": "Navigating Federal Repayment Plans",
+      "content": "Federal loans offer various income-driven repayment options. Using a SAVE plan calculator helps you determine if this new plan lowers your monthly commitment, while our PSLF calculator estimates your timeline for public service forgiveness."
+    },
+    {
+      "title": "The Power of Extra Payments",
+      "content": "Reducing your principal early can save thousands in interest. Our student debt payoff calculator shows exactly how much time and money you save by adding even small amounts to your monthly payment."
+    },
+    {
+      "title": "Understanding Interest Deductions",
+      "content": "You may be eligible to deduct a portion of your interest payments on your taxes. Use our student loan interest deduction calculator to estimate your potential tax savings and improve your overall take-home pay."
+    }
+  ],
+  "proTips": [
+    {
+      "tag": "Refinancing",
+      "text": "If you have high-interest private loans, consider a student loan refinance to secure a lower rate. Compare your current terms using our student loan calculator first."
+    },
+    {
+      "tag": "Forgiveness",
+      "text": "Always check eligibility for programs like the SAVE plan. A student loan forgiveness calculator can help you decide if staying in the federal system is better than refinancing."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does the SAVE plan calculator work?",
+      "answer": "The SAVE plan calculator uses your discretionary income and family size to estimate your monthly payment, often resulting in $0 payments for lower earners."
+    },
+    {
+      "question": "Can I calculate my PSLF forgiveness date?",
+      "answer": "Yes, our PSLF calculator helps you track your 120 qualifying payments and estimates the remaining balance that will be forgiven tax-free."
+    },
+    {
+      "question": "What is the student loan interest deduction limit?",
+      "answer": "Currently, you can deduct up to $2,500 in student loan interest. Our student loan interest deduction calculator helps you estimate the impact on your annual tax return."
+    }
+  ]
+}

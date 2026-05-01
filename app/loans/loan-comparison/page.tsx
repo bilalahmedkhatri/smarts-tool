@@ -1,5 +1,6 @@
 import LoanComparisonPage from '@/sections/loan-comparison/LoanComparisonPage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Loan Comparison Calculator | Compare Interest Rates & Terms',
@@ -17,5 +18,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LoanComparisonPage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Loan Comparison Calculator"
+        description="Compare multiple loan scenarios side-by-side to find the best interest rates and terms."
+        url="/loans/loan-comparison"
+      />
+      <LoanComparisonPage />
+    </>
+  );
 }

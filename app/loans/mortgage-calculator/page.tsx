@@ -1,5 +1,6 @@
 import MortgagePage from '@/sections/mortgage/MortgagePage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Mortgage Calculator | Estimate Monthly House Payments',
@@ -17,5 +18,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <MortgagePage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Mortgage Calculator"
+        description="Calculate monthly mortgage payments including principal, interest, taxes, and insurance."
+        url="/loans/mortgage-calculator"
+      />
+      <MortgagePage />
+    </>
+  );
 }

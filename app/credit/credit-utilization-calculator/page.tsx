@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import CreditUtilizationClient from './CreditUtilizationClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Credit Utilization Calculator – Credit Score Ratio Estimate',
   description: 'Calculate your credit utilization ratio and estimate how it affects your credit score.',
+  keywords: ['credit utilization calculator', 'credit score ratio', 'utilization rate calculator', 'improve credit score calculator'],
 };
 
 export default function CreditUtilizationCalculatorPage() {
@@ -22,6 +24,11 @@ export default function CreditUtilizationCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Credit Utilization Calculator"
+        description="Calculate your credit utilization ratio and see its impact on your credit score."
+        url="/credit/credit-utilization-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

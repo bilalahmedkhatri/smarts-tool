@@ -1,5 +1,6 @@
 import AutoLoanPage from '@/sections/loans/AutoLoanPage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Auto Loan Calculator | Estimate Monthly Car Payments',
@@ -11,5 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AutoLoanPage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="Auto Loan Calculator"
+        description="Calculate your monthly car loan payment, total interest, and vehicle cost."
+        url="/loans/auto-loan-calculator"
+      />
+      <AutoLoanPage />
+    </>
+  );
 }

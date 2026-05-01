@@ -1,0 +1,47 @@
+{
+  "title": "Retirement Calculator & Investment Growth Tool",
+  "valueProposition": "Secure your future with our advanced retirement calculator and 401k calculator. Visualize the power of long-term growth with our compound interest calculator and optimize your contributions for an early retirement.",
+  "keyFeatures": [
+    "Precise 401k calculator with employer match and tax-deferred growth projections.",
+    "Comprehensive roth ira calculator and ira contribution calculator for tax-free growth.",
+    "Interactive compound interest calculator to see how small contributions build wealth."
+  ],
+  "educationalSections": [
+    {
+      "title": "Maximizing Your 401k Contributions",
+      "content": "A 401k is one of the most powerful retirement tools. Our 401k calculator helps you understand how increasing your contribution percentage reduces your taxable income while building a significant nest egg over time."
+    },
+    {
+      "title": "The Power of Compounding",
+      "content": "Time is your greatest asset in investing. Use our compound interest calculator to see how reinvested dividends and consistent contributions accelerate your wealth accumulation through the magic of compounding."
+    },
+    {
+      "title": "Planning for Early Retirement",
+      "content": "If you're aiming for financial independence, our early retirement calculator can help you determine your 'FIRE' number. Factor in your current savings, expected expenses, and roth ira calculator projections to see if you're on track."
+    }
+  ],
+  "proTips": [
+    {
+      "tag": "Tax Strategy",
+      "text": "Maximize your IRA contribution calculator limits every year. Diversifying between Traditional and Roth accounts can provide significant tax flexibility in retirement."
+    },
+    {
+      "tag": "Employer Match",
+      "text": "Never leave 'free money' on the table. Ensure your 401k calculator inputs reflect at least the minimum contribution required to receive your full employer match."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much should I contribute to my 401k?",
+      "answer": "Use our 401k calculator to see how different percentages affect your take-home pay. Most experts recommend at least 10-15% of your gross income, including employer matches."
+    },
+    {
+      "question": "What is the difference between a Roth and Traditional IRA?",
+      "answer": "A roth ira calculator shows tax-free growth and withdrawals, while a Traditional IRA provides an immediate tax deduction. Our ira contribution calculator helps you optimize both based on your current tax bracket."
+    },
+    {
+      "question": "How do I calculate early retirement?",
+      "answer": "Our early retirement calculator uses the '4% rule' and your expected annual expenses to determine the total portfolio size needed to sustain your lifestyle indefinitely."
+    }
+  ]
+}

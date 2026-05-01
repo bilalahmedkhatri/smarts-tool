@@ -1,21 +1,31 @@
 import { Metadata } from 'next';
-import MortgagePage from '@/sections/mortgage/MortgagePage';
+import HomePage from '@/sections/home/HomePage';
 
 export const metadata: Metadata = {
-  title: 'Free Mortgage Calculator | Calculate Monthly Payments',
-  description: 'Easily calculate your monthly mortgage payment including principal, interest, taxes, and insurance. See your amortization schedule instantly.',
-  keywords: ['mortgage calculator', 'home loan estimator', 'amortization schedule', 'monthly house payment', 'property tax calculator', 'mortgage interest'],
+  title: 'SmartTools | Free Financial Calculators & Planning Tools',
+  description: 'Access 20+ professional-grade financial calculators. Calculate mortgages, student loans, taxes, retirement growth, and credit payoff strategies for free.',
+  keywords: [
+    'free financial calculators', 
+    'mortgage calculator', 
+    'loan payment estimator', 
+    'tax calculator 2025', 
+    'retirement planner', 
+    'student loan forgiveness calculator',
+    'auto loan calculator',
+    'debt to income ratio calculator',
+    'compound interest calculator'
+  ],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Free Mortgage Calculator | Calculate Monthly Payments',
-    description: 'Calculate your monthly mortgage payment including principal, interest, taxes, and insurance.',
+    title: 'SmartTools | Professional Financial Calculators',
+    description: 'Accurate, fast, and free financial tools for all your planning needs.',
     url: '/',
     type: 'website',
   },
 };
 
 export default function Home() {
-  return <MortgagePage />;
+  return <HomePage />;
 }

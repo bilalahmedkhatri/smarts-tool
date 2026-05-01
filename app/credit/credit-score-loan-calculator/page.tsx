@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import CreditScoreLoanClient from './CreditScoreLoanClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Loan Calculator by Credit Score – Approval Estimate & Monthly Payment',
   description: 'Estimate loan approval likelihood and monthly payments based on your credit score range.',
+  keywords: ['loan calculator by credit score', 'credit score impact on loans', 'interest rate by credit score', 'loan approval odds'],
 };
 
 export default function CreditScoreLoanCalculatorPage() {
@@ -22,6 +24,11 @@ export default function CreditScoreLoanCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Loan Calculator by Credit Score"
+        description="Estimate loan approval likelihood and monthly payments based on your credit score."
+        url="/credit/credit-score-loan-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

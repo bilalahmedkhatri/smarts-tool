@@ -4,6 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Financial Blog & Guides – SmartTools',
   description: 'Expert advice, financial guides, and tips on mortgages, personal loans, credit cards, investing, and more.',
+  keywords: ['financial blog', 'money tips', 'personal finance guides', 'investment advice', 'loan tips'],
 };
 
 const blogPosts = [

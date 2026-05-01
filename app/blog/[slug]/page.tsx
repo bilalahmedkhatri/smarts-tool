@@ -88,6 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} – SmartTools Blog`,
     description: post.content.substring(0, 160).replace(/<[^>]*>?/gm, '') + '...',
+    keywords: [post.category, post.title.toLowerCase(), 'financial guide', 'money tips', 'personal finance'],
   };
 }
 

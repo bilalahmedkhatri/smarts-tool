@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import CapitalGainsClient from './CapitalGainsClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Capital Gains Tax Calculator – Investment Tax Estimate',
   description: 'Estimate taxes owed on stock, crypto, and property capital gains with our free calculator.',
+  keywords: ['capital gains tax calculator', 'stock tax calculator', 'crypto tax estimator', 'investment tax calculator 2025'],
 };
 
 export default function CapitalGainsCalculatorPage() {
@@ -16,12 +18,17 @@ export default function CapitalGainsCalculatorPage() {
     },
     {
       question: "How can I lower my capital gains tax?",
-      answer: "The easiest way to lower your capital gains tax is to hold your investments for more than one year to qualify for long-term rates. You can also offset your gains with capital losses through a strategy called tax-loss harvesting."
+      answer: "The easiest way to lower my capital gains tax is to hold your investments for more than one year to qualify for long-term rates. You can also offset your gains with capital losses through a strategy called tax-loss harvesting."
     }
   ];
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Capital Gains Tax Calculator"
+        description="Estimate taxes owed on stock, crypto, and property capital gains."
+        url="/tax/capital-gains-tax-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

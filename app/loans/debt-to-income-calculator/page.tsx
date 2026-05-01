@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import DebtToIncomeClient from './DebtToIncomeClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Debt-to-Income Ratio Calculator – DTI Mortgage Approval Estimate',
   description: 'Calculate your Debt-to-Income (DTI) ratio to see if you qualify for a mortgage or personal loan.',
+  keywords: ['DTI calculator', 'debt to income ratio', 'mortgage qualification calculator', 'loan approval estimator'],
 };
 
 export default function DebtToIncomeCalculatorPage() {
@@ -22,6 +24,11 @@ export default function DebtToIncomeCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Debt-to-Income Ratio Calculator"
+        description="Calculate your Debt-to-Income (DTI) ratio to see if you qualify for a mortgage or personal loan."
+        url="/loans/debt-to-income-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

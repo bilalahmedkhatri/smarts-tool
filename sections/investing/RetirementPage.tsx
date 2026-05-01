@@ -7,6 +7,8 @@ import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
+import investingContent from '@/lib/data/investing-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 function RetirementPageContent() {
   const { settings } = useSettings();
@@ -39,33 +41,7 @@ function RetirementPageContent() {
             </div>
           }
           seo={!settings.expertMode ? (
-            <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
-              <div className="max-w-3xl">
-                <h2 className="text-2xl font-bold text-slate-800 mb-6">Retirement Planning Essentials</h2>
-                <div className="prose prose-slate prose-indigo max-w-none space-y-6 text-slate-600">
-                  <p>
-                    Planning for retirement is one of the most important financial tasks you'll ever undertake. The earlier you start, the more time your money has to grow through the power of compounding.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">The 4% Rule Explained</h3>
-                  <p>
-                    The 4% rule is a common rule of thumb used to determine how much a retiree should withdraw from their retirement savings each year. The rule suggests that if you withdraw 4% of your initial retirement balance in the first year, and adjust subsequent withdrawals for inflation, your money should last for at least 30 years.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">Accounting for Inflation</h3>
-                  <p>
-                    Inflation reduces the purchasing power of your money over time. While $1 million might seem like a lot today, it will buy significantly less 30 years from now. Our calculator provides an "inflation-adjusted" value to help you understand what your future savings would be worth in today's dollars.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">Maximizing Your Savings</h3>
-                  <ul className="list-disc pl-5 space-y-2">
-                    <li><strong>Employer Match:</strong> If your employer offers a 401(k) match, contribute at least enough to get the full match. It's essentially "free money."</li>
-                    <li><strong>Tax-Advantaged Accounts:</strong> Use Roth IRAs or Traditional IRAs to grow your money with tax benefits.</li>
-                    <li><strong>Automate Contributions:</strong> Treat your retirement savings like a recurring bill that must be paid every month.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+            <GenericSEO content={investingContent as SEOContent} />
           ) : undefined}
         />
       </div>

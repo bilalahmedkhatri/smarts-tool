@@ -1,5 +1,6 @@
 import BMIPage from '@/sections/bmi/BMIPage';
 import { Metadata } from 'next';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Free BMI Calculator | Health & Body Mass Index Tool',
@@ -17,5 +18,15 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <BMIPage />;
+  return (
+    <>
+      <CalculatorSchema 
+        name="BMI Calculator"
+        description="Calculate your Body Mass Index (BMI) quickly and accurately."
+        url="/health-tools/bmi"
+        category="HealthApplication"
+      />
+      <BMIPage />
+    </>
+  );
 }

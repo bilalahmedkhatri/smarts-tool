@@ -1,37 +1,51 @@
 {
-  "title": "How Our Mortgage Calculator Works",
-  "introduction": "Buying a home is one of the most significant financial decisions you'll ever make. Our comprehensive mortgage calculator helps you estimate your true monthly payment by combining factors like your home price, down payment, interest rate, loan term, property taxes, home insurance, and HOA fees.",
-  "sections": [
+  "title": "Mortgage Calculator & Home Loan Estimator",
+  "valueProposition": "Easily estimate your monthly payments with our accurate mortgage calculator with taxes and insurance. Whether you are a first time home buyer or exploring current mortgage rates, our home loan calculator gives you a complete breakdown.",
+  "keyFeatures": [
+    "Comprehensive mortgage payment calculator including principal, interest, and escrow.",
+    "Integrated tools like the FHA loan calculator and VA loan calculator for specific borrowing needs.",
+    "Quickly determine 'how much house can I afford' by exploring different down payments and rates."
+  ],
+  "educationalSections": [
     {
-      "id": 1,
       "title": "Principal & Interest (P&I)",
-      "content": "The main portion of your mortgage payment goes towards the principal (the amount you borrowed) and interest (what the lender charges you to borrow the money). In the early years of your loan, mostly interest is paid. Over time, more of your payment goes towards the principal—a process called amortization."
+      "content": "The core of your mortgage payment goes towards the principal and interest. Utilizing a mortgage rate calculator helps you see how different current mortgage rates affect your long-term amortization and monthly affordability."
     },
     {
-      "id": 2,
-      "title": "Down Payment",
-      "content": "Your down payment directly impacts your loan amount. Putting down 20% or more often helps you avoid paying Private Mortgage Insurance (PMI), saving you hundreds of dollars per month. Our calculator automatically adjusts loan amounts based on your down payment percentage or dollar value."
-    },
-    {
-      "id": 3,
       "title": "Property Taxes & Insurance",
-      "content": "Lenders typically require you to pay a portion of your annual property taxes and homeowners insurance each month into an escrow account. These \"hidden\" costs can significantly increase your monthly payment, which is why our calculator lets you include them for a clear, complete picture."
+      "content": "Our mortgage calculator with taxes and insurance ensures no hidden costs. Escrow payments are factored into your home loan calculator results, providing the total true cost of your monthly housing payment."
     },
     {
-      "id": 4,
-      "title": "Loan Term & Rate",
-      "content": "The length of your loan and your interest rate dictate your total cost. A 15-year loan features higher monthly payments but saves you tens of thousands in interest compared to a 30-year term. Experiment with different rates and terms to find the perfect balance between monthly affordability and long-term savings."
+      "title": "Down Payment & Refinancing",
+      "content": "Adjusting your down payment changes everything. Use our first time home buyer calculator to see the impact of lower down payments, or switch to the refinance calculator if you are looking to lower your existing mortgage payments."
+    },
+    {
+      "title": "Specialized Loan Types",
+      "content": "Different loans have unique requirements. Our FHA loan calculator and VA loan calculator help you estimate payments under these specific programs. Don't forget to account for upfront expenses using a closing cost calculator."
     }
   ],
-  "faqTitle": "Frequently Asked Questions",
-  "faqs": [
+  "proTips": [
     {
-      "question": "What is an amortization schedule?",
-      "answer": "An amortization schedule is a complete table of periodic loan payments, showing the amount of principal and the amount of interest that comprise each payment until the loan is paid off. Our visual chart helps you quickly see how your balance decreases over the years."
+      "tag": "Mortgage Savings",
+      "text": "Regularly check current mortgage rates to see if a refinance calculator can help you lower your monthly payment or shorten your loan term."
     },
     {
-      "question": "How much should my down payment be?",
-      "answer": "While 20% is ideal to avoid PMI (Private Mortgage Insurance), many loans allow down payments as low as 3% or 3.5%. However, lower down payments mean larger loan amounts and higher monthly payments."
+      "tag": "Home Buying",
+      "text": "Before you start shopping, use our mortgage calculator with taxes and insurance to get a realistic 'out-the-door' monthly budget."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does this mortgage calculator include taxes and insurance?",
+      "answer": "Yes, our mortgage calculator with taxes and insurance provides a realistic estimate of your total monthly payment by factoring in property taxes, homeowners insurance, and HOA fees."
+    },
+    {
+      "question": "How can I find out how much house I can afford?",
+      "answer": "Start with our home loan calculator to see estimated monthly costs. By factoring in current mortgage rates and your down payment, you can quickly answer 'how much house can I afford' while staying within your budget."
+    },
+    {
+      "question": "Is there a specific tool for FHA or VA loans?",
+      "answer": "Yes, you can adjust the down payment and interest rate inputs in this mortgage calculator to act as a precise FHA loan calculator or VA loan calculator."
     }
   ]
 }

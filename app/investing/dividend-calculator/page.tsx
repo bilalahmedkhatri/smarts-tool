@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import DividendClient from './DividendClient';
 import RelatedCalculators from '@/components/RelatedCalculators';
 import FaqSchema from '@/components/FaqSchema';
+import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
   title: 'Dividend Calculator – Yield, Income & Reinvestment Estimate',
   description: 'Estimate dividend income, annual yield, and reinvestment growth for your stock or ETF portfolio.',
+  keywords: ['dividend calculator', 'dividend yield calculator', 'DRIP calculator', 'passive income calculator', 'dividend reinvestment calculator'],
 };
 
 export default function DividendCalculatorPage() {
@@ -22,6 +24,11 @@ export default function DividendCalculatorPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <CalculatorSchema 
+        name="Dividend Calculator"
+        description="Estimate dividend income, annual yield, and reinvestment growth for your portfolio."
+        url="/investing/dividend-calculator"
+      />
       <FaqSchema faqs={faqs} />
       
       <header className="mb-8">

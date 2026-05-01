@@ -1,0 +1,47 @@
+{
+  "title": "Credit Card Payoff Calculator & Debt Strategy Tool",
+  "valueProposition": "Eliminate high-interest debt faster with our credit card payoff calculator and debt strategy tools. Compare the debt snowball and debt avalanche methods to find the most efficient path to becoming debt-free.",
+  "keyFeatures": [
+    "Interactive credit card interest calculator to visualize your total interest cost.",
+    "Comprehensive debt snowball calculator and debt avalanche calculator comparisons.",
+    "Smart balance transfer fee calculator to determine if consolidating saves you money."
+  ],
+  "educationalSections": [
+    {
+      "title": "Choosing Your Debt Payoff Method",
+      "content": "The debt snowball calculator prioritizes small balances for quick wins, while the debt avalanche calculator targets high interest rates first. Both strategies are effective, but one may suit your psychological or financial needs better."
+    },
+    {
+      "title": "The Impact of Minimum Payments",
+      "content": "Paying only the minimum can keep you in debt for decades. Our minimum payment calculator shows how increasing your monthly payment by even a small amount drastically reduces your payoff timeline and total interest."
+    },
+    {
+      "title": "When to Use a Balance Transfer",
+      "content": "A 0% APR offer can be a powerful tool. Use our balance transfer fee calculator to ensure the upfront fee doesn't outweigh the interest savings before you open a new card."
+    }
+  ],
+  "proTips": [
+    {
+      "tag": "Interest Savings",
+      "text": "Targeting the highest interest rate first (debt avalanche) is mathematically the fastest way to pay off debt and save the most money according to our credit card interest calculator."
+    },
+    {
+      "tag": "Utilization",
+      "text": "Reducing your credit card balances improves your credit utilization ratio, which can significantly boost your credit score over time."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much can I save with a balance transfer?",
+      "answer": "Use our balance transfer fee calculator to compare the transfer fee (usually 3-5%) against the total interest you would pay on your current card. If interest is higher, transferring is usually beneficial."
+    },
+    {
+      "question": "Which is better: Debt Snowball or Debt Avalanche?",
+      "answer": "The debt snowball calculator is great for motivation through small wins. The debt avalanche calculator is better for saving money on interest. Choose the one that you can stick with long-term."
+    },
+    {
+      "question": "How do I calculate credit card interest?",
+      "answer": "Our credit card interest calculator uses your APR and average daily balance to estimate monthly charges, showing you exactly where your money is going."
+    }
+  ]
+}
