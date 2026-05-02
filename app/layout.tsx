@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import SettingsPanel from '@/components/SettingsPanel';
 import { SettingsProvider } from '@/context/SettingsContext';
 import { Analytics } from "@vercel/analytics/next"
+import Script from 'next/script';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,7 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://e-sahulat.com'),
+  metadataBase: new URL('https://www.e-sahulat.com'),
   title: {
     default: 'SmartTools — Free Online Calculators',
     template: '%s | SmartTools'
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'SmartTools — Free Online Calculators',
     description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
-    url: 'https://e-sahulat.com',
+    url: 'https://www.e-sahulat.com',
     siteName: 'SmartTools',
     locale: 'en_US',
     type: 'website',
@@ -42,7 +43,36 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
+      <head>
+        {/* Google Tag Manager */}
+        <Script id="gtm-script" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-P767ZMJD');
+          `}
+        </Script>
+        {/* Ahrefs Analytics */}
+        <Script 
+          src="https://analytics.ahrefs.com/analytics.js" 
+          data-key="SWvGEKQyf1zvNYiN/1UKYw" 
+          async 
+          strategy="afterInteractive"
+        />
+      </head>
       <body className="bg-slate-50 text-slate-900 font-sans flex flex-col min-h-screen" suppressHydrationWarning>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe 
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P767ZMJD"
+            height="0" 
+            width="0" 
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+
         <SettingsProvider>
           <Header />
           <main className="flex-1 container mx-auto py-8 px-4">
