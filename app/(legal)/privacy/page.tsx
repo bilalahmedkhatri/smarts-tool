@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  const { privacy, lastUpdated } = legalContent;
+  const { privacy, metadata } = legalContent;
 
   return (
     <article className="prose prose-slate max-w-none">
@@ -17,13 +17,13 @@ export default function PrivacyPage() {
           {privacy.title}
         </h1>
         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
-          Last Updated: {lastUpdated}
+          Last Updated: {metadata.lastUpdated}
         </p>
       </div>
 
       <div className="space-y-12">
-        {privacy.sections.map((section, index) => (
-          <section key={index}>
+        {privacy.sections.map((section) => (
+          <section key={section._id}>
             <h2 className="text-xl font-black text-slate-800 mb-4">{section.title}</h2>
             <p className="text-slate-600 leading-relaxed">{section.content}</p>
           </section>

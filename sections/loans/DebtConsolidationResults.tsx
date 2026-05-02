@@ -22,7 +22,10 @@ export function DebtConsolidationResultsView({ results }: DebtConsolidationResul
           title="Monthly Savings"
           value={`$${results.monthlySavings.toFixed(2)}`}
           description="Extra cash flow per month"
-          trend={results.monthlySavings > 0 ? 'up' : 'down'}
+          trend={{
+            value: results.monthlySavings > 0 ? 'Savings' : 'Extra Cost',
+            isPositive: results.monthlySavings > 0
+          }}
         />
       </div>
 

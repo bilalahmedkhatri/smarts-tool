@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function DisclaimerPage() {
-  const { disclaimer, lastUpdated } = legalContent;
+  const { disclaimer, metadata } = legalContent;
 
   return (
     <article className="prose prose-slate max-w-none">
@@ -17,13 +17,13 @@ export default function DisclaimerPage() {
           {disclaimer.title}
         </h1>
         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
-          Last Updated: {lastUpdated}
+          Last Updated: {metadata.lastUpdated}
         </p>
       </div>
 
       <div className="space-y-12">
-        {disclaimer.sections.map((section, index) => (
-          <section key={index} className="bg-slate-50 p-8 rounded-2xl border border-slate-100">
+        {disclaimer.sections.map((section) => (
+          <section key={section._id} className="bg-slate-50 p-8 rounded-2xl border border-slate-100">
             <h2 className="text-xl font-black text-slate-800 mb-4">{section.title}</h2>
             <p className="text-slate-600 leading-relaxed italic">{section.content}</p>
           </section>

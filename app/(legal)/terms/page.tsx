@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const { terms, lastUpdated } = legalContent;
+  const { terms, metadata } = legalContent;
 
   return (
     <article className="prose prose-slate max-w-none">
@@ -17,13 +17,13 @@ export default function TermsPage() {
           {terms.title}
         </h1>
         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
-          Last Updated: {lastUpdated}
+          Last Updated: {metadata.lastUpdated}
         </p>
       </div>
 
       <div className="space-y-12">
-        {terms.sections.map((section, index) => (
-          <section key={index}>
+        {terms.sections.map((section) => (
+          <section key={section._id}>
             <h2 className="text-xl font-black text-slate-800 mb-4">{section.title}</h2>
             <p className="text-slate-600 leading-relaxed">{section.content}</p>
           </section>
