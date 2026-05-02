@@ -7,6 +7,8 @@ import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
+import studentLoanContent from '@/lib/data/student-loan-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 function ForgivenessPageContent() {
   const { settings } = useSettings();
@@ -18,8 +20,8 @@ function ForgivenessPageContent() {
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto  pt-8">
-        <div className="mb-8">
+      <div className="max-w-screen-2xl mx-auto pt-8">
+        <div className="mb-8 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Student Loan Forgiveness Calculator
           </h1>
@@ -39,27 +41,7 @@ function ForgivenessPageContent() {
             </div>
           }
           seo={!settings.expertMode ? (
-            <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
-              <div className="max-w-3xl">
-                <h2 className="text-2xl font-bold text-slate-800 mb-6">Common Forgiveness Programs</h2>
-                <div className="prose prose-slate prose-indigo max-w-none space-y-6 text-slate-600">
-                  <h3 className="text-xl font-bold text-slate-800">SAVE (Saving on a Valuable Education) Plan</h3>
-                  <p>
-                    The SAVE plan is the newest income-driven repayment plan. It significantly lowers monthly payments for many borrowers and prevents balances from growing due to unpaid interest. If your monthly payment doesn't cover the interest, the government waives the remaining interest for that month.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">Public Service Loan Forgiveness (PSLF)</h3>
-                  <p>
-                    If you work full-time for a government or non-profit organization, you may qualify for PSLF. This program forgives the remaining balance on your Direct Loans after you have made 120 qualifying monthly payments under a qualifying repayment plan.
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">Income-Driven Repayment (IDR) Forgiveness</h3>
-                  <p>
-                    Even if you don't work in public service, most IDR plans (like SAVE, PAYE, and IBR) offer forgiveness of any remaining balance after 20 or 25 years of qualifying payments. Note that the forgiven amount may be considered taxable income depending on current tax laws.
-                  </p>
-                </div>
-              </div>
-            </section>
+            <GenericSEO content={studentLoanContent as SEOContent} />
           ) : undefined}
         />
       </div>

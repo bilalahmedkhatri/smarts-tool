@@ -17,7 +17,7 @@ export default function GenericSEO({ content }: GenericSEOProps) {
   const { title, valueProposition, keyFeatures, educationalSections, proTips, faqs } = content;
 
   return (
-    <div className="prose prose-slate max-w-[620px] mx-auto bg-white p-8 lg:p-12 rounded-2xl border border-slate-200 shadow-sm mt-12">
+    <div className="mx-auto bg-white p-4 lg:p-10 rounded-2xl border border-slate-200 shadow-sm mt-12">
       <h1 className="text-3xl font-black text-slate-900 mb-6 tracking-tight">{title}</h1>
 
       <p className="text-slate-600 mb-6 leading-relaxed text-lg font-medium">

@@ -7,6 +7,8 @@ import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
+import studentLoanContent from '@/lib/data/student-loan-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 function RefinancePageContent() {
   const { settings } = useSettings();
@@ -18,8 +20,8 @@ function RefinancePageContent() {
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto  pt-8">
-        <div className="mb-8">
+      <div className="max-w-screen-2xl mx-auto pt-8">
+        <div className="mb-8 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Student Loan Refinance Calculator
           </h1>
@@ -39,34 +41,7 @@ function RefinancePageContent() {
             </div>
           }
           seo={!settings.expertMode ? (
-            <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
-              <div className="max-w-3xl">
-                <h2 className="text-2xl font-bold text-slate-800 mb-6">Should You Refinance?</h2>
-                <div className="prose prose-slate prose-indigo max-w-none space-y-6 text-slate-600">
-                  <p>
-                    Refinancing can be a powerful tool to save money, but it's not the right move for everyone. Here are the key factors to consider:
-                  </p>
-
-                  <h3 className="text-xl font-bold text-slate-800">Pros of Refinancing</h3>
-                  <ul className="list-disc pl-5 space-y-2">
-                    <li><strong>Lower Interest Rate:</strong> If your credit has improved or market rates have dropped, you could secure a lower rate and save thousands.</li>
-                    <li><strong>Single Monthly Payment:</strong> Combine multiple loans into one for easier management.</li>
-                    <li><strong>Choose Your Term:</strong> Shorten your term to pay off debt faster or lengthen it to lower your monthly payment.</li>
-                  </ul>
-
-                  <h3 className="text-xl font-bold text-slate-800">Cons of Refinancing (Federal Loans)</h3>
-                  <p className="text-rose-600 font-bold">
-                    Important: Refinancing federal loans into a private loan means you LOSE access to federal benefits:
-                  </p>
-                  <ul className="list-disc pl-5 space-y-2">
-                    <li>Income-Driven Repayment (IDR) plans like SAVE.</li>
-                    <li>Forgiveness programs like PSLF.</li>
-                    <li>Federal deferment and forbearance options.</li>
-                    <li>Interest subsidies.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+            <GenericSEO content={studentLoanContent as SEOContent} />
           ) : undefined}
         />
       </div>

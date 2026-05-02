@@ -3,9 +3,10 @@
 import dynamic from 'next/dynamic';
 import { useMortgageCalculator } from '@/hooks/useMortgageCalculator';
 import CalculatorSidebar from '@/sections/mortgage/CalculatorSidebar';
-import MortgageSEO from '@/sections/mortgage/MortgageSEO';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
+import mortgageContent from '@/lib/data/mortgage-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 const MainResults = dynamic(() => import('@/sections/mortgage/MainResults'), {
   ssr: false,
@@ -45,8 +46,8 @@ export default function MortgagePage() {
 
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto sm:px-6 pt-8">
-        <div className="mb-8">
+      <div className="max-w-screen-2xl mx-auto pt-8">
+        <div className="mb-8 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Professional Mortgage Calculator
           </h1>
@@ -82,7 +83,9 @@ export default function MortgagePage() {
               <AmortizationDetails schedule={schedule} outputs={outputs} loanTerm={loanTerm} />
             </>
           }
-          seo={!settings.expertMode ? <MortgageSEO /> : undefined}
+          seo={!settings.expertMode ? (
+            <GenericSEO content={mortgageContent as SEOContent} />
+          ) : undefined}
         />
       </div>
     </main>

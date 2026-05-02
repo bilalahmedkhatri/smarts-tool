@@ -1,47 +1,70 @@
 {
-  "title": "Credit Card Payoff Calculator & Debt Strategy Tool",
-  "valueProposition": "Eliminate high-interest debt faster with our credit card payoff calculator and debt strategy tools. Compare the debt snowball and debt avalanche methods to find the most efficient path to becoming debt-free.",
-  "keyFeatures": [
-    "Interactive credit card interest calculator to visualize your total interest cost.",
-    "Comprehensive debt snowball calculator and debt avalanche calculator comparisons.",
-    "Smart balance transfer fee calculator to determine if consolidating saves you money."
-  ],
+  "_id": "02_CREDIT_CARD_CALC",
+  "seo": {
+    "_id": "02_CREDIT_CARD_SEO",
+    "metaTitle": "Credit Card Payoff & Debt Strategy Calculator 2026",
+    "metaDescription": "Eliminate high-interest debt with our credit card payoff calculator. Compare balance transfers, credit utilization impact, and debt payoff strategies for 2026.",
+    "keywords": [
+      "credit card payoff calculator",
+      "balance transfer calculator 0 APR",
+      "credit utilization calculator for score",
+      "debt avalanche vs snowball",
+      "calculate credit card interest"
+    ],
+    "canonical": "/credit/credit-card-payoff-calculator"
+  },
+  "toolConfig": {
+    "_id": "02_CREDIT_CARD_CONFIG",
+    "fields": [
+      { "_id": "FIELD_01", "name": "balance", "label": "Total Balance", "type": "currency", "defaultValue": 5000 },
+      { "_id": "FIELD_02", "name": "apr", "label": "Interest Rate (APR %)", "type": "percent", "defaultValue": 19.99 },
+      { "_id": "FIELD_03", "name": "monthlyPayment", "label": "Monthly Payment", "type": "currency", "defaultValue": 200 }
+    ]
+  },
   "educationalSections": [
     {
-      "title": "Choosing Your Debt Payoff Method",
-      "content": "The debt snowball calculator prioritizes small balances for quick wins, while the debt avalanche calculator targets high interest rates first. Both strategies are effective, but one may suit your psychological or financial needs better."
+      "_id": "SEC_01",
+      "title": "The Math of the 2026 Debt Trap",
+      "content": "In 2026, average credit card APRs have plateaued at record highs. If you're only paying the minimum, you're essentially handing the bank a 'forever subscription' to your paycheck. To break free, you need to look at your credit utilization ratio. Keeping this below 30% isn't just advice—it's the primary lever for boosting your score and qualifying for lower-interest personal loans that can wipe out card debt for good."
     },
     {
-      "title": "The Impact of Minimum Payments",
-      "content": "Paying only the minimum can keep you in debt for decades. Our minimum payment calculator shows how increasing your monthly payment by even a small amount drastically reduces your payoff timeline and total interest."
-    },
-    {
-      "title": "When to Use a Balance Transfer",
-      "content": "A 0% APR offer can be a powerful tool. Use our balance transfer fee calculator to ensure the upfront fee doesn't outweigh the interest savings before you open a new card."
+      "_id": "SEC_02",
+      "title": "Balance Transfers: The 0% escape hatch",
+      "content": "A common move in 2026 is moving high-interest debt to a 0% introductory APR card. But watch the fees! Most cards charge a 3-5% upfront fee. Use a balance transfer calculator to ensure that the interest you save over the 12-18 month window is significantly higher than that entry fee. If you can't pay the full balance before the promo ends, you might just be shifting the problem rather than solving it."
     }
   ],
   "proTips": [
     {
-      "tag": "Interest Savings",
-      "text": "Targeting the highest interest rate first (debt avalanche) is mathematically the fastest way to pay off debt and save the most money according to our credit card interest calculator."
+      "_id": "TIP_01",
+      "tag": "Utilization Hack",
+      "text": "Pay your balance down to 10% just two days before your statement closing date. This forces the bank to report a low utilization ratio to the bureaus, which can spike your score faster than paying it off entirely after the bill arrives."
     },
     {
-      "tag": "Utilization",
-      "text": "Reducing your credit card balances improves your credit utilization ratio, which can significantly boost your credit score over time."
+      "_id": "TIP_02",
+      "tag": "Interest Timing",
+      "text": "Credit card interest is usually calculated on your 'average daily balance.' Making two small payments a month instead of one large one can actually reduce the total interest charged, even if the total amount paid is the same."
     }
   ],
   "faqs": [
     {
-      "question": "How much can I save with a balance transfer?",
-      "answer": "Use our balance transfer fee calculator to compare the transfer fee (usually 3-5%) against the total interest you would pay on your current card. If interest is higher, transferring is usually beneficial."
+      "_id": "FAQ_01",
+      "question": "What is a good credit utilization ratio?",
+      "answer": "A good rule of thumb is to keep your credit utilization ratio below 30%. However, for the best possible credit score, keeping it below 10% is highly recommended by financial experts."
     },
     {
-      "question": "Which is better: Debt Snowball or Debt Avalanche?",
-      "answer": "The debt snowball calculator is great for motivation through small wins. The debt avalanche calculator is better for saving money on interest. Choose the one that you can stick with long-term."
+      "_id": "FAQ_02",
+      "question": "What is a balance transfer fee?",
+      "answer": "A balance transfer fee is a charge imposed by the new credit card issuer for moving your debt to their card. It is typically between 3% and 5% of the total amount transferred."
     },
     {
-      "question": "How do I calculate credit card interest?",
-      "answer": "Our credit card interest calculator uses your APR and average daily balance to estimate monthly charges, showing you exactly where your money is going."
+      "_id": "FAQ_03",
+      "question": "Does paying off my credit card early help my utilization?",
+      "answer": "Yes, paying down your balance before your credit card issuer reports to the credit bureaus (usually at the end of the billing cycle) can lower your reported utilization and boost your credit score."
+    },
+    {
+      "_id": "FAQ_04",
+      "question": "Can I get a loan with a 600 credit score?",
+      "answer": "Yes, it is possible to get a loan with a 600 credit score, but you will likely face higher interest rates. Lenders view scores below 670 as subprime, meaning you pose a higher risk."
     }
   ]
 }

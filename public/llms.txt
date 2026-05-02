@@ -5,16 +5,16 @@
 SmartTools provides professional-grade calculation engines for real estate, personal finance, and wellness. Each tool features interactive charts, detailed amortization or breakdown tables, and deep educational content for better financial decision-making.
 
 ## Core Tools
-- [Mortgage Calculator](https://smarts-tool.vercel.app/): Calculate monthly payments with principal, interest, taxes, insurance, and full amortization schedules.
-- [Salary Tax Calculator (2025)](https://smarts-tool.vercel.app/salary-tax): US-specific income tax estimator including federal, state, and FICA deductions for the 2025 tax year.
-- [BMI Calculator](https://smarts-tool.vercel.app/bmi): Body Mass Index tool with support for both Metric and Imperial units and weight category analysis.
-- [Investment Growth Calculator](https://smarts-tool.vercel.app/investment): Project future wealth using compound interest models with flexible contribution and compounding frequencies.
-- [Loan Comparison Tool](https://smarts-tool.vercel.app/loan-comparison): Side-by-side analysis of different loan scenarios to compare total costs and monthly savings.
+- [Mortgage Calculator](https://e-sahulat.com/): Calculate monthly payments with principal, interest, taxes, insurance, and full amortization schedules.
+- [Salary Tax Calculator (2025)](https://e-sahulat.com/salary-tax): US-specific income tax estimator including federal, state, and FICA deductions for the 2025 tax year.
+- [BMI Calculator](https://e-sahulat.com/bmi): Body Mass Index tool with support for both Metric and Imperial units and weight category analysis.
+- [Investment Growth Calculator](https://e-sahulat.com/investment): Project future wealth using compound interest models with flexible contribution and compounding frequencies.
+- [Loan Comparison Tool](https://e-sahulat.com/loan-comparison): Side-by-side analysis of different loan scenarios to compare total costs and monthly savings.
 
 ## Technical Details
-- [Sitemap](https://smarts-tool.vercel.app/sitemap.xml): Index of all accessible tool pages.
-- [Robots](https://smarts-tool.vercel.app/robots.txt): Search engine crawling directives.
-- [Metadata Configuration](https://smarts-tool.vercel.app/metadata.json): Site-wide metadata and capability definitions.
+- [Sitemap](https://e-sahulat.com/sitemap.xml): Index of all accessible tool pages.
+- [Robots](https://e-sahulat.com/robots.txt): Search engine crawling directives.
+- [Metadata Configuration](https://e-sahulat.com/metadata.json): Site-wide metadata and capability definitions.
 
 ## Project Structure
 - `/app`: Next.js App Router pages and technical SEO files.

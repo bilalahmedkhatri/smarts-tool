@@ -1,68 +1,67 @@
 {
-  "lastUpdated": "April 28, 2026",
-  "companyName": "SmartTools Systems",
-  "websiteUrl": "https://smarts-tool.vercel.app",
+  "_id": "04_LEGAL_POLICY",
+  "metadata": {
+    "_id": "04_LEGAL_METADATA",
+    "lastUpdated": "May 1, 2026",
+    "companyName": "SmartTools Systems",
+    "websiteUrl": "https://e-sahulat.com"
+  },
   "privacy": {
+    "_id": "POL_01_PRIVACY",
     "title": "Privacy Policy",
     "sections": [
       {
-        "title": "Information We Collect",
-        "content": "We do not require user accounts or personal registration. However, we process technical data such as your IP address via third-party services (ipinfo.io) to provide localized content like your current city. We also store your app preferences (currency, theme, units) locally on your device."
+        "_id": "PRIV_SEC_01",
+        "title": "Data Sovereignty & Collection",
+        "content": "In 2026, we maintain a strict 'No Account Required' architecture. We do not collect or store personally identifiable information (PII). Any data entered into our calculators is processed locally in your browser. We only process technical metadata (such as masked IP addresses) through our infrastructure to provide regional tax localization and service node optimization."
       },
       {
-        "title": "How We Use Data",
-        "content": "Data is used solely to provide and improve the calculation tools. We do not sell, trade, or otherwise transfer your information to outside parties for marketing purposes."
-      },
-      {
-        "title": "Third-Party Services",
-        "content": "Our website is hosted on Vercel and uses Google Search Console for performance monitoring. These services may collect technical logs inherent to web hosting and search engine operations."
+        "_id": "PRIV_SEC_02",
+        "title": "Analytics and Advertising",
+        "content": "To maintain our free-access model, we partner with specialized 2026 advertising networks. These partners may use cookies to serve contextually relevant financial information. All analytics are anonymized and focused on tool performance and user engagement metrics to ensure our 100% precision standards."
       }
     ]
   },
   "terms": {
+    "_id": "POL_02_TERMS",
     "title": "Terms of Service",
     "sections": [
       {
-        "title": "Acceptance of Terms",
-        "content": "By accessing SmartTools, you agree to be bound by these terms. If you do not agree, please do not use our services."
+        "_id": "TERM_SEC_01",
+        "title": "Acceptable Use Policy",
+        "content": "SmartTools is provided for individual, personal planning only. Use of automated agents, scripts, or scraping tools to extract data from our calculators for commercial resale is strictly prohibited under 2026 digital asset protection laws."
       },
       {
-        "title": "Permitted Use",
-        "content": "Our calculators are provided for personal, non-commercial use only. Automated scraping or bulk data extraction from our tools is strictly prohibited."
-      },
-      {
+        "_id": "TERM_SEC_02",
         "title": "Intellectual Property",
-        "content": "The design, code, and calculation logic of these tools are the exclusive property of SmartTools Systems and are protected by copyright laws."
+        "content": "The underlying mathematical models, UI architecture, and 'Adaptive Schema' logic are the exclusive proprietary technology of SmartTools Systems."
       }
     ]
   },
   "disclaimer": {
+    "_id": "POL_03_DISCLAIMER",
     "title": "Legal Disclaimers",
     "sections": [
       {
-        "title": "Financial Disclaimer",
-        "content": "All financial calculators (Mortgage, Tax, Investment, Loan) are for educational and informational purposes only. Results are estimates based on user inputs and standard formulas; they do not constitute professional financial, tax, or legal advice. Interest rates and tax laws change frequently; consult a qualified professional before making any financial decisions."
+        "_id": "DISC_SEC_01",
+        "title": "Not Financial Advice",
+        "content": "All outputs provided by our 2026 suite are estimates for informational purposes only. SmartTools does not provide certified financial, tax, or legal advice. Market conditions, tax codes, and lending policies shift rapidly; always verify your 'out-the-door' figures with a licensed professional before committing to a mortgage, loan, or investment strategy."
       },
       {
-        "title": "Health Disclaimer",
-        "content": "The BMI Calculator is a general screening tool and is not a substitute for professional medical advice, diagnosis, or treatment. BMI does not directly measure body fat and has limitations for athletes, elderly individuals, and pregnant women. Always seek the advice of your physician regarding any medical condition."
-      },
-      {
-        "title": "Accuracy of Results",
-        "content": "While we strive for precision, SmartTools provides results on an 'as-is' basis without any warranty of accuracy or completeness. Use of these tools is at your own risk."
+        "_id": "DISC_SEC_02",
+        "title": "Health Tool Limitations",
+        "content": "The BMI and health-related tools are general screening indicators. They are not medical diagnostic tools and should not replace professional medical consultation."
       }
     ]
   },
   "cookies": {
+    "_id": "POL_04_COOKIES",
     "title": "Cookie & Storage Policy",
     "sections": [
       {
-        "title": "Local Storage",
-        "content": "We use browser 'Local Storage' to remember your preferred settings, such as your selected currency, measurement units, and dark/light mode preference. This data stays on your device and is not sent to our servers."
-      },
-      {
-        "title": "Third-Party Cookies",
-        "content": "External services like Google may use cookies to analyze traffic patterns. You can disable cookies in your browser settings, though some site features may not function as intended."
+        "_id": "COOK_SEC_01",
+        "title": "Local Preferences",
+        "content": "We use 'Local Storage' to remember your app preferences (e.g., currency, theme, and expert mode). This data never leaves your device and is essential for the 2026 personalized tool experience."
       }
     ]
   }

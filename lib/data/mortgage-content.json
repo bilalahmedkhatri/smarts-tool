@@ -1,51 +1,65 @@
 {
-  "title": "Mortgage Calculator & Home Loan Estimator",
-  "valueProposition": "Easily estimate your monthly payments with our accurate mortgage calculator with taxes and insurance. Whether you are a first time home buyer or exploring current mortgage rates, our home loan calculator gives you a complete breakdown.",
-  "keyFeatures": [
-    "Comprehensive mortgage payment calculator including principal, interest, and escrow.",
-    "Integrated tools like the FHA loan calculator and VA loan calculator for specific borrowing needs.",
-    "Quickly determine 'how much house can I afford' by exploring different down payments and rates."
-  ],
+  "_id": "05_MORTGAGE_CALC",
+  "seo": {
+    "_id": "05_MORTGAGE_SEO",
+    "metaTitle": "Mortgage & Home Loan Calculators 2026 | Amortization & Taxes",
+    "metaDescription": "Calculate monthly house payments with our 2026 mortgage calculator. Includes property taxes, insurance, HOA, and full amortization schedules.",
+    "keywords": [
+      "mortgage calculator with taxes and insurance",
+      "home loan calculator 2026",
+      "rent vs buy calculator",
+      "amortization schedule estimator",
+      "how much house can I afford"
+    ],
+    "canonical": "/loans/mortgage-calculator"
+  },
+  "toolConfig": {
+    "_id": "05_MORTGAGE_CONFIG",
+    "fields": [
+      { "_id": "FIELD_01", "name": "homePrice", "label": "Home Price", "type": "currency", "defaultValue": 450000 },
+      { "_id": "FIELD_02", "name": "downPayment", "label": "Down Payment", "type": "currency", "defaultValue": 90000 },
+      { "_id": "FIELD_03", "name": "interestRate", "label": "Interest Rate (%)", "type": "percent", "defaultValue": 6.8 }
+    ]
+  },
   "educationalSections": [
     {
-      "title": "Principal & Interest (P&I)",
-      "content": "The core of your mortgage payment goes towards the principal and interest. Utilizing a mortgage rate calculator helps you see how different current mortgage rates affect your long-term amortization and monthly affordability."
+      "_id": "SEC_01",
+      "title": "Unlocking Home Ownership in 2026",
+      "content": "The 2026 real estate market requires a tactical approach. Gone are the days of 'guesstimating' your monthly cost. To win, you must answer the definitive question: 'how much house can I afford' by factoring in more than just the sticker price. Our mortgage calculator with taxes and insurance provides a realistic 'all-in' number, accounting for localized property tax shifts and rising insurance premiums, ensuring your dream home doesn't become a financial burden."
     },
     {
-      "title": "Property Taxes & Insurance",
-      "content": "Our mortgage calculator with taxes and insurance ensures no hidden costs. Escrow payments are factored into your home loan calculator results, providing the total true cost of your monthly housing payment."
-    },
-    {
-      "title": "Down Payment & Refinancing",
-      "content": "Adjusting your down payment changes everything. Use our first time home buyer calculator to see the impact of lower down payments, or switch to the refinance calculator if you are looking to lower your existing mortgage payments."
-    },
-    {
-      "title": "Specialized Loan Types",
-      "content": "Different loans have unique requirements. Our FHA loan calculator and VA loan calculator help you estimate payments under these specific programs. Don't forget to account for upfront expenses using a closing cost calculator."
+      "_id": "SEC_02",
+      "title": "Refinancing: The Break-Even Equation",
+      "content": "With 2026 interest rates showing more volatility, the refinance break-even point is the most important metric for existing homeowners. It’s not just about the new lower rate—it’s about the closing costs. If it takes you 48 months to 'break even' on those costs through monthly savings, and you plan to move in 36 months, refinancing is a losing move. Our tools give you the clarity to make that call with confidence."
     }
   ],
   "proTips": [
     {
-      "tag": "Mortgage Savings",
-      "text": "Regularly check current mortgage rates to see if a refinance calculator can help you lower your monthly payment or shorten your loan term."
+      "_id": "TIP_01",
+      "tag": "PITI Focus",
+      "text": "Always calculate based on PITI (Principal, Interest, Taxes, and Insurance). Most buyers forget the 'TI,' which can add $500-$1,000 to your monthly payment depending on your location."
     },
     {
-      "tag": "Home Buying",
-      "text": "Before you start shopping, use our mortgage calculator with taxes and insurance to get a realistic 'out-the-door' monthly budget."
+      "_id": "TIP_02",
+      "tag": "DTI Check",
+      "text": "Keep your total housing expenses (including debt) under 43% of your gross income. This Debt-to-Income (DTI) ratio is the primary threshold for conventional mortgage approval in 2026."
     }
   ],
   "faqs": [
     {
+      "_id": "FAQ_01",
       "question": "Does this mortgage calculator include taxes and insurance?",
       "answer": "Yes, our mortgage calculator with taxes and insurance provides a realistic estimate of your total monthly payment by factoring in property taxes, homeowners insurance, and HOA fees."
     },
     {
+      "_id": "FAQ_02",
       "question": "How can I find out how much house I can afford?",
       "answer": "Start with our home loan calculator to see estimated monthly costs. By factoring in current mortgage rates and your down payment, you can quickly answer 'how much house can I afford' while staying within your budget."
     },
     {
-      "question": "Is there a specific tool for FHA or VA loans?",
-      "answer": "Yes, you can adjust the down payment and interest rate inputs in this mortgage calculator to act as a precise FHA loan calculator or VA loan calculator."
+      "_id": "FAQ_03",
+      "question": "What is a good debt-to-income ratio?",
+      "answer": "A good DTI ratio is generally considered to be 36% or lower. Most mortgage lenders prefer a DTI of 43% or less to approve a conventional loan, although some programs like FHA loans may allow a higher DTI."
     }
   ]
 }

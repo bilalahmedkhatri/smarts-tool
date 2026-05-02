@@ -6,6 +6,8 @@ import { InvestmentResults } from './InvestmentResults';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
+import investingContent from '@/lib/data/investing-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 function InvestmentCalculatorContent() {
   const { settings } = useSettings();
@@ -14,33 +16,29 @@ function InvestmentCalculatorContent() {
   if (!isLoaded) return null;
 
   return (
-    <div className="max-w-screen-2xl mx-auto  py-8 sm:py-12">
-      <div className="mb-8">
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Investment Growth Calculator
-        </h1>
-        <p className="text-slate-500 mt-2 font-medium">Project your future wealth with our compound interest estimator.</p>
-      </div>
+    <main className="min-h-screen bg-slate-50/50 pb-20">
+      <div className="max-w-screen-2xl mx-auto pt-8">
+        <div className="mb-8 px-4 sm:px-0">
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Investment Growth Calculator
+          </h1>
+          <p className="text-slate-500 mt-2 font-medium">Project your future wealth with our compound interest estimator.</p>
+        </div>
 
-      <ResponsiveCalculatorLayout
-        sidebar={
-          <InvestmentSidebar
-            inputs={inputs}
-            onUpdate={updateInputs}
-          />
-        }
-        results={<InvestmentResults results={results} />}
-        seo={!settings.expertMode ? (
-          <div className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm mt-12">
-            <h2 className="text-2xl font-bold text-slate-800 mb-6">Mastering Compound Interest</h2>
-            <div className="prose prose-slate max-w-none text-slate-600 space-y-4">
-              <p>Compound interest is the interest on a loan or deposit calculated based on both the initial principal and the accumulated interest from previous periods.</p>
-              <p>To maximize your investment growth, consider three key factors: time, consistency, and rate of return. Starting early allows your money more time to compound, while regular contributions help build your principal faster.</p>
-            </div>
-          </div>
-        ) : undefined}
-      />
-    </div>
+        <ResponsiveCalculatorLayout
+          sidebar={
+            <InvestmentSidebar
+              inputs={inputs}
+              onUpdate={updateInputs}
+            />
+          }
+          results={<InvestmentResults results={results} />}
+          seo={!settings.expertMode ? (
+            <GenericSEO content={investingContent as SEOContent} />
+          ) : undefined}
+        />
+      </div>
+    </main>
   );
 }
 

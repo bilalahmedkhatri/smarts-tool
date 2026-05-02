@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 export async function GET() {
-  const host = 'smarts-tool.vercel.app';
+  const host = 'e-sahulat.com';
   const key = '9262e3f53833446889f074d3209594e5';
   const urlList = [
     `https://${host}/`,

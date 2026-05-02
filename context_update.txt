@@ -1,0 +1,36 @@
+This is a more complex requirement because it requires the AI to switch between a Tool/SEO Schema and a Structured Document Schema (for legal/policy files) while maintaining a strict, hierarchical ID system.
+As your Senior Prompt Engineer, I have updated the prompt to include Adaptive Schema Inference. This means YOU as AI will look at the filename and "figure out" whether it needs to generate calculator logic or a legal policy structure.
+I have also pre-mapped file list to the requested ID format ($01\_$, $02\_$, etc.) so the AI remains consistent across all files.
+
+The "Adaptive SEO & Data Architecture" Prompt
+Role: Senior Full-Stack Developer, AI SEO Specialist, and Data Architect.
+Task: Generate/Refactor 8 distinct JSON files for the lib/data/ directory.
+Objective:
+You must construct the content for each of the following files from scratch or based on industry-standard financial/legal requirements. I will not provide the raw data; you must infer the necessary fields, SEO metadata, and tool configurations based on the filename and the standard functionality of such a tool in a Next.js environment.
+File Mapping & Base IDs:
+?auto-loan-content.json > loan.auto-loan-content.json > ID: 01_AUTO_LOAN_CALC
+?credit-card-content.json > credit.redit-card-content > ID: 02_CREDIT_CARD_CALC
+?investing-content.json > investing.investing-content > ID: 03_INVESTING_CALC
+Also do with others existing files and create new files.
+Refactoring & ID Rules:
+?Granular IDs: Every single object, section, FAQ, or field must have its own _id.
+?SEO objects: XX_NAME_SEO
+?Content blocks: CONTENT_001, CONTENT_002
+?Nested items: SEC_01, FAQ_05, etc.
+
+Adaptive Schema:
+For Calculators (Files 1-3, 5-8): Focus on seo, toolConfig (input fields/logic), educationalSections, proTips, and faqs.
+For Legal (File 4): Focus on privacy, terms, disclaimer, and cookies arrays with strict section-based IDs.
+SEO Optimization: Generate high-intent keywords, meta titles, and descriptions tailored for $2026$ search trends.
+?
+Target Schema Example (Calculator):
+Target Schema Example (Legal):
+Instructions to Begin:
+Please confirm you have internalized the 8-file mapping and the granular _id requirement. Once confirmed, generate the content for File 1: auto-loan-content.json.
+
+Key Improvements in this Prompt:
+Adaptive Logic: The AI now knows that legal-content.json should not have "Calculator Fields" but should have "Policy Sections."
+Naming Convention: By providing the 01_AUTO_LOAN_CALC list, you ensure the AI doesn't hallucinate different names for the same tools.
+Granularity: The requirement for _id on every key solves your React mapping issues (keys for lists).
+Zero-Data Start: Since you told it to "figure it out," the AI will act as a subject matter expert to write the best possible financial advice and SEO copy for you.
+

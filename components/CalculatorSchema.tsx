@@ -15,7 +15,7 @@ export default function CalculatorSchema({ name, description, url, category = 'F
     "operatingSystem": "All",
     "applicationCategory": category,
     "description": description,
-    "url": `https://smarts-tool.vercel.app${url}`,
+    "url": `https://e-sahulat.com${url}`,
     "offers": {
       "@type": "Offer",
       "price": "0",

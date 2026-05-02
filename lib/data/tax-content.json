@@ -1,51 +1,70 @@
 {
-  "title": "Income Tax Calculator & Take Home Pay Estimator",
-  "valueProposition": "Determine your true take-home pay with our accurate income tax calculator and biweekly paycheck calculator. Easily plan your budget by factoring in your marginal tax rate, 401k calculator deductions, and state taxes to know exactly what you earn.",
-  "keyFeatures": [
-    "Precise paycheck calculator to find your exact take home pay calculator figures.",
-    "Up-to-date IRS tax bracket calculator to verify your marginal tax rate.",
-    "Seamlessly pairs with our mortgage calculator and auto loan calculator for full financial planning."
-  ],
+  "_id": "07_TAX_CALC",
+  "seo": {
+    "_id": "07_TAX_SEO",
+    "metaTitle": "Income & Capital Gains Tax Calculators 2026",
+    "metaDescription": "Calculate your 2026 take-home pay and investment taxes. Stay ahead of new IRS tax rules with our precise paycheck and capital gains estimators.",
+    "keywords": [
+      "2026 take home pay calculator",
+      "IRS tax bracket calculator",
+      "capital gains tax calculator crypto 2025",
+      "paycheck calculator biweekly 2026",
+      "marginal tax rate estimator"
+    ],
+    "canonical": "/tax/income-tax-calculator"
+  },
+  "toolConfig": {
+    "_id": "07_TAX_CONFIG",
+    "fields": [
+      { "_id": "FIELD_01", "name": "grossSalary", "label": "Gross Annual Salary", "type": "currency", "defaultValue": 75000 },
+      { "_id": "FIELD_02", "name": "payFrequency", "label": "Pay Frequency", "type": "select", "options": ["Weekly", "Bi-weekly", "Monthly"], "defaultValue": "Bi-weekly" },
+      { "_id": "FIELD_03", "name": "filingStatus", "label": "Filing Status", "type": "select", "options": ["Single", "Married"], "defaultValue": "Single" }
+    ]
+  },
   "educationalSections": [
     {
-      "title": "Understanding Your Salary Calculator Results",
-      "content": "Our salary calculator breaks down your gross income into federal and state taxes. By utilizing our IRS tax bracket calculator, you can see which marginal tax rate applies to your earnings, ensuring your paycheck calculator results are perfectly accurate for budget planning."
+      "_id": "SEC_01",
+      "title": "Decoding Your 2026 Paycheck",
+      "content": "Tax season in 2026 brings more than just the usual paperwork. With updated standard deductions and shifted tax brackets, your 'gross pay' is only the starting point of the conversation. Our 2026 take home pay calculator dives deep into FICA, state-level nuances, and federal withholdings. Understanding your marginal tax rate is the first step toward effective wealth management—it tells you exactly how much of your next dollar you actually get to keep."
     },
     {
-      "title": "Planning for Major Purchases",
-      "content": "Once you know your exact budget using the take home pay calculator, you can confidently explore home ownership. Use a home loan calculator or mortgage payment calculator to answer 'how much house can i afford'. You can also utilize our fha loan calculator or mortgage calculator with taxes and insurance to anticipate your monthly housing costs."
-    },
-    {
-      "title": "Managing Vehicles and Debt",
-      "content": "Knowing your net income from the biweekly paycheck calculator helps manage auto expenses. Check our car payment calculator, auto loan calculator, or lease vs buy calculator before heading to the dealership. If you have existing debts, a credit card payoff calculator, debt snowball calculator, or student loan calculator can help map out a path to financial freedom."
-    },
-    {
-      "title": "Freelance, Overtime, and Deductions",
-      "content": "Self-employed? The freelance tax calculator estimates your quarterly dues. If you work extra, the overtime pay calculator adjusts your income. Furthermore, itemizing write-offs like a charitable donation tax deduction or utilizing a student loan interest deduction calculator can potentially lower your overall tax burden."
+      "_id": "SEC_02",
+      "title": "Capital Gains in the Age of Crypto",
+      "content": "As we navigate 2026, the IRS has significantly refined its stance on digital assets. Whether you're selling stocks or exit-ramping from a crypto position, the holding period remains your most powerful tax-saving tool. Holding for 'Long-Term' (over 365 days) can drop your liability from your ordinary income rate down to as low as 0%, 15%, or 20%. Our capital gains tax calculator crypto 2026 module helps you time your exits to maximize net profit."
     }
   ],
   "proTips": [
     {
-      "tag": "Retirement Strategy",
-      "text": "Use our 401k calculator, roth ira calculator, and retirement calculator to see how pre-tax contributions lower your marginal tax rate and boost your compound interest calculator projections."
+      "_id": "TIP_01",
+      "tag": "Withholding Check",
+      "text": "Run a mid-year check on your W-4. If you've had a major life event—like a marriage or a new home—adjusting your withholdings now can prevent a massive surprise bill next April."
     },
     {
-      "tag": "Debt Management",
-      "text": "Apply bonuses (estimated via the year end bonus tax calculator) to high-interest loans using a debt avalanche calculator or student debt payoff calculator to save thousands."
+      "_id": "TIP_02",
+      "tag": "Loss Harvesting",
+      "text": "Remember that capital losses can offset your gains dollar-for-dollar. If you have underperforming assets, 'harvesting' those losses before year-end is a standard 2026 strategy to lower your total tax burden."
     }
   ],
   "faqs": [
     {
-      "question": "How accurate is the income tax calculator for a biweekly paycheck?",
-      "answer": "Our biweekly paycheck calculator uses the latest IRS tax bracket calculator rules to provide an accurate estimate of your take-home pay, factoring in standard deductions and FICA taxes."
+      "_id": "FAQ_01",
+      "question": "What is the difference between gross pay and net pay?",
+      "answer": "Gross pay is the total amount of money you earn before any taxes or deductions are taken out. Net pay, also known as take-home pay, is the amount you actually receive in your bank account after federal taxes, state taxes, FICA (Social Security and Medicare), and other deductions."
     },
     {
-      "question": "Can I use this alongside a mortgage calculator or car payment calculator?",
-      "answer": "Absolutely. By first finding your net income with our salary calculator, you can more accurately use a refinance calculator, va loan calculator, or car loan estimator to fit payments into your actual budget."
+      "_id": "FAQ_02",
+      "question": "What taxes are deducted from my paycheck?",
+      "answer": "Typically, your employer will withhold Federal Income Tax, Social Security tax (6.2%), and Medicare tax (1.45%). Depending on where you live, you may also have State and Local income taxes deducted."
     },
     {
-      "question": "Does this tool help with freelance taxes or student loan planning?",
-      "answer": "Yes. Independent contractors can estimate obligations similarly to a freelance tax calculator. Then, apply those net earnings toward a SAVE plan calculator, pslf calculator, or student loan forgiveness calculator to manage educational debt."
+      "_id": "FAQ_03",
+      "question": "What is the difference between short-term and long-term capital gains?",
+      "answer": "Short-term capital gains apply to assets held for one year or less and are taxed as ordinary income, which can be as high as 37%. Long-term capital gains apply to assets held for more than one year and benefit from lower tax rates of 0%, 15%, or 20% depending on your income."
+    },
+    {
+      "_id": "FAQ_04",
+      "question": "How can I lower my capital gains tax?",
+      "answer": "The easiest way to lower my capital gains tax is to hold your investments for more than one year to qualify for long-term rates. You can also offset your gains with capital losses through a strategy called tax-loss harvesting."
     }
   ]
 }

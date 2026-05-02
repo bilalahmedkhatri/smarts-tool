@@ -1,47 +1,81 @@
 {
-  "title": "Retirement Calculator & Investment Growth Tool",
-  "valueProposition": "Secure your future with our advanced retirement calculator and 401k calculator. Visualize the power of long-term growth with our compound interest calculator and optimize your contributions for an early retirement.",
-  "keyFeatures": [
-    "Precise 401k calculator with employer match and tax-deferred growth projections.",
-    "Comprehensive roth ira calculator and ira contribution calculator for tax-free growth.",
-    "Interactive compound interest calculator to see how small contributions build wealth."
-  ],
+  "_id": "03_INVESTING_CALC",
+  "seo": {
+    "_id": "03_INVESTING_SEO",
+    "metaTitle": "Retirement & Investment Growth Calculators 2026",
+    "metaDescription": "Secure your future with our 2026 investment calculators. Project 401(k) growth, Roth IRA contributions, and compound interest with inflation adjustments.",
+    "keywords": [
+      "FIRE calculator strategy",
+      "401k growth estimator 2026",
+      "Roth IRA contribution limits",
+      "compound interest calculator inflation",
+      "dividend reinvestment DRIP calculator"
+    ],
+    "canonical": "/investing/retirement-calculator"
+  },
+  "toolConfig": {
+    "_id": "03_INVESTING_CONFIG",
+    "fields": [
+      { "_id": "FIELD_01", "name": "initialInvestment", "label": "Initial Investment", "type": "currency", "defaultValue": 10000 },
+      { "_id": "FIELD_02", "name": "monthlyContribution", "label": "Monthly Contribution", "type": "currency", "defaultValue": 500 },
+      { "_id": "FIELD_03", "name": "annualReturn", "label": "Expected Annual Return (%)", "type": "percent", "defaultValue": 7 },
+      { "_id": "FIELD_04", "name": "yearsToGrow", "label": "Years to Grow", "type": "number", "defaultValue": 30 }
+    ]
+  },
   "educationalSections": [
     {
-      "title": "Maximizing Your 401k Contributions",
-      "content": "A 401k is one of the most powerful retirement tools. Our 401k calculator helps you understand how increasing your contribution percentage reduces your taxable income while building a significant nest egg over time."
+      "_id": "SEC_01",
+      "title": "Building Your 'FIRE' Roadmap in 2026",
+      "content": "The Financial Independence, Retire Early (FIRE) movement has evolved in 2026. It's no longer just about extreme frugality; it's about optimizing every dollar. To hit your 'FIRE number,' you need a strategy that accounts for the 4% rule while adjusting for 2026 inflation projections. Our suite of investing tools helps you visualize exactly when your passive income will eclipse your living expenses, giving you a clear date for your exit from the 9-to-5."
     },
     {
-      "title": "The Power of Compounding",
-      "content": "Time is your greatest asset in investing. Use our compound interest calculator to see how reinvested dividends and consistent contributions accelerate your wealth accumulation through the magic of compounding."
-    },
-    {
-      "title": "Planning for Early Retirement",
-      "content": "If you're aiming for financial independence, our early retirement calculator can help you determine your 'FIRE' number. Factor in your current savings, expected expenses, and roth ira calculator projections to see if you're on track."
+      "_id": "SEC_02",
+      "title": "Roth vs. 401(k): The 2026 Tax Arbitrage",
+      "content": "With new tax brackets in 2026, the choice between a Roth IRA and a traditional 401(k) is more critical than ever. Traditional 401(k)s offer immediate tax relief, which is great if you're in a high bracket now. However, Roth IRAs provide tax-free growth—a massive advantage if you expect tax rates to rise by the time you retire. Most successful investors in 2026 use a 'tax-diversified' approach, contributing to both to hedge against future policy shifts."
     }
   ],
   "proTips": [
     {
-      "tag": "Tax Strategy",
-      "text": "Maximize your IRA contribution calculator limits every year. Diversifying between Traditional and Roth accounts can provide significant tax flexibility in retirement."
+      "_id": "TIP_01",
+      "tag": "DRIP Power",
+      "text": "Enable Dividend Reinvestment (DRIP) on all your holdings. Over a 30-year horizon, reinvested dividends can account for nearly 40% of your total portfolio value. Use our Dividend Calculator to see the 'snowball effect' in action."
     },
     {
-      "tag": "Employer Match",
-      "text": "Never leave 'free money' on the table. Ensure your 401k calculator inputs reflect at least the minimum contribution required to receive your full employer match."
+      "_id": "TIP_02",
+      "tag": "Inflation Hedge",
+      "text": "Always run your retirement projections with a 2-3% inflation adjustment. A million dollars in 2026 won't have the same purchasing power in 2056. Our advanced planners let you see your 'Real' future value."
     }
   ],
   "faqs": [
     {
-      "question": "How much should I contribute to my 401k?",
-      "answer": "Use our 401k calculator to see how different percentages affect your take-home pay. Most experts recommend at least 10-15% of your gross income, including employer matches."
+      "_id": "FAQ_01",
+      "question": "What is compound interest?",
+      "answer": "Compound interest is the interest you earn on both your original money and on the interest you keep accumulating. It allows your wealth to grow exponentially over time."
     },
     {
-      "question": "What is the difference between a Roth and Traditional IRA?",
-      "answer": "A roth ira calculator shows tax-free growth and withdrawals, while a Traditional IRA provides an immediate tax deduction. Our ira contribution calculator helps you optimize both based on your current tax bracket."
+      "id": "FAQ_02",
+      "question": "How does compounding frequency affect my returns?",
+      "answer": "The more frequently interest compounds (e.g., daily vs. annually), the more money you will earn. However, over long periods, the total amount invested and the interest rate matter more than the compounding frequency."
     },
     {
-      "question": "How do I calculate early retirement?",
-      "answer": "Our early retirement calculator uses the '4% rule' and your expected annual expenses to determine the total portfolio size needed to sustain your lifestyle indefinitely."
+      "_id": "FAQ_03",
+      "question": "What is a dividend yield?",
+      "answer": "A dividend yield is a financial ratio that shows how much a company pays out in dividends each year relative to its stock price. For example, if a stock trades at $100 and pays a $5 annual dividend, the dividend yield is 5%."
+    },
+    {
+      "_id": "FAQ_04",
+      "question": "What does DRIP mean?",
+      "answer": "DRIP stands for Dividend Reinvestment Plan. When you enable DRIP, the cash dividends you receive from a stock or ETF are automatically used to buy more shares of that same asset, compounding your returns over time."
+    },
+    {
+      "_id": "FAQ_05",
+      "question": "What is the difference between a Roth IRA and a traditional IRA?",
+      "answer": "A Roth IRA is funded with after-tax dollars, meaning you do not get a tax deduction now, but your money grows tax-free and withdrawals in retirement are tax-free. A traditional IRA is funded with pre-tax dollars, giving you a tax break now, but you pay taxes on withdrawals in retirement."
+    },
+    {
+      "_id": "FAQ_06",
+      "question": "Can I withdraw money from my Roth IRA without a penalty?",
+      "answer": "You can withdraw your contributions (but not the earnings) from a Roth IRA at any time without penalty. To withdraw the earnings tax-free and penalty-free, you must be at least 59½ years old and have held the account for at least 5 years."
     }
   ]
 }

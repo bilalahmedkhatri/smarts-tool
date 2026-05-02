@@ -5,10 +5,11 @@ import { useTaxCalculator } from '@/hooks/useTaxCalculator';
 import TaxSidebar from './TaxSidebar';
 import TaxResults from './TaxResults';
 import TaxBreakdown from './TaxBreakdown';
-import TaxSEO from './TaxSEO';
 import SectionHeader from '@/components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
+import taxContent from '@/lib/data/tax-content.json';
+import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 
 export default function TaxPage() {
   const { inputs, outputs, updateInput } = useTaxCalculator();
@@ -17,8 +18,8 @@ export default function TaxPage() {
 
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto  pt-8">
-        <div className="mb-8">
+      <div className="max-w-screen-2xl mx-auto pt-8">
+        <div className="mb-8 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             US Salary Tax Calculator (2025)
           </h1>
@@ -48,7 +49,9 @@ export default function TaxPage() {
               <TaxBreakdown outputs={outputs} />
             </div>
           }
-          seo={!settings.expertMode ? <TaxSEO /> : undefined}
+          seo={!settings.expertMode ? (
+            <GenericSEO content={taxContent as SEOContent} />
+          ) : undefined}
         />
       </div>
     </main>

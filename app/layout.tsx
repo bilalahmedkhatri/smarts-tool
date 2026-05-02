@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://smarts-tool.vercel.app'),
+  metadataBase: new URL('https://e-sahulat.com'),
   title: {
     default: 'SmartTools — Free Online Calculators',
     template: '%s | SmartTools'
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'SmartTools — Free Online Calculators',
     description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
-    url: 'https://smarts-tool.vercel.app',
+    url: 'https://e-sahulat.com',
     siteName: 'SmartTools',
     locale: 'en_US',
     type: 'website',
