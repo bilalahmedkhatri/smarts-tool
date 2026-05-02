@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://e-sahulat.com';
+  const baseUrl = 'https://www.e-sahulat.com';
 
   const routes = [
     // Root / Mortgage
