@@ -7,4 +7,6 @@ coverage/
 !.env.example
 sample.jpeg
 .agents/
+.design
+AGENTS.md
 

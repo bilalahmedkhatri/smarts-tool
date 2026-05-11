@@ -55,22 +55,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
         {/* Ahrefs Analytics */}
-        <Script 
-          src="https://analytics.ahrefs.com/analytics.js" 
-          data-key="SWvGEKQyf1zvNYiN/1UKYw" 
-          async 
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="SWvGEKQyf1zvNYiN/1UKYw"
+          async
           strategy="afterInteractive"
         />
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans flex flex-col min-h-screen" suppressHydrationWarning>
         {/* Google Tag Manager (noscript) */}
         <noscript>
-          <iframe 
-            src="https://www.googletagmanager.com/ns.html?id=GTM-P767ZMJD"
-            height="0" 
-            width="0" 
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
+          <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P767ZMJD"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}>
+          </iframe>
         </noscript>
 
         <SettingsProvider>

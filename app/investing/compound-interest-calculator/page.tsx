@@ -1,11 +1,11 @@
-import InvestmentPage from '@/sections/investment/InvestmentPage';
+import CompoundInterestPage from '@/sections/compound-interest/CompoundInterestPage';
 import { Metadata } from 'next';
 import CalculatorSchema from '@/components/CalculatorSchema';
 
 export const metadata: Metadata = {
-  title: 'Compound Interest Calculator – Investment Growth Estimator',
-  description: 'Estimate future investment growth with compound interest, monthly contributions, and annual returns. See your future value with inflation adjustments.',
-  keywords: ['compound interest calculator', 'investment growth calculator', 'savings calculator with compound interest', 'future value calculator', 'wealth builder estimator'],
+  title: 'Compound Interest Calculator — Daily, Monthly, Quarterly & Annual',
+  description: 'Calculate how your money grows with daily, monthly, quarterly, or annual compounding. See year-by-year projections with our free compound interest calculator.',
+  keywords: ['compound interest calculator', 'daily compounding calculator', 'monthly compounding calculator', 'investment growth calculator', 'future value calculator'],
   alternates: {
     canonical: '/investing/compound-interest-calculator',
   },
@@ -16,10 +16,10 @@ export default function Page() {
     <>
       <CalculatorSchema 
         name="Compound Interest Calculator"
-        description="Estimate future investment growth with compound interest, monthly contributions, and annual returns."
+        description="Calculate how your money grows with daily, monthly, quarterly, or annual compounding."
         url="/investing/compound-interest-calculator"
       />
-      <InvestmentPage />
+      <CompoundInterestPage />
     </>
   );
 }
