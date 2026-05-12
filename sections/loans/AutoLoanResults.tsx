@@ -2,6 +2,8 @@
 
 import { AutoLoanResults } from '../../lib/auto-loan-utils';
 import ResultCard from '../../components/common/ResultCard';
+import SectionHeader from '@/components/common/SectionHeader';
+import { useSettings } from '@/context/SettingsContext';
 import { DollarSign, Percent, TrendingDown, Receipt } from 'lucide-react';
 
 interface AutoLoanResultsViewProps {
@@ -9,63 +11,65 @@ interface AutoLoanResultsViewProps {
 }
 
 export function AutoLoanResultsView({ results }: AutoLoanResultsViewProps) {
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
+  const { formatMoney } = useSettings();
 
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <SectionHeader
+        title="Financing Analysis"
+        description="See your monthly payments, total interest, and full cost breakdown."
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <ResultCard
           label="Monthly Payment"
-          value={formatCurrency(results.monthlyPayment)}
+          value={formatMoney(results.monthlyPayment)}
           icon={<DollarSign className="w-5 h-5 text-blue-600" />}
-          description="Your estimated monthly car payment"
-          color="blue"
+          subtitle="Your estimated monthly car payment"
+          highlight
         />
         <ResultCard
           label="Total Interest"
-          value={formatCurrency(results.totalInterest)}
+          value={formatMoney(results.totalInterest)}
           icon={<TrendingDown className="w-5 h-5 text-amber-600" />}
-          description="Total interest paid over the loan term"
-          color="amber"
+          subtitle="Total interest paid over the loan term"
         />
         <ResultCard
           label="Total Loan Amount"
-          value={formatCurrency(results.totalLoanAmount)}
+          value={formatMoney(results.totalLoanAmount)}
           icon={<DollarSign className="w-5 h-5 text-indigo-600" />}
-          description="Amount financed after down payment/trade"
-          color="indigo"
+          subtitle="Amount financed after down payment and trade-in"
         />
         <ResultCard
           label="Total Out-of-Pocket"
-          value={formatCurrency(results.totalCost)}
+          value={formatMoney(results.totalCost)}
           icon={<Receipt className="w-5 h-5 text-emerald-600" />}
-          description="Includes price, tax, and total interest"
-          color="emerald"
+          subtitle="Includes price, tax, and total interest"
         />
       </div>
 
-      <div className="bg-slate-50 border-2 border-slate-100 rounded-3xl p-8">
-        <h3 className="text-slate-900 font-black text-xl mb-4 flex items-center gap-2">
-          <Receipt className="w-6 h-6" />
-          Tax & Loan Breakdown
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Sales Tax Amount</p>
-            <p className="text-2xl font-black text-slate-900">{formatCurrency(results.salesTaxAmount)}</p>
-          </div>
-          <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Interest % of Cost</p>
-            <p className="text-2xl font-black text-slate-900">
-              {results.totalCost > 0 ? ((results.totalInterest / results.totalCost) * 100).toFixed(1) : 0}%
-            </p>
-          </div>
-          <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Loan Cost</p>
-            <p className="text-2xl font-black text-slate-900">{formatCurrency(results.totalLoanAmount + results.totalInterest)}</p>
+      <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white overflow-hidden relative">
+        <div className="relative z-10">
+          <p className="text-blue-300 text-xs font-bold uppercase tracking-widest mb-2">Tax & Loan Breakdown</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-4">
+            <div>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Sales Tax Amount</p>
+              <p className="text-2xl font-black text-white">{formatMoney(results.salesTaxAmount)}</p>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Interest % of Cost</p>
+              <p className="text-2xl font-black text-white">
+                {results.totalCost > 0 ? ((results.totalInterest / results.totalCost) * 100).toFixed(1) : '0'}%
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Loan Cost</p>
+              <p className="text-2xl font-black text-white">{formatMoney(results.totalLoanAmount + results.totalInterest)}</p>
+            </div>
           </div>
         </div>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
       </div>
     </div>
   );

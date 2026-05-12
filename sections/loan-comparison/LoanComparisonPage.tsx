@@ -3,7 +3,6 @@
 import { useLoanComparison } from '../../hooks/useLoanComparison';
 import { LoanSidebar } from './LoanSidebar';
 import { ComparisonResults } from './ComparisonResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -19,7 +18,15 @@ function LoanComparisonPageContent() {
   } = useLoanComparison();
 
   if (!isLoaded) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <div className="max-w-screen-2xl mx-auto px-4 py-12">
+      <div className="animate-pulse flex flex-col gap-8">
+        <div className="h-8 bg-slate-200 rounded w-1/4" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-4 h-[600px] bg-slate-100 rounded-2xl" />
+          <div className="lg:col-span-8 h-[600px] bg-slate-100 rounded-2xl" />
+        </div>
+      </div>
+    </div>;
   }
 
   return (
@@ -41,20 +48,11 @@ function LoanComparisonPageContent() {
               onUpdateB={updateLoanB}
             />
           }
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Loan Comparison Tool"
-                subtitle="Compare two loan scenarios side-by-side"
-                description="Easily compare two different loan options to see which one saves you more money. Adjust interest rates, loan amounts, and terms to find the best deal."
-              />
-              <ComparisonResults
+          results={<ComparisonResults
                 resultsA={resultsA}
                 resultsB={resultsB}
                 diff={diff}
-              />
-            </div>
-          }
+              />}
           seo={!settings.expertMode ? (
             <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="max-w-3xl">

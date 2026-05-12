@@ -5,13 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { AutoLoanInputs, AutoLoanResults, calculateAutoLoan } from '../lib/auto-loan-utils';
 
 const DEFAULT_INPUTS: AutoLoanInputs = {
-  vehiclePrice: 35000,
-  downPayment: 5000,
+  vehiclePrice: 0,
+  downPayment: 0,
   tradeInValue: 0,
   amountOwedOnTrade: 0,
-  interestRate: 6.5,
-  loanTermMonths: 60,
-  salesTaxRate: 7,
+  interestRate: 0,
+  loanTermMonths: 0,
+  salesTaxRate: 0,
 };
 
 export function useAutoLoanCalculator() {
@@ -24,22 +24,19 @@ export function useAutoLoanCalculator() {
 
   // Initialize from URL
   useEffect(() => {
-    const p = parseFloat(searchParams.get('p') || '') || DEFAULT_INPUTS.vehiclePrice;
-    const d = parseFloat(searchParams.get('d') || '') || DEFAULT_INPUTS.downPayment;
-    const tv = parseFloat(searchParams.get('tv') || '') || DEFAULT_INPUTS.tradeInValue;
-    const to = parseFloat(searchParams.get('to') || '') || DEFAULT_INPUTS.amountOwedOnTrade;
-    const r = parseFloat(searchParams.get('r') || '') || DEFAULT_INPUTS.interestRate;
-    const t = parseInt(searchParams.get('t') || '') || DEFAULT_INPUTS.loanTermMonths;
-    const st = parseFloat(searchParams.get('st') || '') || DEFAULT_INPUTS.salesTaxRate;
+    const get = (key: string, def: number) => {
+      const v = searchParams.get(key);
+      return v !== null ? (parseFloat(v) || 0) : def;
+    };
 
     const newInputs: AutoLoanInputs = {
-      vehiclePrice: p,
-      downPayment: d,
-      tradeInValue: tv,
-      amountOwedOnTrade: to,
-      interestRate: r,
-      loanTermMonths: t,
-      salesTaxRate: st,
+      vehiclePrice: get('p', DEFAULT_INPUTS.vehiclePrice),
+      downPayment: get('d', DEFAULT_INPUTS.downPayment),
+      tradeInValue: get('tv', DEFAULT_INPUTS.tradeInValue),
+      amountOwedOnTrade: get('to', DEFAULT_INPUTS.amountOwedOnTrade),
+      interestRate: get('r', DEFAULT_INPUTS.interestRate),
+      loanTermMonths: get('t', DEFAULT_INPUTS.loanTermMonths),
+      salesTaxRate: get('st', DEFAULT_INPUTS.salesTaxRate),
     };
 
     setInputs(newInputs);

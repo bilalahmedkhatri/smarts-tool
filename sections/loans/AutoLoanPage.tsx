@@ -3,7 +3,6 @@
 import { useAutoLoanCalculator } from '../../hooks/useAutoLoanCalculator';
 import { AutoLoanSidebar } from './AutoLoanSidebar';
 import { AutoLoanResultsView } from './AutoLoanResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -30,16 +29,7 @@ function AutoLoanPageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<AutoLoanSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Financing Analysis"
-                subtitle="Know your monthly commitment"
-                description="Use this calculator to determine your monthly car payments. Account for trade-in values, down payments, and sales tax to get a complete picture of your vehicle financing."
-              />
-              <AutoLoanResultsView results={results} />
-            </div>
-          }
+          results={<AutoLoanResultsView results={results} />}
           seo={!settings.expertMode ? (
             <GenericSEO content={autoLoanContent as SEOContent} />
           ) : undefined}

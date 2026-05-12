@@ -34,11 +34,10 @@ export function CreditScoreLoanSidebar({ inputs, onUpdate }: CreditScoreLoanSide
               <button
                 key={range.value}
                 onClick={() => onUpdate({ creditScoreRange: range.value })}
-                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
-                  inputs.creditScoreRange === range.value
-                    ? 'bg-white text-indigo-600 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'
-                }`}
+                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${inputs.creditScoreRange === range.value
+                  ? 'bg-white text-indigo-600 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-700'
+                  }`}
               >
                 {range.label}
                 <span className="block text-[9px] font-medium opacity-60">{range.subtitle}</span>
@@ -53,7 +52,7 @@ export function CreditScoreLoanSidebar({ inputs, onUpdate }: CreditScoreLoanSide
             <p className="text-xs text-slate-500 font-medium">Amount and repayment term</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             <CalculatorInput
               label="Loan Amount"
               value={inputs.loanAmount}

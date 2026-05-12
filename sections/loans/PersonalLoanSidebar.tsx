@@ -27,26 +27,24 @@ export function PersonalLoanSidebar({ inputs, onUpdate }: PersonalLoanSidebarPro
           min={0}
         />
 
-        <div className="grid grid-cols-2 gap-4">
-          <CalculatorInput
-            label="Interest Rate"
-            value={inputs.interestRate}
-            onChange={(v) => onUpdate({ interestRate: v })}
-            icon={<Percent className="w-4 h-4" />}
-            suffix="%"
-            step="0.5"
-            min={0}
-          />
-          <CalculatorInput
-            label="Loan Term"
-            value={inputs.loanTerm}
-            onChange={(v) => onUpdate({ loanTerm: v })}
-            icon={<Calendar className="w-4 h-4" />}
-            suffix="mo"
-            min={6}
-            max={120}
-          />
-        </div>
+        <CalculatorInput
+          label="Interest Rate"
+          value={inputs.interestRate}
+          onChange={(v) => onUpdate({ interestRate: v })}
+          icon={<Percent className="w-4 h-4" />}
+          suffix="%"
+          step="0.5"
+          min={0}
+        />
+        <CalculatorInput
+          label="Loan Term"
+          value={inputs.loanTerm}
+          onChange={(v) => onUpdate({ loanTerm: v })}
+          icon={<Calendar className="w-4 h-4" />}
+          suffix="mo"
+          min={6}
+          max={120}
+        />
       </div>
 
       <div className="mt-4 p-4 bg-blue-50 border border-blue-100 rounded-xl">

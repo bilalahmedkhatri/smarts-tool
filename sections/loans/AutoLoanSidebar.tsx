@@ -37,7 +37,7 @@ export function AutoLoanSidebar({ inputs, onUpdate }: AutoLoanSidebarProps) {
         />
 
         <div className="pt-4 border-t border-slate-100">
-          <h3 className="text-sm font-bold text-slate-700 mb-4">Trade-in Info</h3>
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Trade-in Info</p>
           <div className="space-y-4">
             <CalculatorInput
               label="Trade-in Value"

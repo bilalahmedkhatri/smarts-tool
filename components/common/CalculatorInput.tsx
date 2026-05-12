@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import { useState, useCallback } from 'react';
 
 interface CalculatorInputProps {
   label: string;
@@ -33,6 +33,13 @@ export default function CalculatorInput({
   min,
   max,
 }: CalculatorInputProps) {
+  const [isFocused, setIsFocused] = useState(false);
+
+  const handleFocus = useCallback(() => setIsFocused(true), []);
+  const handleBlur = useCallback(() => setIsFocused(false), []);
+
+  const displayValue = isFocused && value === 0 ? '' : value;
+
   return (
     <div className={`space-y-2 ${className}`}>
       <label htmlFor={id} className="text-[10px] font-black text-slate-400 uppercase tracking-widest block px-1">
@@ -47,10 +54,12 @@ export default function CalculatorInput({
         <input
           type={type}
           id={id}
-          value={value}
+          value={displayValue}
           step={step}
           min={min}
           max={max}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
           onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
           className={`w-full ${icon ? 'pl-11' : 'pl-4'} ${suffix ? 'pr-12' : 'pr-4'} h-11 bg-slate-50 border-2 rounded-xl focus:bg-white outline-none font-bold text-slate-800 transition-all ${
             error ? 'border-rose-100 focus:border-rose-300 focus:ring-4 focus:ring-rose-50' : 'border-slate-100 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 hover:border-slate-200'
