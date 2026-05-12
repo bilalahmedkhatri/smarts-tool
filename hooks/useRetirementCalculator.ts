@@ -5,12 +5,12 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { RetirementInputs, RetirementResults, calculateRetirement } from '../lib/retirement-utils';
 
 const DEFAULT_INPUTS: RetirementInputs = {
-  currentAge: 30,
-  retirementAge: 65,
-  currentSavings: 50000,
-  monthlyContribution: 1000,
-  annualReturn: 7,
-  inflationRate: 2.5,
+  currentAge: 0,
+  retirementAge: 0,
+  currentSavings: 0,
+  monthlyContribution: 0,
+  annualReturn: 0,
+  inflationRate: 0,
 };
 
 export function useRetirementCalculator() {
@@ -23,20 +23,18 @@ export function useRetirementCalculator() {
 
   // Initialize from URL
   useEffect(() => {
-    const ca = parseInt(searchParams.get('ca') || '') || DEFAULT_INPUTS.currentAge;
-    const ra = parseInt(searchParams.get('ra') || '') || DEFAULT_INPUTS.retirementAge;
-    const s = parseFloat(searchParams.get('s') || '') || DEFAULT_INPUTS.currentSavings;
-    const c = parseFloat(searchParams.get('c') || '') || DEFAULT_INPUTS.monthlyContribution;
-    const r = parseFloat(searchParams.get('r') || '') || DEFAULT_INPUTS.annualReturn;
-    const i = parseFloat(searchParams.get('i') || '') || DEFAULT_INPUTS.inflationRate;
+    const get = (key: string, def: number) => {
+      const v = searchParams.get(key);
+      return v !== null ? (parseFloat(v) || 0) : def;
+    };
 
     const newInputs: RetirementInputs = {
-      currentAge: ca,
-      retirementAge: ra,
-      currentSavings: s,
-      monthlyContribution: c,
-      annualReturn: r,
-      inflationRate: i,
+      currentAge: get('ca', DEFAULT_INPUTS.currentAge),
+      retirementAge: get('ra', DEFAULT_INPUTS.retirementAge),
+      currentSavings: get('s', DEFAULT_INPUTS.currentSavings),
+      monthlyContribution: get('c', DEFAULT_INPUTS.monthlyContribution),
+      annualReturn: get('r', DEFAULT_INPUTS.annualReturn),
+      inflationRate: get('i', DEFAULT_INPUTS.inflationRate),
     };
 
     setInputs(newInputs);

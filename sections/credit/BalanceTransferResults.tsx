@@ -11,7 +11,7 @@ interface BalanceTransferResultsViewProps {
 export function BalanceTransferResultsView({ results }: BalanceTransferResultsViewProps) {
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <ResultCard
           title="Potential Savings"
           value={results.savings >= 99999 ? 'DEBT FREE' : `$${Math.max(0, results.savings).toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
@@ -25,7 +25,7 @@ export function BalanceTransferResultsView({ results }: BalanceTransferResultsVi
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-xl shadow-slate-200/50">
           <h3 className="text-lg font-black text-slate-900 mb-6 flex items-center gap-2">
             <div className="w-1.5 h-4 bg-red-500 rounded-full" />

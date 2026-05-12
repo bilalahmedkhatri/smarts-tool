@@ -3,7 +3,6 @@
 import { useRothIraCalculator } from '@/hooks/useRothIraCalculator';
 import { RothIraSidebar } from './RothIraSidebar';
 import { RothIraResultsView } from './RothIraResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -30,16 +29,7 @@ function RothIraPageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<RothIraSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Roth IRA Analysis"
-                subtitle="Build a tax-free future"
-                description="Use this calculator to see how your Roth IRA will grow over time. Factor in your current age, contributions, and expected market returns to project your final balance."
-              />
-              <RothIraResultsView results={results} retirementAge={inputs.retirementAge} />
-            </div>
-          }
+          results={<RothIraResultsView results={results} retirementAge={inputs.retirementAge} />}
           seo={!settings.expertMode ? (
             <GenericSEO content={investingContent as SEOContent} />
           ) : undefined}

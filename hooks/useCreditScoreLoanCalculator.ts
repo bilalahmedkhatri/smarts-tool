@@ -17,8 +17,8 @@ export interface CreditScoreLoanResults {
 }
 
 const DEFAULT_INPUTS: CreditScoreLoanInputs = {
-  loanAmount: 10000,
-  loanTerm: 36,
+  loanAmount: 0,
+  loanTerm: 0,
   creditScoreRange: '720-850',
 };
 

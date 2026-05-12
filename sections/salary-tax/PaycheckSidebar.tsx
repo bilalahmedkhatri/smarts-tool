@@ -1,68 +1,101 @@
 "use client";
 
-import React from 'react';
 import CalculatorInput from '@/components/common/CalculatorInput';
 import { PaycheckInputs } from '@/hooks/usePaycheckCalculator';
+import { DollarSign, Calendar, FileText } from 'lucide-react';
 
 interface PaycheckSidebarProps {
   inputs: PaycheckInputs;
   onUpdate: (newInputs: Partial<PaycheckInputs>) => void;
 }
 
+const payFrequencies = [
+  { value: 52, label: 'Weekly' },
+  { value: 26, label: 'Bi-weekly' },
+  { value: 24, label: 'Semi-monthly' },
+  { value: 12, label: 'Monthly' },
+];
+
 export function PaycheckSidebar({ inputs, onUpdate }: PaycheckSidebarProps) {
   return (
-    <div className="space-y-8">
-      <div className="space-y-6">
-        <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <div className="w-1.5 h-4 bg-blue-600 rounded-full" />
-          Earnings
-        </h3>
+    <aside className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-sm z-10 lg:sticky lg:top-8">
+      <div>
+        <h2 className="text-lg font-bold text-slate-800 mb-1">Earnings</h2>
+        <p className="text-xs text-slate-500 font-medium">Enter your salary and pay schedule</p>
+      </div>
+
+      <div className="space-y-5">
         <CalculatorInput
-          id="annualSalary"
-          label="Gross Annual Salary ($)"
+          label="Annual Salary"
           value={inputs.annualSalary}
-          onChange={(val) => onUpdate({ annualSalary: Number(val) })}
+          onChange={(v) => onUpdate({ annualSalary: v })}
+          icon={<DollarSign className="w-4 h-4" />}
+          suffix="$"
           min={0}
-          step={1000}
         />
-        <div className="flex flex-col">
-          <label htmlFor="payFrequency" className="text-sm font-medium text-slate-700 mb-1">
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
             Pay Frequency
           </label>
-          <select
-            id="payFrequency"
-            value={inputs.payFrequency}
-            onChange={(e) => onUpdate({ payFrequency: Number(e.target.value) })}
-            className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all text-slate-800"
-          >
-            <option value={52}>Weekly (52/yr)</option>
-            <option value={26}>Bi-weekly (26/yr)</option>
-            <option value={24}>Semi-monthly (24/yr)</option>
-            <option value={12}>Monthly (12/yr)</option>
-          </select>
+          <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+            {payFrequencies.map((freq) => (
+              <button
+                key={freq.value}
+                onClick={() => onUpdate({ payFrequency: freq.value })}
+                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                  inputs.payFrequency === freq.value
+                    ? 'bg-white text-indigo-600 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                {freq.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-4 border-t border-slate-100 space-y-5">
+          <div>
+            <h2 className="text-lg font-bold text-slate-800 mb-1">Tax Profile</h2>
+            <p className="text-xs text-slate-500 font-medium">Your filing status</p>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              Filing Status
+            </label>
+            <div className="flex bg-slate-100 p-1 rounded-xl">
+              <button
+                onClick={() => onUpdate({ filingStatus: 'single' })}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                  inputs.filingStatus === 'single'
+                    ? 'bg-white text-indigo-600 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                Single
+              </button>
+              <button
+                onClick={() => onUpdate({ filingStatus: 'married' })}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                  inputs.filingStatus === 'married'
+                    ? 'bg-white text-indigo-600 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                Married Jointly
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="space-y-6 pt-6 border-t border-slate-100">
-        <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <div className="w-1.5 h-4 bg-emerald-600 rounded-full" />
-          Tax Profile
-        </h3>
-        <div className="flex flex-col">
-          <label htmlFor="filingStatus" className="text-sm font-medium text-slate-700 mb-1">
-            Filing Status
-          </label>
-          <select
-            id="filingStatus"
-            value={inputs.filingStatus}
-            onChange={(e) => onUpdate({ filingStatus: e.target.value })}
-            className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all text-slate-800"
-          >
-            <option value="single">Single</option>
-            <option value="married">Married Filing Jointly</option>
-          </select>
-        </div>
+      <div className="mt-4 p-4 bg-blue-50 border border-blue-100 rounded-xl">
+        <p className="text-xs text-blue-700 leading-relaxed font-medium">
+          <strong>Note:</strong> This calculator provides a simplified estimate. Actual withholdings depend on your W-4 elections, state taxes, and other deductions.
+        </p>
       </div>
-    </div>
+    </aside>
   );
 }

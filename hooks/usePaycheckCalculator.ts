@@ -18,7 +18,7 @@ export interface PaycheckResults {
 }
 
 const DEFAULT_INPUTS: PaycheckInputs = {
-  annualSalary: 75000,
+  annualSalary: 0,
   payFrequency: 26,
   filingStatus: 'single',
 };

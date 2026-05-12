@@ -3,7 +3,6 @@
 import { useDividendCalculator } from '@/hooks/useDividendCalculator';
 import { DividendSidebar } from './DividendSidebar';
 import { DividendResultsView } from './DividendResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -30,16 +29,7 @@ function DividendPageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<DividendSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Dividend Analysis"
-                subtitle="Project your passive income"
-                description="Use this calculator to see how different yields and reinvestment strategies impact your long-term wealth. Factor in annual contributions to accelerate your dividend growth."
-              />
-              <DividendResultsView results={results} years={inputs.yearsToGrow} />
-            </div>
-          }
+          results={<DividendResultsView results={results} years={inputs.yearsToGrow} />}
           seo={!settings.expertMode ? (
             <GenericSEO content={investingContent as SEOContent} />
           ) : undefined}

@@ -1,8 +1,10 @@
 "use client";
 
-import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
+import SectionHeader from '@/components/common/SectionHeader';
 import { RothIraResults } from '@/hooks/useRothIraCalculator';
+import { useSettings } from '@/context/SettingsContext';
+import { Landmark, PiggyBank, TrendingUp, Clock } from 'lucide-react';
 
 interface RothIraResultsViewProps {
   results: RothIraResults;
@@ -10,47 +12,56 @@ interface RothIraResultsViewProps {
 }
 
 export function RothIraResultsView({ results, retirementAge }: RothIraResultsViewProps) {
+  const { formatMoney } = useSettings();
+
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <SectionHeader
+        title="Roth IRA Projection"
+        description="See how your tax-free retirement savings grow with annual contributions and market returns."
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <ResultCard
-          title="Tax-Free Nest Egg"
-          value={`$${results.balance.toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
-          description={`At your retirement age of ${retirementAge}`}
+          label="Tax-Free Nest Egg"
+          value={formatMoney(results.balance)}
+          subtitle={`At retirement age ${retirementAge}`}
+          icon={<Landmark className="w-5 h-5 text-indigo-600" />}
           highlight
         />
         <ResultCard
-          title="Years of Growth"
-          value={`${results.years}`}
-          description="Your total investment horizon"
+          label="Total Contributions"
+          value={formatMoney(results.totalContributions)}
+          subtitle="Your out-of-pocket savings"
+          icon={<PiggyBank className="w-5 h-5 text-amber-600" />}
+        />
+        <ResultCard
+          label="Total Tax-Free Growth"
+          value={formatMoney(results.totalGrowth)}
+          subtitle="Pure investment earnings"
+          icon={<TrendingUp className="w-5 h-5 text-emerald-600" />}
+        />
+        <ResultCard
+          label="Investment Horizon"
+          value={`${results.years} years`}
+          subtitle="Years until retirement"
+          icon={<Clock className="w-5 h-5 text-blue-600" />}
         />
       </div>
 
-      <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-xl shadow-slate-200/50">
-        <h3 className="text-xl font-black text-slate-900 mb-6 border-b pb-4">Performance Projection</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Contributions</p>
-            <p className="text-2xl font-black text-slate-900">
-              ${results.totalContributions.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-            </p>
-            <p className="text-xs text-slate-500 font-medium">Your out-of-pocket savings</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Tax-Free Growth</p>
-            <p className="text-2xl font-black text-emerald-600">
-              ${results.totalGrowth.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-            </p>
-            <p className="text-xs text-slate-500 font-medium">Pure investment earnings</p>
-          </div>
+      <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white overflow-hidden relative">
+        <div className="relative z-10">
+          <p className="text-indigo-300 text-xs font-bold uppercase tracking-widest mb-2">The Roth Benefit</p>
+          <h3 className="text-xl font-bold">
+            Tax-free earnings:{' '}
+            <span className="text-indigo-400">{formatMoney(results.totalGrowth)}</span>
+          </h3>
+          <p className="text-slate-400 text-sm mt-1">
+            Every dollar of that growth is 100% tax-free when you withdraw in retirement.
+          </p>
         </div>
-      </div>
-
-      <div className="mt-8 bg-blue-50 p-6 rounded-3xl border border-blue-100">
-        <h3 className="font-black text-blue-900 mb-2 uppercase tracking-tight text-sm">The Roth Benefit</h3>
-        <p className="text-sm text-blue-800 leading-relaxed font-medium">
-          The best part about a Roth IRA is that all <strong>${results.totalGrowth.toLocaleString(undefined, { maximumFractionDigits: 0 })}</strong> in earnings will be 100% tax-free when you withdraw them in retirement.
-        </p>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
       </div>
     </div>
   );

@@ -34,13 +34,13 @@ export default function ResultCard({ label, title, value, subtitle, description,
         )}
       </div>
       
-      <div>
+      <div className="min-w-0">
         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 truncate">{displayLabel}</p>
-        <h3 className={`text-2xl lg:text-3xl font-black tracking-tight ${highlight ? 'text-blue-600' : 'text-slate-900'}`}>
+        <h3 className={`text-xl sm:text-2xl font-black tracking-tight break-all ${highlight ? 'text-blue-600' : 'text-slate-900'}`}>
           {value}
         </h3>
         {displaySubtitle && (
-          <div className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wide">
+          <div className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wide truncate">
             {displaySubtitle}
           </div>
         )}

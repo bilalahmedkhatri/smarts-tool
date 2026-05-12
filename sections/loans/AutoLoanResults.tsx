@@ -50,7 +50,7 @@ export function AutoLoanResultsView({ results }: AutoLoanResultsViewProps) {
           <Receipt className="w-6 h-6" />
           Tax & Loan Breakdown
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div>
             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Sales Tax Amount</p>
             <p className="text-2xl font-black text-slate-900">{formatCurrency(results.salesTaxAmount)}</p>

@@ -5,10 +5,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { InvestmentInputs, calculateInvestment, InvestmentResults } from '../lib/investment-utils';
 
 const DEFAULT_INPUTS: InvestmentInputs = {
-  initialInvestment: 10000,
-  monthlyContribution: 500,
-  years: 20,
-  expectedReturn: 8,
+  initialInvestment: 0,
+  monthlyContribution: 0,
+  years: 0,
+  expectedReturn: 0,
   compoundingFrequency: 'monthly',
 };
 
@@ -21,13 +21,16 @@ export function useInvestmentCalculator() {
   const [results, setResults] = useState<InvestmentResults>(calculateInvestment(DEFAULT_INPUTS));
 
   useEffect(() => {
-    const parse = (key: string, def: number) => parseFloat(searchParams.get(key) || '') || def;
+    const get = (key: string, def: number) => {
+      const v = searchParams.get(key);
+      return v !== null ? (parseFloat(v) || 0) : def;
+    };
     
     const newInputs: InvestmentInputs = {
-      initialInvestment: parse('ii', DEFAULT_INPUTS.initialInvestment),
-      monthlyContribution: parse('mc', DEFAULT_INPUTS.monthlyContribution),
-      years: parse('y', DEFAULT_INPUTS.years),
-      expectedReturn: parse('er', DEFAULT_INPUTS.expectedReturn),
+      initialInvestment: get('ii', DEFAULT_INPUTS.initialInvestment),
+      monthlyContribution: get('mc', DEFAULT_INPUTS.monthlyContribution),
+      years: get('y', DEFAULT_INPUTS.years),
+      expectedReturn: get('er', DEFAULT_INPUTS.expectedReturn),
       compoundingFrequency: (searchParams.get('cf') as 'monthly' | 'annually') || DEFAULT_INPUTS.compoundingFrequency,
     };
 

@@ -15,9 +15,9 @@ export interface PersonalLoanResults {
 }
 
 const DEFAULT_INPUTS: PersonalLoanInputs = {
-  loanAmount: 10000,
-  interestRate: 12.5,
-  loanTerm: 36,
+  loanAmount: 0,
+  interestRate: 0,
+  loanTerm: 0,
 };
 
 export function usePersonalLoanCalculator() {

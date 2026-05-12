@@ -1,8 +1,8 @@
 "use client";
 
-import React from 'react';
 import CalculatorInput from '@/components/common/CalculatorInput';
 import { DividendInputs } from '@/hooks/useDividendCalculator';
+import { Wallet, PlusCircle, Percent, TrendingUp, Calendar, Repeat } from 'lucide-react';
 
 interface DividendSidebarProps {
   inputs: DividendInputs;
@@ -11,77 +11,86 @@ interface DividendSidebarProps {
 
 export function DividendSidebar({ inputs, onUpdate }: DividendSidebarProps) {
   return (
-    <div className="space-y-8">
-      <div className="space-y-6">
-        <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <div className="w-1.5 h-4 bg-blue-600 rounded-full" />
-          Initial Investment
-        </h3>
-        <div className="space-y-4">
+    <aside className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-sm z-10 lg:sticky lg:top-8">
+      <div>
+        <h2 className="text-lg font-bold text-slate-800 mb-1">Dividend Details</h2>
+        <p className="text-xs text-slate-500 font-medium">Set your starting investment, yield, and growth expectations</p>
+      </div>
+
+      <div className="space-y-5">
+        <CalculatorInput
+          label="Initial Investment"
+          value={inputs.initialInvestment}
+          onChange={(v) => onUpdate({ initialInvestment: v })}
+          icon={<Wallet className="w-4 h-4" />}
+          suffix="$"
+          min={0}
+        />
+
+        <CalculatorInput
+          label="Annual Contribution"
+          value={inputs.annualContribution}
+          onChange={(v) => onUpdate({ annualContribution: v })}
+          icon={<PlusCircle className="w-4 h-4" />}
+          suffix="$"
+          min={0}
+        />
+
+        <div className="grid grid-cols-2 gap-4">
           <CalculatorInput
-            id="initialInvestment"
-            label="Starting Principal ($)"
-            value={inputs.initialInvestment}
-            onChange={(val) => onUpdate({ initialInvestment: Number(val) })}
+            label="Dividend Yield"
+            value={inputs.dividendYield}
+            onChange={(v) => onUpdate({ dividendYield: v })}
+            icon={<Percent className="w-4 h-4" />}
+            suffix="%"
+            step="0.1"
             min={0}
-            step={1000}
           />
           <CalculatorInput
-            id="annualContribution"
-            label="Annual Contribution ($)"
-            value={inputs.annualContribution}
-            onChange={(val) => onUpdate({ annualContribution: Number(val) })}
+            label="Stock Growth"
+            value={inputs.stockGrowthRate}
+            onChange={(v) => onUpdate({ stockGrowthRate: v })}
+            icon={<TrendingUp className="w-4 h-4" />}
+            suffix="%"
+            step="0.1"
             min={0}
-            step={100}
           />
+        </div>
+
+        <CalculatorInput
+          label="Years to Grow"
+          value={inputs.yearsToGrow}
+          onChange={(v) => onUpdate({ yearsToGrow: v })}
+          icon={<Calendar className="w-4 h-4" />}
+          min={0}
+          max={100}
+        />
+
+        <div className="flex items-center gap-3 pt-2">
+          <button
+            onClick={() => onUpdate({ reinvestDividends: !inputs.reinvestDividends })}
+            className={`w-11 h-6 rounded-full transition-colors relative flex-shrink-0 ${
+              inputs.reinvestDividends ? 'bg-blue-600' : 'bg-slate-300'
+            }`}
+          >
+            <span
+              className={`block w-4 h-4 bg-white rounded-full shadow-sm transition-transform absolute top-1 ${
+                inputs.reinvestDividends ? 'translate-x-6' : 'translate-x-1'
+              }`}
+            />
+          </button>
+          <label className="text-xs font-bold text-slate-700 cursor-pointer uppercase tracking-wider flex items-center gap-1.5">
+            <Repeat className="w-3.5 h-3.5" />
+            Reinvest Dividends (DRIP)
+          </label>
         </div>
       </div>
 
-      <div className="space-y-6 pt-6 border-t border-slate-100">
-        <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <div className="w-1.5 h-4 bg-emerald-600 rounded-full" />
-          Growth & Yield
-        </h3>
-        <div className="space-y-4">
-          <CalculatorInput
-            id="dividendYield"
-            label="Dividend Yield (%)"
-            value={inputs.dividendYield}
-            onChange={(val) => onUpdate({ dividendYield: Number(val) })}
-            min={0}
-            step={0.1}
-          />
-          <CalculatorInput
-            id="stockGrowthRate"
-            label="Stock Growth Rate (%)"
-            value={inputs.stockGrowthRate}
-            onChange={(val) => onUpdate({ stockGrowthRate: Number(val) })}
-            min={0}
-            step={0.5}
-          />
-          <CalculatorInput
-            id="yearsToGrow"
-            label="Years to Grow"
-            value={inputs.yearsToGrow}
-            onChange={(val) => onUpdate({ yearsToGrow: Number(val) })}
-            min={1}
-            max={100}
-            step={1}
-          />
-          <div className="flex items-center space-x-3 pt-4">
-            <input
-              type="checkbox"
-              id="reinvestDividends"
-              checked={inputs.reinvestDividends}
-              onChange={(e) => onUpdate({ reinvestDividends: e.target.checked })}
-              className="w-5 h-5 text-blue-600 border-slate-300 rounded focus:ring-blue-500"
-            />
-            <label htmlFor="reinvestDividends" className="text-sm font-bold text-slate-700 cursor-pointer uppercase tracking-tight">
-              Reinvest Dividends (DRIP)
-            </label>
-          </div>
-        </div>
+      <div className="mt-4 p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
+        <p className="text-xs text-emerald-700 leading-relaxed font-medium">
+          <strong>DRIP Power:</strong> Reinvesting dividends lets you buy more shares, which produce more dividends — creating a powerful snowball effect over time.
+        </p>
       </div>
-    </div>
+    </aside>
   );
 }

@@ -22,15 +22,15 @@ export interface Four01kResults {
 }
 
 const DEFAULT_INPUTS: Four01kInputs = {
-  currentAge: 30,
-  retirementAge: 65,
-  currentBalance: 25000,
-  annualSalary: 75000,
-  contributionPercent: 10,
-  employerMatchPercent: 50,
-  employerMatchLimit: 6,
-  annualReturn: 7,
-  annualSalaryIncrease: 2,
+  currentAge: 0,
+  retirementAge: 0,
+  currentBalance: 0,
+  annualSalary: 0,
+  contributionPercent: 0,
+  employerMatchPercent: 0,
+  employerMatchLimit: 0,
+  annualReturn: 0,
+  annualSalaryIncrease: 0,
 };
 
 export function useFour01kCalculator() {

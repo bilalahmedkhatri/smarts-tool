@@ -10,10 +10,10 @@ import {
 } from '../lib/compound-interest-utils';
 
 const DEFAULT_INPUTS: CompoundInterestInputs = {
-  initialInvestment: 10000,
-  monthlyContribution: 500,
-  interestRate: 7,
-  years: 20,
+  initialInvestment: 0,
+  monthlyContribution: 0,
+  interestRate: 0,
+  years: 0,
   compoundingFrequency: 'monthly',
 };
 
@@ -27,13 +27,16 @@ export function useCompoundInterestCalculator() {
   );
 
   useEffect(() => {
-    const parse = (key: string, def: number) => parseFloat(searchParams.get(key) || '') || def;
+    const get = (key: string, def: number) => {
+      const v = searchParams.get(key);
+      return v !== null ? (parseFloat(v) || 0) : def;
+    };
 
     const newInputs: CompoundInterestInputs = {
-      initialInvestment: parse('ii', DEFAULT_INPUTS.initialInvestment),
-      monthlyContribution: parse('mc', DEFAULT_INPUTS.monthlyContribution),
-      interestRate: parse('ir', DEFAULT_INPUTS.interestRate),
-      years: parse('y', DEFAULT_INPUTS.years),
+      initialInvestment: get('ii', DEFAULT_INPUTS.initialInvestment),
+      monthlyContribution: get('mc', DEFAULT_INPUTS.monthlyContribution),
+      interestRate: get('ir', DEFAULT_INPUTS.interestRate),
+      years: get('y', DEFAULT_INPUTS.years),
       compoundingFrequency: (searchParams.get('cf') as CompoundingFrequency) || DEFAULT_INPUTS.compoundingFrequency,
     };
 

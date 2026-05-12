@@ -22,13 +22,13 @@ export interface BalanceTransferResults {
 }
 
 const DEFAULT_INPUTS: BalanceTransferInputs = {
-  balance: 5000,
-  currentAPR: 19.99,
-  monthlyPayment: 200,
+  balance: 0,
+  currentAPR: 0,
+  monthlyPayment: 0,
   transferFeePercent: 3,
   promoAPR: 0,
-  promoMonths: 18,
-  postPromoAPR: 22.99,
+  promoMonths: 0,
+  postPromoAPR: 0,
 };
 
 export function useBalanceTransferCalculator() {

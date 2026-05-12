@@ -27,7 +27,7 @@ export function SixOneOneAutoLoanResultsView({ results }: SixOneOneAutoLoanResul
 
       <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-xl shadow-slate-200/50">
         <h3 className="text-xl font-black text-slate-900 mb-6 border-b pb-4">Loan Breakdown</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div className="space-y-1">
             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Loan Amount</p>
             <p className="text-2xl font-black text-slate-900">

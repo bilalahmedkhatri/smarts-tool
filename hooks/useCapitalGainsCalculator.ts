@@ -19,10 +19,10 @@ export interface CapitalGainsResults {
 }
 
 const DEFAULT_INPUTS: CapitalGainsInputs = {
-  purchasePrice: 10000,
-  salePrice: 25000,
+  purchasePrice: 0,
+  salePrice: 0,
   holdingPeriod: 'long',
-  taxableIncome: 85000,
+  taxableIncome: 0,
   filingStatus: 'single',
 };
 

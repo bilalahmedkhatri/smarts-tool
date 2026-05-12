@@ -3,7 +3,6 @@
 import { useFour01kCalculator } from '@/hooks/useFour01kCalculator';
 import { Four01kSidebar } from './Four01kSidebar';
 import { Four01kResultsView } from './Four01kResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -30,16 +29,7 @@ function Four01kPageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<Four01kSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Retirement Analysis"
-                subtitle="Build your future nest egg"
-                description="Use this calculator to see how your 401(k) will grow over time. Factor in annual salary increases and employer match rules to maximize your tax-advantaged savings."
-              />
-              <Four01kResultsView results={results} inputs={inputs} />
-            </div>
-          }
+          results={<Four01kResultsView results={results} inputs={inputs} />}
           seo={!settings.expertMode ? (
             <GenericSEO content={investingContent as SEOContent} />
           ) : undefined}

@@ -19,11 +19,11 @@ export interface DividendResults {
 }
 
 const DEFAULT_INPUTS: DividendInputs = {
-  initialInvestment: 10000,
-  annualContribution: 1200,
-  dividendYield: 4.0,
-  stockGrowthRate: 3.0,
-  yearsToGrow: 20,
+  initialInvestment: 0,
+  annualContribution: 0,
+  dividendYield: 0,
+  stockGrowthRate: 0,
+  yearsToGrow: 0,
   reinvestDividends: true,
 };
 

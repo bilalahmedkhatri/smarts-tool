@@ -16,8 +16,8 @@ export interface CreditUtilizationResults {
 }
 
 const DEFAULT_INPUTS: CreditUtilizationInputs = {
-  totalBalance: 3500,
-  totalLimit: 10000,
+  totalBalance: 0,
+  totalLimit: 0,
 };
 
 export function useCreditUtilizationCalculator() {

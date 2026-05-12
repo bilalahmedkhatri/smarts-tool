@@ -47,7 +47,7 @@ export function CompoundInterestResults({ results, inputs }: CompoundInterestRes
         subtitle={`${inputs.initialInvestment.toLocaleString()} initial investment · ${inputs.monthlyContribution.toLocaleString()}/month · ${inputs.interestRate}% · ${inputs.years} years · ${inputs.compoundingFrequency} compounding`}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <ResultCard
           label="End Balance"
           value={formatMoney(results.endBalance)}

@@ -1,8 +1,10 @@
 "use client";
 
-import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
+import SectionHeader from '@/components/common/SectionHeader';
 import { DividendResults } from '@/hooks/useDividendCalculator';
+import { useSettings } from '@/context/SettingsContext';
+import { TrendingUp, Coins, BarChart3, Wallet } from 'lucide-react';
 
 interface DividendResultsViewProps {
   results: DividendResults;
@@ -10,50 +12,61 @@ interface DividendResultsViewProps {
 }
 
 export function DividendResultsView({ results, years }: DividendResultsViewProps) {
+  const { formatMoney } = useSettings();
+
+  const yieldOnCost = results.totalContributions > 0
+    ? ((results.finalAnnualDividend / results.totalContributions) * 100).toFixed(1)
+    : '0';
+
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <SectionHeader
+        title="Dividend Analysis"
+        description="See how dividend reinvestment grows your portfolio and passive income over time."
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <ResultCard
-          title="Final Portfolio Value"
-          value={`$${results.balance.toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
-          description={`After ${years} years of growth`}
+          label="Final Portfolio Value"
+          value={formatMoney(results.balance)}
+          subtitle={`After ${years} years of growth`}
+          icon={<TrendingUp className="w-5 h-5 text-indigo-600" />}
           highlight
         />
         <ResultCard
-          title="Annual Dividend Income"
-          value={`$${results.finalAnnualDividend.toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
-          description="Projected yearly cash flow"
+          label="Annual Dividend Income"
+          value={formatMoney(results.finalAnnualDividend)}
+          subtitle="Projected yearly cash flow"
+          icon={<Coins className="w-5 h-5 text-amber-600" />}
+        />
+        <ResultCard
+          label="Total Principal Invested"
+          value={formatMoney(results.totalContributions)}
+          subtitle="Initial + annual additions"
+          icon={<Wallet className="w-5 h-5 text-blue-600" />}
+        />
+        <ResultCard
+          label="Total Dividends Earned"
+          value={formatMoney(results.totalDividends)}
+          subtitle={`${yieldOnCost}% yield on cost`}
+          icon={<BarChart3 className="w-5 h-5 text-emerald-600" />}
+          trend={{ value: 'Passive income', isPositive: true }}
         />
       </div>
 
-      <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-xl shadow-slate-200/50">
-        <h3 className="text-xl font-black text-slate-900 mb-6 border-b pb-4">Cumulative Performance</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Principal Invested</p>
-            <p className="text-2xl font-black text-slate-900">
-              ${results.totalContributions.toLocaleString()}
-            </p>
-            <p className="text-xs text-slate-500 font-medium">Initial + Annual additions</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Dividends Earned</p>
-            <p className="text-2xl font-black text-emerald-600">
-              ${results.totalDividends.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-            </p>
-            <p className="text-xs text-slate-500 font-medium">Wealth generated from yields</p>
-          </div>
+      <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white overflow-hidden relative">
+        <div className="relative z-10">
+          <p className="text-emerald-300 text-xs font-bold uppercase tracking-widest mb-2">The DRIP Advantage</p>
+          <h3 className="text-xl font-bold">
+            Annual passive income:{' '}
+            <span className="text-emerald-400">{formatMoney(results.finalAnnualDividend)}</span>
+          </h3>
+          <p className="text-slate-400 text-sm mt-1">
+            By reinvesting dividends, your shares multiply — producing more dividends each year without additional capital.
+          </p>
         </div>
-      </div>
-
-      <div className="mt-8 bg-blue-50 p-6 rounded-3xl border border-blue-100">
-        <h3 className="font-black text-blue-900 mb-2 uppercase tracking-tight text-sm flex items-center gap-2">
-           <div className="w-1.5 h-4 bg-blue-600 rounded-full" />
-           The DRIP Advantage
-        </h3>
-        <p className="text-sm text-blue-800 leading-relaxed font-medium">
-          By reinvesting your dividends, you're buying more shares which in turn produce more dividends. This "snowball effect" is one of the most reliable ways to build massive long-term wealth in the stock market.
-        </p>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
       </div>
     </div>
   );

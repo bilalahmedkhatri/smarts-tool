@@ -1,65 +1,85 @@
 "use client";
 
-import React from 'react';
 import CalculatorInput from '@/components/common/CalculatorInput';
 import { CreditScoreLoanInputs } from '@/hooks/useCreditScoreLoanCalculator';
+import { DollarSign, Calendar, BarChart3 } from 'lucide-react';
 
 interface CreditScoreLoanSidebarProps {
   inputs: CreditScoreLoanInputs;
   onUpdate: (newInputs: Partial<CreditScoreLoanInputs>) => void;
 }
 
+const scoreRanges = [
+  { value: '720-850', label: 'Excellent', subtitle: '720-850' },
+  { value: '690-719', label: 'Good', subtitle: '690-719' },
+  { value: '630-689', label: 'Fair', subtitle: '630-689' },
+  { value: '300-629', label: 'Poor', subtitle: '300-629' },
+];
+
 export function CreditScoreLoanSidebar({ inputs, onUpdate }: CreditScoreLoanSidebarProps) {
   return (
-    <div className="space-y-8">
-      <div className="space-y-6">
-        <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <div className="w-1.5 h-4 bg-emerald-600 rounded-full" />
-          Credit Profile
-        </h3>
-        <div className="flex flex-col">
-          <label htmlFor="creditScoreRange" className="text-sm font-medium text-slate-700 mb-1">
-            Estimated Credit Score
+    <aside className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-sm z-10 lg:sticky lg:top-8">
+      <div>
+        <h2 className="text-lg font-bold text-slate-800 mb-1">Credit Profile</h2>
+        <p className="text-xs text-slate-500 font-medium">Your credit score determines your rate</p>
+      </div>
+
+      <div className="space-y-5">
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+            Credit Score Range
           </label>
-          <select
-            id="creditScoreRange"
-            value={inputs.creditScoreRange}
-            onChange={(e) => onUpdate({ creditScoreRange: e.target.value })}
-            className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all text-slate-800"
-          >
-            <option value="720-850">Excellent (720 - 850)</option>
-            <option value="690-719">Good (690 - 719)</option>
-            <option value="630-689">Fair (630 - 689)</option>
-            <option value="300-629">Poor (300 - 629)</option>
-          </select>
+          <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+            {scoreRanges.map((range) => (
+              <button
+                key={range.value}
+                onClick={() => onUpdate({ creditScoreRange: range.value })}
+                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                  inputs.creditScoreRange === range.value
+                    ? 'bg-white text-indigo-600 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                {range.label}
+                <span className="block text-[9px] font-medium opacity-60">{range.subtitle}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-4 border-t border-slate-100 space-y-5">
+          <div>
+            <h2 className="text-lg font-bold text-slate-800 mb-1">Desired Loan</h2>
+            <p className="text-xs text-slate-500 font-medium">Amount and repayment term</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <CalculatorInput
+              label="Loan Amount"
+              value={inputs.loanAmount}
+              onChange={(v) => onUpdate({ loanAmount: v })}
+              icon={<DollarSign className="w-4 h-4" />}
+              suffix="$"
+              min={0}
+            />
+            <CalculatorInput
+              label="Loan Term"
+              value={inputs.loanTerm}
+              onChange={(v) => onUpdate({ loanTerm: v })}
+              icon={<Calendar className="w-4 h-4" />}
+              suffix="mo"
+              min={6}
+              max={120}
+            />
+          </div>
         </div>
       </div>
 
-      <div className="space-y-6 pt-6 border-t border-slate-100">
-        <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <div className="w-1.5 h-4 bg-blue-600 rounded-full" />
-          Desired Loan
-        </h3>
-        <div className="space-y-4">
-          <CalculatorInput
-            id="loanAmount"
-            label="Loan Amount ($)"
-            value={inputs.loanAmount}
-            onChange={(val) => onUpdate({ loanAmount: Number(val) })}
-            min={0}
-            step={1000}
-          />
-          <CalculatorInput
-            id="loanTerm"
-            label="Loan Term (Months)"
-            value={inputs.loanTerm}
-            onChange={(val) => onUpdate({ loanTerm: Number(val) })}
-            min={6}
-            max={120}
-            step={6}
-          />
-        </div>
+      <div className="mt-4 p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
+        <p className="text-xs text-indigo-700 leading-relaxed font-medium">
+          <strong>Note:</strong> Improving your credit score by even 30-40 points can significantly lower your APR and save thousands in interest over the life of a loan.
+        </p>
       </div>
-    </div>
+    </aside>
   );
 }

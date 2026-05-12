@@ -59,7 +59,7 @@ export function CreditCardResultsView({ results }: CreditCardResultsViewProps) {
 
       <div className="bg-white border border-slate-200 rounded-3xl p-8">
         <h3 className="text-slate-900 font-black text-xl mb-6">Payment Targets</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {results.requiredPaymentForTarget?.map((target) => (
             <div key={target.months} className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{target.months} Month Payoff</p>

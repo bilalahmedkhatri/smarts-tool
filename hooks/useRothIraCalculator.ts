@@ -18,11 +18,11 @@ export interface RothIraResults {
 }
 
 const DEFAULT_INPUTS: RothIraInputs = {
-  currentAge: 30,
-  retirementAge: 65,
-  currentBalance: 10000,
-  annualContribution: 7000,
-  annualReturn: 7,
+  currentAge: 0,
+  retirementAge: 0,
+  currentBalance: 0,
+  annualContribution: 0,
+  annualReturn: 0,
 };
 
 export function useRothIraCalculator() {
