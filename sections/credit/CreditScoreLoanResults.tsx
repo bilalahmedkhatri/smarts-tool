@@ -3,6 +3,7 @@
 import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
 import { CreditScoreLoanResults } from '@/hooks/useCreditScoreLoanCalculator';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface CreditScoreLoanResultsViewProps {
   results: CreditScoreLoanResults;
@@ -51,6 +52,7 @@ export function CreditScoreLoanResultsView({ results }: CreditScoreLoanResultsVi
           Lenders in 2026 are highly sensitive to credit tiers. Moving your score up just one band (e.g., from Fair to Good) could lower your APR by 4-6%, saving you thousands in interest over the life of a typical personal loan.
         </p>
       </div>
+      <AffiliateRecommendation category="credit-score" />
     </div>
   );
 }

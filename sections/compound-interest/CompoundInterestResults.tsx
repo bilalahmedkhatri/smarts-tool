@@ -6,6 +6,7 @@ import ResultCard from '../../components/common/ResultCard';
 import SectionHeader from '../../components/common/SectionHeader';
 import { useSettings } from '@/context/SettingsContext';
 import { TrendingUp, Coins, BarChart3, Timer } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 const CompoundInterestChart = dynamic(() => import('./CompoundInterestChart'), {
   ssr: false,
@@ -91,8 +92,9 @@ export function CompoundInterestResults({ results, inputs }: CompoundInterestRes
         </div>
         <div className="h-[320px] w-full">
           <CompoundInterestChart data={results.yearlyBreakdown} />
-        </div>
       </div>
+      <AffiliateRecommendation category="investing" />
+    </div>
 
       <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white overflow-hidden relative">
         <div className="relative z-10">

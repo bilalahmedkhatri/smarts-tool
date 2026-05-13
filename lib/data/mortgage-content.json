@@ -16,9 +16,27 @@
   "toolConfig": {
     "_id": "05_MORTGAGE_CONFIG",
     "fields": [
-      { "_id": "FIELD_01", "name": "homePrice", "label": "Home Price", "type": "currency", "defaultValue": 450000 },
-      { "_id": "FIELD_02", "name": "downPayment", "label": "Down Payment", "type": "currency", "defaultValue": 90000 },
-      { "_id": "FIELD_03", "name": "interestRate", "label": "Interest Rate (%)", "type": "percent", "defaultValue": 6.8 }
+      {
+        "_id": "FIELD_01",
+        "name": "homePrice",
+        "label": "Home Price",
+        "type": "currency",
+        "defaultValue": 450000
+      },
+      {
+        "_id": "FIELD_02",
+        "name": "downPayment",
+        "label": "Down Payment",
+        "type": "currency",
+        "defaultValue": 90000
+      },
+      {
+        "_id": "FIELD_03",
+        "name": "interestRate",
+        "label": "Interest Rate (%)",
+        "type": "percent",
+        "defaultValue": 6.8
+      }
     ]
   },
   "educationalSections": [
@@ -30,7 +48,7 @@
     {
       "_id": "SEC_02",
       "title": "Refinancing: The Break-Even Equation",
-      "content": "With 2026 interest rates showing more volatility, the refinance break-even point is the most important metric for existing homeowners. It’s not just about the new lower rate—it’s about the closing costs. If it takes you 48 months to 'break even' on those costs through monthly savings, and you plan to move in 36 months, refinancing is a losing move. Our tools give you the clarity to make that call with confidence."
+      "content": "With 2026 interest rates showing more volatility, the refinance break-even point is the most important metric for existing homeowners. It’s not just about the new lower rate-it’s about the closing costs. If it takes you 48 months to 'break even' on those costs through monthly savings, and you plan to move in 36 months, refinancing is a losing move. Our tools give you the clarity to make that call with confidence."
     }
   ],
   "proTips": [

@@ -10,11 +10,6 @@ export interface LoanComparisonResult {
   monthlyPayment: number;
   totalInterest: number;
   totalCost: number;
-  difference?: {
-    monthly: number;
-    total: number;
-    interest: number;
-  };
 }
 
 export function calculateLoan(loan: LoanScenario): LoanComparisonResult {
@@ -24,7 +19,7 @@ export function calculateLoan(loan: LoanScenario): LoanComparisonResult {
 
   let monthlyPayment = 0;
   if (r === 0) {
-    monthlyPayment = P / n;
+    monthlyPayment = n > 0 ? P / n : 0;
   } else {
     monthlyPayment = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   }
@@ -36,13 +31,5 @@ export function calculateLoan(loan: LoanScenario): LoanComparisonResult {
     monthlyPayment: Math.round(monthlyPayment * 100) / 100,
     totalInterest: Math.round(totalInterest * 100) / 100,
     totalCost: Math.round(totalCost * 100) / 100,
-  };
-}
-
-export function compareLoans(a: LoanComparisonResult, b: LoanComparisonResult) {
-  return {
-    monthly: b.monthlyPayment - a.monthlyPayment,
-    total: b.totalCost - a.totalCost,
-    interest: b.totalInterest - a.totalInterest,
   };
 }

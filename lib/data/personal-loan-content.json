@@ -16,9 +16,27 @@
   "toolConfig": {
     "_id": "08_PERSONAL_LOAN_CONFIG",
     "fields": [
-      { "_id": "FIELD_01", "name": "loanAmount", "label": "Loan Amount", "type": "currency", "defaultValue": 10000 },
-      { "_id": "FIELD_02", "name": "interestRate", "label": "Interest Rate (APR)", "type": "percent", "defaultValue": 12.5 },
-      { "_id": "FIELD_03", "name": "loanTerm", "label": "Loan Term (Months)", "type": "number", "defaultValue": 36 }
+      {
+        "_id": "FIELD_01",
+        "name": "loanAmount",
+        "label": "Loan Amount",
+        "type": "currency",
+        "defaultValue": 10000
+      },
+      {
+        "_id": "FIELD_02",
+        "name": "interestRate",
+        "label": "Interest Rate (APR)",
+        "type": "percent",
+        "defaultValue": 12.5
+      },
+      {
+        "_id": "FIELD_03",
+        "name": "loanTerm",
+        "label": "Loan Term (Months)",
+        "type": "number",
+        "defaultValue": 36
+      }
     ]
   },
   "educationalSections": [
@@ -30,7 +48,7 @@
     {
       "_id": "SEC_02",
       "title": "Consolidation: More Than Just a Lower Rate",
-      "content": "Consolidating your debt into a single payment isn't just about the math—it's about the psychology of winning. By using a debt consolidation calculator 2026 model, you can see exactly when your debt ends. Moving from a 'revolving' credit card balance to a 'fixed' installment loan provides a clear finish line, which is often the missing ingredient in long-term debt reduction strategies."
+      "content": "Consolidating your debt into a single payment isn't just about the math-it's about the psychology of winning. By using a debt consolidation calculator 2026 model, you can see exactly when your debt ends. Moving from a 'revolving' credit card balance to a 'fixed' installment loan provides a clear finish line, which is often the missing ingredient in long-term debt reduction strategies."
     }
   ],
   "proTips": [

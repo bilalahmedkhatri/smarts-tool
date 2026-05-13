@@ -16,21 +16,31 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.e-sahulat.com'),
   title: {
-    default: 'SmartTools — Free Online Calculators',
+    default: 'SmartTools - Free Online Calculators',
     template: '%s | SmartTools'
   },
   description: 'Free online calculators for mortgage, salary tax, BMI, investments, and loan comparisons. Fast, accurate, and easy to use.',
   openGraph: {
-    title: 'SmartTools — Free Online Calculators',
+    title: 'SmartTools - Free Online Calculators',
     description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
     url: 'https://www.e-sahulat.com',
     siteName: 'SmartTools',
     locale: 'en_US',
     type: 'website',
+    images: [{ url: '/og-image.svg', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SmartTools - Free Online Calculators',
+    description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
+    images: ['/og-image.svg'],
   },
   robots: {
     index: true,
     follow: true,
+  },
+  icons: {
+    icon: '/logo.svg',
   },
   verification: {
     google: 'pXPMtvKec159OY5_wptGEzit49xu-ppD6Qhynq0RvFQ',

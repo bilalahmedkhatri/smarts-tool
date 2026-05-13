@@ -10,56 +10,66 @@ import { Suspense } from 'react';
 function LoanComparisonPageContent() {
   const { settings } = useSettings();
   const {
-    loanA, loanB,
-    resultsA, resultsB,
-    diff,
-    updateLoanA, updateLoanB,
-    isLoaded
+    loans,
+    results,
+    bestResult,
+    updateScenario,
+    addScenario,
+    removeScenario,
+    canRemove,
+    isLoaded,
   } = useLoanComparison();
 
   if (!isLoaded) {
-    return <div className="max-w-screen-2xl mx-auto px-4 py-12">
-      <div className="animate-pulse flex flex-col gap-8">
-        <div className="h-8 bg-slate-200 rounded w-1/4" />
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-4 h-[600px] bg-slate-100 rounded-2xl" />
-          <div className="lg:col-span-8 h-[600px] bg-slate-100 rounded-2xl" />
+    return (
+      <div className="max-w-screen-2xl mx-auto px-4 py-12">
+        <div className="animate-pulse flex flex-col gap-8">
+          <div className="h-8 bg-slate-200 rounded w-1/4" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-4 h-[600px] bg-slate-100 rounded-2xl" />
+            <div className="lg:col-span-8 h-[600px] bg-slate-100 rounded-2xl" />
+          </div>
         </div>
       </div>
-    </div>;
+    );
   }
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
       <div className="max-w-screen-2xl mx-auto pt-8">
-        <div className="mb-8">
+        <div className="mb-8 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Side-by-Side Loan Comparison Tool
+            Loan Comparison Tool
           </h1>
-          <p className="text-slate-500 mt-2 font-medium">Compare two loan scenarios to find the best interest rates and savings.</p>
+          <p className="text-slate-500 mt-2 font-medium">
+            Compare multiple loan scenarios to find the best interest rates and savings.
+          </p>
         </div>
 
         <ResponsiveCalculatorLayout
           sidebar={
             <LoanSidebar
-              loanA={loanA}
-              loanB={loanB}
-              onUpdateA={updateLoanA}
-              onUpdateB={updateLoanB}
+              loans={loans}
+              onUpdate={updateScenario}
+              onAdd={addScenario}
+              onRemove={removeScenario}
+              canRemove={canRemove}
             />
           }
-          results={<ComparisonResults
-                resultsA={resultsA}
-                resultsB={resultsB}
-                diff={diff}
-              />}
+          results={
+            <ComparisonResults
+              results={results}
+              ids={loans.map(l => l.id)}
+              bestResult={bestResult}
+            />
+          }
           seo={!settings.expertMode ? (
             <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="max-w-3xl">
                 <h2 className="text-2xl font-bold text-slate-800 mb-6">How to Compare Loans Effectively</h2>
                 <div className="prose prose-slate prose-indigo max-w-none space-y-6 text-slate-600">
                   <p>
-                    When shopping for a loan—whether it's a mortgage, auto loan, or personal loan—the interest rate isn't the only factor. You also need to consider the loan term and any upfront fees.
+                    When shopping for a loan-whether it's a mortgage, auto loan, or personal loan-the interest rate isn't the only factor. You also need to consider the loan term and any upfront fees.
                   </p>
 
                   <h3 className="text-xl font-bold text-slate-800">1. Compare the Total Interest</h3>

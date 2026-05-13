@@ -3,6 +3,7 @@
 import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
 import { BalanceTransferResults } from '@/hooks/useBalanceTransferCalculator';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface BalanceTransferResultsViewProps {
   results: BalanceTransferResults;
@@ -73,6 +74,7 @@ export function BalanceTransferResultsView({ results }: BalanceTransferResultsVi
           </p>
         </div>
       )}
+      <AffiliateRecommendation category="balance-transfer" />
     </div>
   );
 }

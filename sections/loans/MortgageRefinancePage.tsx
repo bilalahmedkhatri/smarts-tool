@@ -3,7 +3,6 @@
 import { useRefinanceCalculator } from '../../hooks/useRefinanceCalculator';
 import { RefinanceSidebar } from './MortgageRefinanceSidebar';
 import { RefinanceResultsView } from './MortgageRefinanceResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -28,16 +27,7 @@ function RefinancePageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<RefinanceSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Refinance Analysis"
-                subtitle="Evaluate your potential savings"
-                description="Determine if refinancing your mortgage will save you money. Calculate your monthly savings, total interest reduction, and how many months it will take to break even on closing costs."
-              />
-              <RefinanceResultsView results={results} />
-            </div>
-          }
+          results={<RefinanceResultsView results={results} />}
           seo={!settings.expertMode ? (
             <section className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm">
               <div className="max-w-3xl">

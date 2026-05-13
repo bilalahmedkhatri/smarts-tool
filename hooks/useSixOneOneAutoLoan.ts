@@ -19,10 +19,10 @@ export interface SixOneOneAutoLoanResults {
 }
 
 const DEFAULT_INPUTS: SixOneOneAutoLoanInputs = {
-  carPrice: 25000,
-  downPayment: 2500,
+  carPrice: 0,
+  downPayment: 0,
   tradeInValue: 0,
-  loanTerm: 60,
+  loanTerm: 0,
   carCondition: 'used',
 };
 

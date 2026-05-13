@@ -2,65 +2,70 @@
 
 import { RefinanceResults } from '../../lib/refinance-utils';
 import ResultCard from '../../components/common/ResultCard';
+import SectionHeader from '@/components/common/SectionHeader';
+import { useSettings } from '@/context/SettingsContext';
 import { DollarSign, ArrowDownCircle, TrendingDown, Clock } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface RefinanceResultsViewProps {
   results: RefinanceResults;
 }
 
 export function RefinanceResultsView({ results }: RefinanceResultsViewProps) {
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
+  const { formatMoney } = useSettings();
 
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <SectionHeader
+        title="Refinance Analysis"
+        description="See your monthly savings, break-even point, and total interest reduction."
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <ResultCard
           label="New Monthly Payment"
-          value={formatCurrency(results.newMonthlyPayment)}
+          value={formatMoney(results.newMonthlyPayment)}
           icon={<DollarSign className="w-5 h-5 text-blue-600" />}
-          description="Your projected principal & interest"
-          color="blue"
+          subtitle="Your projected principal & interest"
+          highlight
         />
         <ResultCard
           label="Monthly Savings"
-          value={formatCurrency(results.monthlySavings)}
+          value={formatMoney(results.monthlySavings)}
           icon={<ArrowDownCircle className={`w-5 h-5 ${results.monthlySavings >= 0 ? 'text-emerald-600' : 'text-rose-600'}`} />}
-          description={results.monthlySavings >= 0 ? "Reduction in monthly cost" : "Increase in monthly cost"}
-          color={results.monthlySavings >= 0 ? "emerald" : "rose"}
+          subtitle={results.monthlySavings >= 0 ? 'Reduction in monthly cost' : 'Increase in monthly cost'}
         />
         <ResultCard
           label="Total Interest Savings"
-          value={formatCurrency(results.totalInterestSavings)}
+          value={formatMoney(results.totalInterestSavings)}
           icon={<TrendingDown className="w-5 h-5 text-amber-600" />}
-          description="Over the life of the new loan"
-          color="amber"
+          subtitle="Over the life of the new loan"
         />
         <ResultCard
           label="Break-Even Point"
           value={results.breakEvenMonths === Infinity ? 'Never' : `${results.breakEvenMonths} Months`}
           icon={<Clock className="w-5 h-5 text-indigo-600" />}
-          description={results.breakEvenMonths !== Infinity ? `${(results.breakEvenMonths / 12).toFixed(1)} years` : 'Costs exceed savings'}
-          color="indigo"
+          subtitle={results.breakEvenMonths !== Infinity ? `${(results.breakEvenMonths / 12).toFixed(1)} years` : 'Costs exceed savings'}
         />
       </div>
 
       {results.netSavings > 0 && (
-        <div className="bg-emerald-50 border-2 border-emerald-100 rounded-3xl p-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 p-4 opacity-10">
-            <TrendingDown className="w-32 h-32 text-emerald-600 rotate-12" />
-          </div>
+        <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white overflow-hidden relative">
           <div className="relative z-10">
-            <h3 className="text-emerald-900 font-black text-xl mb-4 flex items-center gap-2">
-              <TrendingDown className="w-6 h-6" />
-              Net Lifetime Savings
+            <p className="text-emerald-300 text-xs font-bold uppercase tracking-widest mb-2">Net Lifetime Savings</p>
+            <h3 className="text-xl font-bold">
+              Net savings:{' '}
+              <span className="text-emerald-400">{formatMoney(results.netSavings)}</span>
             </h3>
-            <p className="text-emerald-800 font-medium max-w-2xl mb-6">
-              After paying back the <strong>{formatCurrency(results.totalInterestSavings - results.netSavings)}</strong> in refinancing costs, your net savings over the life of the loan will be <strong>{formatCurrency(results.netSavings)}</strong>.
+            <p className="text-slate-400 text-sm mt-1">
+              After accounting for {formatMoney(results.totalInterestSavings - results.netSavings)} in refinancing costs.
             </p>
           </div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
         </div>
       )}
+      <AffiliateRecommendation category="refinance" />
     </div>
   );
 }

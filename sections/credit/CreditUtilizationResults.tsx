@@ -3,6 +3,7 @@
 import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
 import { CreditUtilizationResults } from '@/hooks/useCreditUtilizationCalculator';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface CreditUtilizationResultsViewProps {
   results: CreditUtilizationResults;
@@ -51,6 +52,7 @@ export function CreditUtilizationResultsView({ results }: CreditUtilizationResul
           Credit card issuers typically report your balance once a month on your statement closing date. To lower your ratio, pay your bill <strong>before</strong> that date so the reported balance is as low as possible.
         </p>
       </div>
+      <AffiliateRecommendation category="credit-card" />
     </div>
   );
 }

@@ -3,7 +3,6 @@
 import { useSixOneOneAutoLoan } from '@/hooks/useSixOneOneAutoLoan';
 import { SixOneOneAutoLoanSidebar } from './SixOneOneAutoLoanSidebar';
 import { SixOneOneAutoLoanResultsView } from './SixOneOneAutoLoanResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -30,16 +29,7 @@ function SixOneOneAutoLoanPageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<SixOneOneAutoLoanSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Financing Analysis"
-                subtitle="Subprime Tier Estimator"
-                description="Use this calculator to determine your monthly car payments based on subprime market averages. Account for trade-in values and down payments to see your realistic out-of-pocket costs."
-              />
-              <SixOneOneAutoLoanResultsView results={results} />
-            </div>
-          }
+          results={<SixOneOneAutoLoanResultsView results={results} />}
           seo={!settings.expertMode ? (
             <GenericSEO content={autoLoanContent as SEOContent} />
           ) : undefined}

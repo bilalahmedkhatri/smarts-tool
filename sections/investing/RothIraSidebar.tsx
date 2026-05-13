@@ -68,7 +68,7 @@ export function RothIraSidebar({ inputs, onUpdate }: RothIraSidebarProps) {
 
       <div className="mt-4 p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
         <p className="text-xs text-indigo-700 leading-relaxed font-medium">
-          <strong>Tax-Free Growth:</strong> Roth IRA contributions grow tax-free and withdrawals in retirement are 100% tax-free — including all earnings.
+          <strong>Tax-Free Growth:</strong> Roth IRA contributions grow tax-free and withdrawals in retirement are 100% tax-free - including all earnings.
         </p>
       </div>
     </aside>

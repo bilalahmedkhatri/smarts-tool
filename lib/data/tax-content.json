@@ -16,16 +16,43 @@
   "toolConfig": {
     "_id": "07_TAX_CONFIG",
     "fields": [
-      { "_id": "FIELD_01", "name": "grossSalary", "label": "Gross Annual Salary", "type": "currency", "defaultValue": 75000 },
-      { "_id": "FIELD_02", "name": "payFrequency", "label": "Pay Frequency", "type": "select", "options": ["Weekly", "Bi-weekly", "Monthly"], "defaultValue": "Bi-weekly" },
-      { "_id": "FIELD_03", "name": "filingStatus", "label": "Filing Status", "type": "select", "options": ["Single", "Married"], "defaultValue": "Single" }
+      {
+        "_id": "FIELD_01",
+        "name": "grossSalary",
+        "label": "Gross Annual Salary",
+        "type": "currency",
+        "defaultValue": 75000
+      },
+      {
+        "_id": "FIELD_02",
+        "name": "payFrequency",
+        "label": "Pay Frequency",
+        "type": "select",
+        "options": [
+          "Weekly",
+          "Bi-weekly",
+          "Monthly"
+        ],
+        "defaultValue": "Bi-weekly"
+      },
+      {
+        "_id": "FIELD_03",
+        "name": "filingStatus",
+        "label": "Filing Status",
+        "type": "select",
+        "options": [
+          "Single",
+          "Married"
+        ],
+        "defaultValue": "Single"
+      }
     ]
   },
   "educationalSections": [
     {
       "_id": "SEC_01",
       "title": "Decoding Your 2026 Paycheck",
-      "content": "Tax season in 2026 brings more than just the usual paperwork. With updated standard deductions and shifted tax brackets, your 'gross pay' is only the starting point of the conversation. Our 2026 take home pay calculator dives deep into FICA, state-level nuances, and federal withholdings. Understanding your marginal tax rate is the first step toward effective wealth management—it tells you exactly how much of your next dollar you actually get to keep."
+      "content": "Tax season in 2026 brings more than just the usual paperwork. With updated standard deductions and shifted tax brackets, your 'gross pay' is only the starting point of the conversation. Our 2026 take home pay calculator dives deep into FICA, state-level nuances, and federal withholdings. Understanding your marginal tax rate is the first step toward effective wealth management-it tells you exactly how much of your next dollar you actually get to keep."
     },
     {
       "_id": "SEC_02",
@@ -37,7 +64,7 @@
     {
       "_id": "TIP_01",
       "tag": "Withholding Check",
-      "text": "Run a mid-year check on your W-4. If you've had a major life event—like a marriage or a new home—adjusting your withholdings now can prevent a massive surprise bill next April."
+      "text": "Run a mid-year check on your W-4. If you've had a major life event-like a marriage or a new home-adjusting your withholdings now can prevent a massive surprise bill next April."
     },
     {
       "_id": "TIP_02",

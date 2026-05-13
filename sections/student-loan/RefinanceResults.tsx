@@ -3,6 +3,7 @@
 import { RefinanceResults } from '../../lib/student-loan-utils';
 import ResultCard from '../../components/common/ResultCard';
 import { TrendingDown, Calculator, DollarSign, ArrowDownCircle } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface RefinanceResultsViewProps {
   results: RefinanceResults;
@@ -61,6 +62,7 @@ export function RefinanceResultsView({ results }: RefinanceResultsViewProps) {
           </div>
         </div>
       )}
+      <AffiliateRecommendation category="student-loan" />
     </div>
   );
 }

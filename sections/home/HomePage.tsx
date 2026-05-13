@@ -170,7 +170,7 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-slate-900 mb-6 group-hover:text-blue-600 transition-colors">Navigating the 2026 Mortgage Market: Refinancing and Monthly Costs</h3>
             <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed space-y-4">
               <p>
-                If you've been watching the housing market lately, you know that mortgage rates are finally starting to show some mercy. But here's the thing—just because rates are down doesn't always mean you should run straight to the bank. 
+                If you've been watching the housing market lately, you know that mortgage rates are finally starting to show some mercy. But here's the thing-just because rates are down doesn't always mean you should run straight to the bank.
               </p>
               <p>
                 You've got to look at your <strong>refinance break-even</strong> point. Basically, how long will it take for those monthly savings to actually cover your closing costs? We also suggest checking your <strong>debt to income calculator for mortgage</strong> eligibility before applying. Our <strong>mortgage payment calculator</strong> helps you do the math in seconds so you don't end up losing money just to get a lower "number" on your statement.
@@ -189,7 +189,7 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-slate-900 mb-6 group-hover:text-emerald-600 transition-colors">Cracking the Code on Your 2026 Take-Home Pay</h3>
             <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed space-y-4">
               <p>
-                Every year, the tax code shifts just enough to keep us on our toes. With the latest <strong>2026 tax rules</strong> hitting the books, your take-home pay might look a little different than last year. 
+                Every year, the tax code shifts just enough to keep us on our toes. With the latest <strong>2026 tax rules</strong> hitting the books, your take-home pay might look a little different than last year.
               </p>
               <p>
                 Whether it's changes to itemization or new deduction floors, it's a smart move to run your numbers through a <strong>paycheck calculator biweekly 2026</strong>. Don't wait until April to realize you've been under-withholding. It's way easier to adjust your W-4 now than to write a massive check to the IRS later. If you're trading, don't forget to use a <strong>capital gains tax calculator crypto 2026</strong> for your portfolio.
@@ -208,7 +208,7 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-slate-900 mb-6 group-hover:text-rose-600 transition-colors">Smart Debt Moves: From Balance Transfers to Credit Utilization</h3>
             <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed space-y-4">
               <p>
-                Managing high-interest debt is like swimming upstream. If you're carrying a balance, using a <strong>balance transfer calculator 0 APR</strong> can show you exactly how much interest you could wipe out by moving your debt to a promotional card. 
+                Managing high-interest debt is like swimming upstream. If you're carrying a balance, using a <strong>balance transfer calculator 0 APR</strong> can show you exactly how much interest you could wipe out by moving your debt to a promotional card.
               </p>
               <p>
                 And don't overlook your score. A <strong>credit utilization calculator for score</strong> tracking is essential for keeping your borrowing costs low. For those looking at bigger purchases, understanding the impact of a <strong>611 credit score auto loan</strong> vs a prime rate can save you thousands over the life of the loan.
@@ -227,7 +227,7 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-slate-900 mb-6 group-hover:text-violet-600 transition-colors">Chasing FIRE? It’s All About the Math and the Reinvestment</h3>
             <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed space-y-4">
               <p>
-                The FIRE movement (Financial Independence, Retire Early) isn't just a trend—it's a math problem. To get there, you need a solid <strong>FIRE calculator</strong> strategy that factors in aggressive savings and time. 
+                The FIRE movement (Financial Independence, Retire Early) isn't just a trend-it's a math problem. To get there, you need a solid <strong>FIRE calculator</strong> strategy that factors in aggressive savings and time.
               </p>
               <p>
                 The secret weapon for many is the <strong>dividend reinvestment calculator DRIP</strong>, which turns small payouts into a snowball of wealth. When you combine that with a <strong>roth ira calculator with monthly contributions</strong>, you're building a tax-free future. Also, don't forget the <strong>SAVE plan calculator student loans</strong> for optimizing your education debt while you invest.

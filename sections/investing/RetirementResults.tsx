@@ -3,6 +3,7 @@
 import { RetirementResults } from '../../lib/retirement-utils';
 import ResultCard from '../../components/common/ResultCard';
 import { Landmark, TrendingUp, DollarSign, Wallet } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface RetirementResultsViewProps {
   results: RetirementResults;
@@ -73,6 +74,7 @@ export function RetirementResultsView({ results }: RetirementResultsViewProps) {
           </div>
         </div>
       </div>
+      <AffiliateRecommendation category="retirement" />
     </div>
   );
 }

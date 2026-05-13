@@ -3,7 +3,6 @@
 import { useDebtConsolidation } from '@/hooks/useDebtConsolidation';
 import { DebtConsolidationSidebar } from './DebtConsolidationSidebar';
 import { DebtConsolidationResultsView } from './DebtConsolidationResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -30,16 +29,7 @@ function DebtConsolidationPageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<DebtConsolidationSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Consolidation Analysis"
-                subtitle="Simplify and save"
-                description="Use this calculator to see if combining multiple debts into one loan reduces your monthly payment and total interest costs."
-              />
-              <DebtConsolidationResultsView results={results} />
-            </div>
-          }
+          results={<DebtConsolidationResultsView results={results} />}
           seo={!settings.expertMode ? (
             <GenericSEO content={personalLoanContent as SEOContent} />
           ) : undefined}

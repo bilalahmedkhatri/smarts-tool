@@ -5,6 +5,7 @@ import { InvestmentResults as IResults } from '../../lib/investment-utils';
 import ResultCard from '../../components/common/ResultCard';
 import SectionHeader from '../../components/common/SectionHeader';
 import { TrendingUp, Coins, BarChart3 } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 // Single dynamic boundary for the entire chart to avoid SSR issues
 const InvestmentChart = dynamic(() => import('./InvestmentChart'), {
@@ -85,8 +86,9 @@ export function InvestmentResults({ results }: InvestmentResultsProps) {
         </div>
         <div className="h-[320px] w-full">
           <InvestmentChart data={results.yearlyBreakdown} />
-        </div>
       </div>
+      <AffiliateRecommendation category="investing" />
+    </div>
 
       <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white overflow-hidden relative">
         <div className="relative z-10">

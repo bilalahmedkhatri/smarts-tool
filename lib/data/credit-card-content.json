@@ -16,16 +16,34 @@
   "toolConfig": {
     "_id": "02_CREDIT_CARD_CONFIG",
     "fields": [
-      { "_id": "FIELD_01", "name": "balance", "label": "Total Balance", "type": "currency", "defaultValue": 5000 },
-      { "_id": "FIELD_02", "name": "apr", "label": "Interest Rate (APR %)", "type": "percent", "defaultValue": 19.99 },
-      { "_id": "FIELD_03", "name": "monthlyPayment", "label": "Monthly Payment", "type": "currency", "defaultValue": 200 }
+      {
+        "_id": "FIELD_01",
+        "name": "balance",
+        "label": "Total Balance",
+        "type": "currency",
+        "defaultValue": 5000
+      },
+      {
+        "_id": "FIELD_02",
+        "name": "apr",
+        "label": "Interest Rate (APR %)",
+        "type": "percent",
+        "defaultValue": 19.99
+      },
+      {
+        "_id": "FIELD_03",
+        "name": "monthlyPayment",
+        "label": "Monthly Payment",
+        "type": "currency",
+        "defaultValue": 200
+      }
     ]
   },
   "educationalSections": [
     {
       "_id": "SEC_01",
       "title": "The Math of the 2026 Debt Trap",
-      "content": "In 2026, average credit card APRs have plateaued at record highs. If you're only paying the minimum, you're essentially handing the bank a 'forever subscription' to your paycheck. To break free, you need to look at your credit utilization ratio. Keeping this below 30% isn't just advice—it's the primary lever for boosting your score and qualifying for lower-interest personal loans that can wipe out card debt for good."
+      "content": "In 2026, average credit card APRs have plateaued at record highs. If you're only paying the minimum, you're essentially handing the bank a 'forever subscription' to your paycheck. To break free, you need to look at your credit utilization ratio. Keeping this below 30% isn't just advice-it's the primary lever for boosting your score and qualifying for lower-interest personal loans that can wipe out card debt for good."
     },
     {
       "_id": "SEC_02",

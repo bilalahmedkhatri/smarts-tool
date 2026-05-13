@@ -21,7 +21,7 @@ const seoContent: SEOContent = {
     {
       title: 'The Eighth Wonder of the World',
       content:
-        'Albert Einstein reportedly called compound interest "the eighth wonder of the world." Whether he said it or not, the math is undeniable. Compound interest is the process where your money earns interest, and then that interest earns interest on itself. Over long periods, this creates exponential growth that far outpaces simple interest. The key variables are time, rate of return, and compounding frequency — all of which you can adjust in this calculator.',
+        'Albert Einstein reportedly called compound interest "the eighth wonder of the world." Whether he said it or not, the math is undeniable. Compound interest is the process where your money earns interest, and then that interest earns interest on itself. Over long periods, this creates exponential growth that far outpaces simple interest. The key variables are time, rate of return, and compounding frequency - all of which you can adjust in this calculator.',
     },
     {
       title: 'Compounding Frequency: Why It Matters',

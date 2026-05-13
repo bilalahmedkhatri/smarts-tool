@@ -16,10 +16,34 @@
   "toolConfig": {
     "_id": "03_INVESTING_CONFIG",
     "fields": [
-      { "_id": "FIELD_01", "name": "initialInvestment", "label": "Initial Investment", "type": "currency", "defaultValue": 10000 },
-      { "_id": "FIELD_02", "name": "monthlyContribution", "label": "Monthly Contribution", "type": "currency", "defaultValue": 500 },
-      { "_id": "FIELD_03", "name": "annualReturn", "label": "Expected Annual Return (%)", "type": "percent", "defaultValue": 7 },
-      { "_id": "FIELD_04", "name": "yearsToGrow", "label": "Years to Grow", "type": "number", "defaultValue": 30 }
+      {
+        "_id": "FIELD_01",
+        "name": "initialInvestment",
+        "label": "Initial Investment",
+        "type": "currency",
+        "defaultValue": 10000
+      },
+      {
+        "_id": "FIELD_02",
+        "name": "monthlyContribution",
+        "label": "Monthly Contribution",
+        "type": "currency",
+        "defaultValue": 500
+      },
+      {
+        "_id": "FIELD_03",
+        "name": "annualReturn",
+        "label": "Expected Annual Return (%)",
+        "type": "percent",
+        "defaultValue": 7
+      },
+      {
+        "_id": "FIELD_04",
+        "name": "yearsToGrow",
+        "label": "Years to Grow",
+        "type": "number",
+        "defaultValue": 30
+      }
     ]
   },
   "educationalSections": [
@@ -31,12 +55,12 @@
     {
       "_id": "SEC_02",
       "title": "Roth vs. 401(k): The 2026 Tax Arbitrage",
-      "content": "With new tax brackets in 2026, the choice between a Roth IRA and a traditional 401(k) is more critical than ever. Traditional 401(k)s offer immediate tax relief, which is great if you're in a high bracket now. However, Roth IRAs provide tax-free growth—a massive advantage if you expect tax rates to rise by the time you retire. Most successful investors in 2026 use a 'tax-diversified' approach, contributing to both to hedge against future policy shifts."
+      "content": "With new tax brackets in 2026, the choice between a Roth IRA and a traditional 401(k) is more critical than ever. Traditional 401(k)s offer immediate tax relief, which is great if you're in a high bracket now. However, Roth IRAs provide tax-free growth-a massive advantage if you expect tax rates to rise by the time you retire. Most successful investors in 2026 use a 'tax-diversified' approach, contributing to both to hedge against future policy shifts."
     },
     {
       "_id": "SEC_03",
       "title": "The Eighth Wonder of the World: Compound Interest",
-      "content": "Albert Einstein reportedly called compound interest 'the eighth wonder of the world.' Compound interest is the process where your money earns interest, and then that interest earns interest on itself. Over long periods, this creates exponential growth that far outpaces simple interest. The key variables are time, rate of return, and compounding frequency—all of which you can adjust in our Compound Interest Calculator."
+      "content": "Albert Einstein reportedly called compound interest 'the eighth wonder of the world.' Compound interest is the process where your money earns interest, and then that interest earns interest on itself. Over long periods, this creates exponential growth that far outpaces simple interest. The key variables are time, rate of return, and compounding frequency-all of which you can adjust in our Compound Interest Calculator."
     },
     {
       "_id": "SEC_04",
@@ -63,7 +87,7 @@
     {
       "_id": "TIP_04",
       "tag": "Start Early",
-      "text": "The single biggest factor in compound interest is time. Starting 5 years earlier can more than double your final balance—use the Compound Interest Calculator to see the difference."
+      "text": "The single biggest factor in compound interest is time. Starting 5 years earlier can more than double your final balance-use the Compound Interest Calculator to see the difference."
     }
   ],
   "faqs": [

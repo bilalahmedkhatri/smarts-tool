@@ -5,6 +5,7 @@ import SectionHeader from '@/components/common/SectionHeader';
 import { RothIraResults } from '@/hooks/useRothIraCalculator';
 import { useSettings } from '@/context/SettingsContext';
 import { Landmark, PiggyBank, TrendingUp, Clock } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface RothIraResultsViewProps {
   results: RothIraResults;
@@ -63,6 +64,7 @@ export function RothIraResultsView({ results, retirementAge }: RothIraResultsVie
         <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
       </div>
+      <AffiliateRecommendation category="roth-ira" />
     </div>
   );
 }

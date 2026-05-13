@@ -5,6 +5,7 @@ import ResultCard from '../../components/common/ResultCard';
 import SectionHeader from '@/components/common/SectionHeader';
 import { useSettings } from '@/context/SettingsContext';
 import { DollarSign, Percent, TrendingDown, Receipt } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface AutoLoanResultsViewProps {
   results: AutoLoanResults;
@@ -71,6 +72,7 @@ export function AutoLoanResultsView({ results }: AutoLoanResultsViewProps) {
         <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
       </div>
+      <AffiliateRecommendation category="auto-loan" />
     </div>
   );
 }

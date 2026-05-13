@@ -3,6 +3,7 @@
 import { StudentLoanResults } from '../../lib/student-loan-utils';
 import ResultCard from '../../components/common/ResultCard';
 import { TrendingDown, Calendar, DollarSign, Clock } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface StudentLoanResultsViewProps {
   results: StudentLoanResults;
@@ -80,6 +81,7 @@ export function StudentLoanResultsView({ results }: StudentLoanResultsViewProps)
           </div>
         </div>
       )}
+      <AffiliateRecommendation category="student-loan" />
     </div>
   );
 }

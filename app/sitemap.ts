@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Student Loans
     { url: '/loans/student-loan-calculator', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/loans/student-loan-forgiveness', priority: 0.8, changeFrequency: 'monthly' as const },
-    { url: '/loans/student-loan-forgiveness-calculator', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/loans/student-loan-refinance', priority: 0.8, changeFrequency: 'monthly' as const },
 
     // Credit

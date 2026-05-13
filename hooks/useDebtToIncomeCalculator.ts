@@ -24,11 +24,11 @@ export interface DTIResults {
 }
 
 const DEFAULT_INPUTS: DTIInputs = {
-  grossIncome: 6000,
-  rentMortgage: 1500,
-  autoLoans: 400,
-  creditCards: 200,
-  studentLoans: 300,
+  grossIncome: 0,
+  rentMortgage: 0,
+  autoLoans: 0,
+  creditCards: 0,
+  studentLoans: 0,
   otherDebt: 0,
   proposedNewDebt: 0,
 };

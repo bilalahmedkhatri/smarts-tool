@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
       { source: '/auto-loan-calculator', destination: '/loans/auto-loan-calculator', permanent: true },
       { source: '/personal-loan-calculator', destination: '/loans/personal-loan-calculator', permanent: true },
       { source: '/debt-consolidation-calculator', destination: '/loans/debt-consolidation-calculator', permanent: true },
-      { source: '/student-loan-calculator', destination: '/loans/student-loan-forgiveness-calculator', permanent: true },
+      { source: '/student-loan-calculator', destination: '/loans/student-loan-forgiveness', permanent: true },
       { source: '/credit-card-payoff-calculator', destination: '/credit/credit-card-payoff-calculator', permanent: true },
       { source: '/balance-transfer-calculator', destination: '/credit/balance-transfer-calculator', permanent: true },
       { source: '/credit-utilization-calculator', destination: '/credit/credit-utilization-calculator', permanent: true },

@@ -16,16 +16,34 @@
   "toolConfig": {
     "_id": "06_STUDENT_LOAN_CONFIG",
     "fields": [
-      { "_id": "FIELD_01", "name": "loanBalance", "label": "Total Loan Balance", "type": "currency", "defaultValue": 40000 },
-      { "_id": "FIELD_02", "name": "interestRate", "label": "Interest Rate (%)", "type": "percent", "defaultValue": 5.5 },
-      { "_id": "FIELD_03", "name": "monthlyIncome", "label": "Gross Monthly Income", "type": "currency", "defaultValue": 5000 }
+      {
+        "_id": "FIELD_01",
+        "name": "loanBalance",
+        "label": "Total Loan Balance",
+        "type": "currency",
+        "defaultValue": 40000
+      },
+      {
+        "_id": "FIELD_02",
+        "name": "interestRate",
+        "label": "Interest Rate (%)",
+        "type": "percent",
+        "defaultValue": 5.5
+      },
+      {
+        "_id": "FIELD_03",
+        "name": "monthlyIncome",
+        "label": "Gross Monthly Income",
+        "type": "currency",
+        "defaultValue": 5000
+      }
     ]
   },
   "educationalSections": [
     {
       "_id": "SEC_01",
       "title": "Winning the Student Debt Game in 2026",
-      "content": "The landscape of federal student loans has shifted dramatically as we enter 2026. With the SAVE plan now fully implemented, 'interest subsidy' is the term you need to know. For many, your balance will no longer grow even if your payment is $0, provided you're on a qualifying IDR plan. Our suite of tools helps you navigate whether you should stay in the federal safety net or seek lower private rates via refinancing—a move that depends entirely on your specific career trajectory and risk tolerance."
+      "content": "The landscape of federal student loans has shifted dramatically as we enter 2026. With the SAVE plan now fully implemented, 'interest subsidy' is the term you need to know. For many, your balance will no longer grow even if your payment is $0, provided you're on a qualifying IDR plan. Our suite of tools helps you navigate whether you should stay in the federal safety net or seek lower private rates via refinancing-a move that depends entirely on your specific career trajectory and risk tolerance."
     },
     {
       "_id": "SEC_02",

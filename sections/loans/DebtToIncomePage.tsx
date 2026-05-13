@@ -3,7 +3,6 @@
 import { useDebtToIncomeCalculator } from '@/hooks/useDebtToIncomeCalculator';
 import { DTISidebar } from './DTISidebar';
 import { DTIResultsView } from './DTIResults';
-import SectionHeader from '../../components/common/SectionHeader';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
@@ -30,16 +29,7 @@ function DebtToIncomePageContent() {
 
         <ResponsiveCalculatorLayout
           sidebar={<DTISidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={
-            <div className="space-y-12">
-              <SectionHeader
-                title="Ratio Analysis"
-                subtitle="Know your lending profile"
-                description="Lenders use your Debt-to-Income ratio to measure your ability to manage monthly payments. A lower DTI indicates a lower risk to lenders and increases your approval odds."
-              />
-              <DTIResultsView results={results} />
-            </div>
-          }
+          results={<DTIResultsView results={results} />}
           seo={!settings.expertMode ? (
             <GenericSEO content={mortgageContent as SEOContent} />
           ) : undefined}

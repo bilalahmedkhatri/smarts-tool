@@ -19,11 +19,11 @@ export interface DebtConsolidationResults {
 }
 
 const DEFAULT_INPUTS: DebtConsolidationInputs = {
-  totalDebt: 25000,
-  currentAPR: 18.9,
-  currentMonthlyPayment: 850,
-  newLoanAPR: 11.5,
-  newLoanTerm: 48,
+  totalDebt: 0,
+  currentAPR: 0,
+  currentMonthlyPayment: 0,
+  newLoanAPR: 0,
+  newLoanTerm: 0,
 };
 
 export function useDebtConsolidation() {

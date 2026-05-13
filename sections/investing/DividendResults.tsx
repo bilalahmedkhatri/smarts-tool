@@ -5,6 +5,7 @@ import SectionHeader from '@/components/common/SectionHeader';
 import { DividendResults } from '@/hooks/useDividendCalculator';
 import { useSettings } from '@/context/SettingsContext';
 import { TrendingUp, Coins, BarChart3, Wallet } from 'lucide-react';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface DividendResultsViewProps {
   results: DividendResults;
@@ -62,12 +63,13 @@ export function DividendResultsView({ results, years }: DividendResultsViewProps
             <span className="text-emerald-400">{formatMoney(results.finalAnnualDividend)}</span>
           </h3>
           <p className="text-slate-400 text-sm mt-1">
-            By reinvesting dividends, your shares multiply — producing more dividends each year without additional capital.
+            By reinvesting dividends, your shares multiply - producing more dividends each year without additional capital.
           </p>
         </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/5 rounded-full -ml-24 -mb-24 blur-3xl pointer-events-none" />
       </div>
+      <AffiliateRecommendation category="investing" />
     </div>
   );
 }

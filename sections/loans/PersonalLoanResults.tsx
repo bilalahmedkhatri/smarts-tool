@@ -3,6 +3,7 @@
 import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
 import { PersonalLoanResults } from '@/hooks/usePersonalLoanCalculator';
+import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
 interface PersonalLoanResultsViewProps {
   results: PersonalLoanResults;
@@ -44,6 +45,7 @@ export function PersonalLoanResultsView({ results }: PersonalLoanResultsViewProp
           </div>
         </div>
       </div>
+      <AffiliateRecommendation category="personal-loan" />
     </div>
   );
 }

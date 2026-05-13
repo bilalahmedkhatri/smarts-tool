@@ -40,7 +40,7 @@ export default function GenericSEO({ content }: GenericSEOProps) {
   const displayDescription = seo?.metaDescription || content.valueProposition || "";
 
   return (
-    <div className="mx-auto bg-white p-6 lg:p-12 rounded-[40px] border border-slate-100 shadow-xl shadow-slate-200/50 mt-20 max-w-[800px]">
+    <div className="mx-auto bg-white p-6 lg:p-12 rounded-[40px] border border-slate-100 shadow-xl shadow-slate-200/50 mt-20">
       <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-8 tracking-tight uppercase">
         {displayTitle}
       </h2>

@@ -69,14 +69,12 @@ export function DividendSidebar({ inputs, onUpdate }: DividendSidebarProps) {
         <div className="flex items-center gap-3 pt-2">
           <button
             onClick={() => onUpdate({ reinvestDividends: !inputs.reinvestDividends })}
-            className={`w-11 h-6 rounded-full transition-colors relative flex-shrink-0 ${
-              inputs.reinvestDividends ? 'bg-blue-600' : 'bg-slate-300'
-            }`}
+            className={`w-11 h-6 rounded-full transition-colors relative flex-shrink-0 ${inputs.reinvestDividends ? 'bg-blue-600' : 'bg-slate-300'
+              }`}
           >
             <span
-              className={`block w-4 h-4 bg-white rounded-full shadow-sm transition-transform absolute top-1 ${
-                inputs.reinvestDividends ? 'translate-x-6' : 'translate-x-1'
-              }`}
+              className={`block w-4 h-4 bg-white rounded-full shadow-sm transition-transform absolute top-1 ${inputs.reinvestDividends ? 'translate-x-6' : 'translate-x-1'
+                }`}
             />
           </button>
           <label className="text-xs font-bold text-slate-700 cursor-pointer uppercase tracking-wider flex items-center gap-1.5">
@@ -88,7 +86,7 @@ export function DividendSidebar({ inputs, onUpdate }: DividendSidebarProps) {
 
       <div className="mt-4 p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
         <p className="text-xs text-emerald-700 leading-relaxed font-medium">
-          <strong>DRIP Power:</strong> Reinvesting dividends lets you buy more shares, which produce more dividends — creating a powerful snowball effect over time.
+          <strong>DRIP Power:</strong> Reinvesting dividends lets you buy more shares, which produce more dividends - creating a powerful snowball effect over time.
         </p>
       </div>
     </aside>
