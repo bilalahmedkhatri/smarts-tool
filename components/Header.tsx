@@ -10,7 +10,7 @@ const NAV_LINKS = [
   {
     label: 'Mortgage & Loans',
     items: [
-      { href: '/', label: 'Mortgage' },
+      { href: '/loans/mortgage-calculator', label: 'Mortgage' },
       { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
       { href: '/loans/loan-comparison', label: 'Comparison' },
       { href: '/loans/personal-loan-calculator', label: 'Personal Loan' },
@@ -49,6 +49,7 @@ const NAV_LINKS = [
     items: [
       { href: '/investing/retirement-calculator', label: 'Retirement' },
       { href: '/investing/401k-calculator', label: '401(k)' },
+      { href: '/investing/retirement-opportunity-cost-calculator', label: 'Opp Cost' },
       { href: '/investing/compound-interest-calculator', label: 'Interest' },
       { href: '/investing/dividend-calculator', label: 'Dividend' },
       { href: '/investing/roth-ira-calculator', label: 'Roth IRA' },

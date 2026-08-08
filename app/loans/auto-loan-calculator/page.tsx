@@ -1,6 +1,22 @@
-import AutoLoanPage from '@/sections/loans/AutoLoanPage';
 import { Metadata } from 'next';
+import AutoLoanPage from '@/sections/loans/AutoLoanPage';
+import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+
+const faqs = [
+  {
+    question: 'How much car loan can I afford?',
+    answer: 'A common rule is that your total vehicle expenses should not exceed 15-20% of your monthly take-home pay. Use our calculator to model your specific situation.',
+  },
+  {
+    question: 'Is it better to lease or buy a car?',
+    answer: 'Leasing has lower monthly payments but no ownership equity. Buying builds equity and you own the vehicle at the end. Our calculator compares both options.',
+  },
+  {
+    question: 'Should I put a down payment on a car?',
+    answer: 'Yes. A down payment reduces the loan amount, lowers monthly payments, and helps avoid being underwater on the loan.',
+  },
+];
 
 export const metadata: Metadata = {
   title: 'Auto Loan Calculator | Estimate Monthly Car Payments',
@@ -14,12 +30,13 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <CalculatorSchema 
+      <CalculatorSchema
         name="Auto Loan Calculator"
         description="Calculate your monthly car loan payment, total interest, and vehicle cost."
         url="/loans/auto-loan-calculator"
       />
       <AutoLoanPage />
+      <CalculatorFaq faqs={faqs} />
     </>
   );
 }

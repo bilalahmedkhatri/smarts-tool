@@ -1,6 +1,23 @@
-import PaycheckPage from '@/sections/salary-tax/PaycheckPage';
 import { Metadata } from 'next';
+import PaycheckPage from '@/sections/salary-tax/PaycheckPage';
+import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import TaxRelatedCalculators from '@/components/TaxRelatedCalculators';
+
+const faqs = [
+  {
+    question: 'How much should I withhold from my paycheck?',
+    answer: 'Use our paycheck calculator to estimate the right withholding amounts. Too little means a tax bill at filing; too much means a refund you could invest instead.',
+  },
+  {
+    question: 'What deductions show up on my paycheck?',
+    answer: 'Common deductions include federal income tax, state income tax, Social Security (6.2%), Medicare (1.45%), health insurance premiums, and 401k contributions.',
+  },
+  {
+    question: 'Is my paycheck the same every pay period?',
+    answer: 'Not necessarily. Overtime, bonuses, and pre-tax deduction changes can cause variation. Our calculator models different scenarios accurately.',
+  },
+];
 
 export const metadata: Metadata = {
   title: 'Paycheck Calculator – Salary After Tax Estimate 2026',
@@ -14,12 +31,14 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <CalculatorSchema 
+      <CalculatorSchema
         name="Paycheck Calculator"
         description="Estimate your paycheck after federal taxes, FICA deductions, and benefits."
         url="/tax/paycheck-calculator"
       />
       <PaycheckPage />
+      <TaxRelatedCalculators currentPath="/tax/paycheck-calculator" />
+      <CalculatorFaq faqs={faqs} />
     </>
   );
 }

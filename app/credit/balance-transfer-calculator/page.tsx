@@ -1,6 +1,22 @@
-import BalanceTransferPage from '@/sections/credit/BalanceTransferPage';
 import { Metadata } from 'next';
+import BalanceTransferPage from '@/sections/credit/BalanceTransferPage';
+import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+
+const faqs = [
+  {
+    question: 'Is a balance transfer worth the fee?',
+    answer: 'A balance transfer is worth it if the savings from the lower APR exceed the transfer fee (typically 3–5% of the transferred amount). Use our calculator to compare your current interest costs against the new APR and fee.',
+  },
+  {
+    question: 'How long does a 0% introductory APR last?',
+    answer: 'Introductory 0% APR periods typically range from 12 to 21 months depending on the card issuer and your credit score. Our balance transfer calculator helps you plan your payoff strategy within the promotional window.',
+  },
+  {
+    question: 'Will a balance transfer hurt my credit score?',
+    answer: 'Initially, a balance transfer may cause a slight dip due to the hard credit inquiry and new account. However, if it helps you pay down debt faster, your credit score can improve over time as your credit utilization decreases.',
+  },
+];
 
 export const metadata: Metadata = {
   title: 'Balance Transfer Calculator – Credit Card Savings Estimate',
@@ -14,12 +30,13 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <CalculatorSchema 
+      <CalculatorSchema
         name="Balance Transfer Calculator"
         description="Estimate savings from transferring credit card balances to lower APR cards."
         url="/credit/balance-transfer-calculator"
       />
       <BalanceTransferPage />
+      <CalculatorFaq faqs={faqs} />
     </>
   );
 }

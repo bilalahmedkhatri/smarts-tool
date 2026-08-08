@@ -33,6 +33,7 @@ const FOOTER_SECTIONS = [
       { href: '/tax/paycheck-calculator', label: 'Paycheck' },
       { href: '/investing/retirement-calculator', label: 'Retirement' },
       { href: '/investing/401k-calculator', label: '401(k)' },
+      { href: '/investing/retirement-opportunity-cost-calculator', label: 'Opp Cost' },
       { href: '/investing/compound-interest-calculator', label: 'Interest' },
       { href: '/health-tools/bmi', label: 'BMI Calculator' },
     ]

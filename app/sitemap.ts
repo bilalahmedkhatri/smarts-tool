@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Investing
     { url: '/investing/retirement-calculator', priority: 0.9, changeFrequency: 'monthly' as const },
     { url: '/investing/401k-calculator', priority: 0.8, changeFrequency: 'monthly' as const },
+    { url: '/investing/retirement-opportunity-cost-calculator', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/investing/compound-interest-calculator', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/investing/dividend-calculator', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/investing/roth-ira-calculator', priority: 0.8, changeFrequency: 'monthly' as const },

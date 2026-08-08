@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Legacy calculator flat URLs (permanent 301 to nested paths)
       { source: '/mortgage-calculator', destination: '/loans/mortgage-calculator', permanent: true },
       { source: '/refinance-calculator', destination: '/loans/refinance-calculator', permanent: true },
       { source: '/auto-loan-calculator', destination: '/loans/auto-loan-calculator', permanent: true },
@@ -48,7 +49,16 @@ const nextConfig: NextConfig = {
       { source: '/dividend-calculator', destination: '/investing/dividend-calculator', permanent: true },
       { source: '/income-tax-calculator', destination: '/tax/income-tax-calculator', permanent: true },
       { source: '/paycheck-calculator', destination: '/tax/paycheck-calculator', permanent: true },
-      { source: '/capital-gains-tax-calculator', destination: '/tax/capital-gains-tax-calculator', permanent: true }
+      { source: '/capital-gains-tax-calculator', destination: '/tax/capital-gains-tax-calculator', permanent: true },
+
+      // Legacy category archive URLs (previously from old CMS)
+      { source: '/category/:id', destination: '/', permanent: true },
+
+      // Legacy e-commerce product pages (no longer exist in app)
+      { source: '/products/:product', destination: '/', permanent: true },
+
+      // Legacy KYC page (now handled internally)
+      { source: '/kyc', destination: '/', permanent: true },
     ];
   },
 };

@@ -1,11 +1,27 @@
-import CreditUtilizationPage from '@/sections/credit/CreditUtilizationPage';
 import { Metadata } from 'next';
+import CreditUtilizationPage from '@/sections/credit/CreditUtilizationPage';
+import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
 
+const faqs = [
+  {
+    question: 'What is a good credit utilization ratio?',
+    answer: 'A credit utilization ratio below 30% is considered good, and below 10% is excellent. Our calculator helps you see how your current utilization impacts your credit score.',
+  },
+  {
+    question: 'Does paying more than the minimum reduce utilization?',
+    answer: 'Yes. Paying more than the minimum reduces your outstanding balance faster, which directly lowers your credit utilization ratio and can improve your credit score.',
+  },
+  {
+    question: 'Should I close a credit card to lower utilization?',
+    answer: 'Closing a card reduces your total available credit, which can actually increase your utilization ratio. It is usually better to keep cards open and simply spend less.',
+  },
+];
+
 export const metadata: Metadata = {
-  title: 'Credit Utilization Calculator – Credit Score Ratio Estimate',
-  description: 'Calculate your credit utilization ratio and estimate how it affects your credit score. Find target balances for better scores.',
-  keywords: ['credit utilization calculator', 'credit score ratio', 'utilization rate calculator', 'improve credit score calculator', 'debt to credit ratio'],
+  title: 'Credit Utilization Calculator – Ratio & Score Impact',
+  description: 'Calculate your credit utilization ratio and see how it affects your credit score. Learn how to optimize your credit usage.',
+  keywords: ['credit utilization calculator', 'credit utilization ratio', 'credit score impact', 'utilization rate', 'credit usage calculator'],
   alternates: {
     canonical: '/credit/credit-utilization-calculator',
   },
@@ -14,12 +30,13 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <CalculatorSchema 
+      <CalculatorSchema
         name="Credit Utilization Calculator"
-        description="Calculate your credit utilization ratio and estimate its impact on your credit score."
+        description="Calculate your credit utilization ratio and see how it affects your credit score."
         url="/credit/credit-utilization-calculator"
       />
       <CreditUtilizationPage />
+      <CalculatorFaq faqs={faqs} />
     </>
   );
 }
