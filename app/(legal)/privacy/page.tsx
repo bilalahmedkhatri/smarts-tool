@@ -3,6 +3,7 @@ import legalContent from '@/lib/data/legal-content.json';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy',
   description: 'Learn how SmartTools handles your data and protects your privacy.',
 };

@@ -25,12 +25,12 @@ export default function InvestingNotFound() {
         </p>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-8">
-          <Link href="/investing/retirement" className="flex flex-col p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-all group">
+          <Link href="/investing/retirement-calculator" className="flex flex-col p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-all group">
             <PiggyBank className="w-6 h-6 text-emerald-600 mb-3 group-hover:scale-110 transition-transform" />
             <p className="text-sm font-black text-slate-900 uppercase tracking-tight">Retirement Planner</p>
             <p className="text-[10px] text-slate-500 font-bold uppercase mt-1">Goal Estimation</p>
           </Link>
-          <Link href="/investing/compound-interest" className="flex flex-col p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-all group">
+          <Link href="/investing/compound-interest-calculator" className="flex flex-col p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-all group">
             <TrendingUp className="w-6 h-6 text-blue-600 mb-3 group-hover:scale-110 transition-transform" />
             <p className="text-sm font-black text-slate-900 uppercase tracking-tight">Compound Interest</p>
             <p className="text-[10px] text-slate-500 font-bold uppercase mt-1">Growth Projector</p>

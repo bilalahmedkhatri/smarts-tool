@@ -1,28 +1,24 @@
 "use client";
 
-import ResponsiveCalculatorLayout from '../../components/ResponsiveCalculatorLayout';
+import { Suspense } from 'react';
+import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useRetirementOpportunityCost } from '../../hooks/useRetirementOpportunityCost';
 import { RetirementOpportunityCostSidebar } from './RetirementOpportunityCostSidebar';
 import { RetirementOpportunityCostResults } from './RetirementOpportunityCostResults';
-import { SettingsProvider } from '../../context/SettingsContext';
-import CalculatorHeader from '../../components/common/CalculatorHeader';
-import { BarChart3 } from 'lucide-react';
 
-export default function RetirementOpportunityCostPage() {
+function RetirementOpportunityCostPageContent() {
   const { inputs, results, updateInputs, isLoaded } = useRetirementOpportunityCost();
 
   if (!isLoaded) {
-    return null; // Let the nearest loading.tsx handle initial state
+    return <LoadingPlanner />;
   }
 
   return (
-    <SettingsProvider>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <CalculatorHeader
-          title="Retirement Opportunity Cost Calculator"
-          description="Compare taking Social Security benefits early and investing them vs. waiting for a larger payout."
-          icon={<BarChart3 className="w-8 h-8 text-indigo-600" />}
-        />
+        <div className="mb-8">
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Retirement Opportunity Cost Calculator</h1>
+          <p className="text-slate-500 mt-2 font-medium">Compare taking Social Security benefits early and investing them vs. waiting for a larger payout.</p>
+        </div>
         
         <ResponsiveCalculatorLayout
           sidebar={
@@ -39,6 +35,17 @@ export default function RetirementOpportunityCostPage() {
           }
         />
       </div>
-    </SettingsProvider>
+  );
+}
+
+function LoadingPlanner() {
+  return <div role="status" className="min-h-screen flex items-center justify-center text-slate-400 font-bold uppercase tracking-widest animate-pulse">Loading Planner...</div>;
+}
+
+export default function RetirementOpportunityCostPage() {
+  return (
+    <Suspense fallback={<LoadingPlanner />}>
+      <RetirementOpportunityCostPageContent />
+    </Suspense>
   );
 }

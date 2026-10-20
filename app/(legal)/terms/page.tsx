@@ -3,6 +3,7 @@ import legalContent from '@/lib/data/legal-content.json';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Service',
   description: 'Read the terms and conditions for using the SmartTools website and calculators.',
 };

@@ -6,8 +6,8 @@ interface ArticleSchemaProps {
   url: string;
   authorName: string;
   authorUrl?: string;
-  datePublished: string;
-  dateModified: string;
+  datePublished?: string;
+  dateModified?: string;
 }
 
 export default function ArticleSchema({
@@ -35,11 +35,11 @@ export default function ArticleSchema({
       "name": "SmartFinanceHub",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.e-sahulat.com/logo.png"
+        "url": "https://www.e-sahulat.com/logo.svg"
       }
     },
-    "datePublished": datePublished,
-    "dateModified": dateModified,
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
   };
 
   return (

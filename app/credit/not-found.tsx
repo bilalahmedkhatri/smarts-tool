@@ -25,7 +25,7 @@ export default function CreditNotFound() {
         </p>
         
         <div className="space-y-4 mb-8">
-          <Link href="/credit/credit-card-payoff" className="flex items-center justify-between p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition-all group">
+          <Link href="/credit/credit-card-payoff-calculator" className="flex items-center justify-between p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition-all group">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-colors">
                 <CreditCard className="w-5 h-5" />

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { verifiedContact } from '@/lib/site-contact';
 
 const FOOTER_SECTIONS = [
   {
@@ -117,6 +118,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} SmartTools Systems
           </p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
+            {verifiedContact && <Link href="/contact-us" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Contact</Link>}
             <Link href="/privacy" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Privacy</Link>
             <Link href="/terms" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Terms</Link>
             <Link href="/disclaimer" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Disclaimer</Link>

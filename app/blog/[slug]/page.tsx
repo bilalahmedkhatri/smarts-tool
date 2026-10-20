@@ -77,6 +77,12 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(blogPosts).map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts[slug as keyof typeof blogPosts];
@@ -87,6 +93,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${post.title} – SmartTools Blog`,
+    alternates: { canonical: `/blog/${slug}` },
     description: post.content.substring(0, 160).replace(/<[^>]*>?/gm, '') + '...',
     keywords: [post.category, post.title.toLowerCase(), 'financial guide', 'money tips', 'personal finance'],
   };

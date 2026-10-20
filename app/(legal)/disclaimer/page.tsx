@@ -3,6 +3,7 @@ import legalContent from '@/lib/data/legal-content.json';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/disclaimer' },
   title: 'Disclaimers',
   description: 'Important legal disclaimers regarding the accuracy and use of our financial and health calculators.',
 };

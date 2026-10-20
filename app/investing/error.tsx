@@ -41,7 +41,7 @@ export default function InvestingError({
           </button>
           
           <Link
-            href="/investing/compound-interest"
+            href="/investing/compound-interest-calculator"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-slate-100 text-slate-600 rounded-2xl font-bold hover:bg-slate-50 hover:border-slate-200 transition-all active:scale-95"
           >
             <Home className="w-5 h-5" />

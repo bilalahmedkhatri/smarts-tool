@@ -1,4 +1,5 @@
 import type {NextConfig} from 'next';
+import { verifiedContact } from './lib/site-contact';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -21,6 +22,14 @@ const nextConfig: NextConfig = {
   },
   distDir: '.next',
   transpilePackages: ['motion'],
+  async rewrites() {
+    return {
+      // Reject before rendering: loading boundaries can turn notFound() into a streamed 200.
+      beforeFiles: verifiedContact ? [] : [{ source: '/contact-us', destination: '/_not-found' }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
     if (dev && process.env.DISABLE_HMR === 'true') {
@@ -32,13 +41,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Legacy calculator flat URLs (permanent 301 to nested paths)
+      // Legacy calculator URLs (Next.js uses permanent 308 redirects).
       { source: '/mortgage-calculator', destination: '/loans/mortgage-calculator', permanent: true },
       { source: '/refinance-calculator', destination: '/loans/refinance-calculator', permanent: true },
       { source: '/auto-loan-calculator', destination: '/loans/auto-loan-calculator', permanent: true },
       { source: '/personal-loan-calculator', destination: '/loans/personal-loan-calculator', permanent: true },
       { source: '/debt-consolidation-calculator', destination: '/loans/debt-consolidation-calculator', permanent: true },
-      { source: '/student-loan-calculator', destination: '/loans/student-loan-forgiveness', permanent: true },
+      { source: '/student-loan-calculator', destination: '/loans/student-loan-calculator', permanent: true },
+      { source: '/loans/student-loan-forgiveness-calculator', destination: '/loans/student-loan-forgiveness', permanent: true },
       { source: '/credit-card-payoff-calculator', destination: '/credit/credit-card-payoff-calculator', permanent: true },
       { source: '/balance-transfer-calculator', destination: '/credit/balance-transfer-calculator', permanent: true },
       { source: '/credit-utilization-calculator', destination: '/credit/credit-utilization-calculator', permanent: true },
@@ -51,14 +61,13 @@ const nextConfig: NextConfig = {
       { source: '/paycheck-calculator', destination: '/tax/paycheck-calculator', permanent: true },
       { source: '/capital-gains-tax-calculator', destination: '/tax/capital-gains-tax-calculator', permanent: true },
 
-      // Legacy category archive URLs (previously from old CMS)
-      { source: '/category/:id', destination: '/', permanent: true },
-
-      // Legacy e-commerce product pages (no longer exist in app)
-      { source: '/products/:product', destination: '/', permanent: true },
-
-      // Legacy KYC page (now handled internally)
-      { source: '/kyc', destination: '/', permanent: true },
+      { source: '/salary-tax', destination: '/tax/income-tax-calculator', permanent: true },
+      { source: '/bmi', destination: '/health-tools/bmi', permanent: true },
+      { source: '/investment', destination: '/investing/compound-interest-calculator', permanent: true },
+      { source: '/loan-comparison', destination: '/loans/loan-comparison', permanent: true },
+      { source: '/privacy-policy', destination: '/privacy', permanent: true },
+      { source: '/terms-and-conditions', destination: '/terms', permanent: true },
+      // Retired products, categories and KYC have no equivalent: retain real 404s.
     ];
   },
 };

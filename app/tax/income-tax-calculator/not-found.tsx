@@ -13,12 +13,12 @@ export default function NotFound() {
         <h2 className="text-xl font-bold text-slate-800 mb-4">Page Not Found</h2>
         
         <p className="text-slate-600 mb-8 leading-relaxed">
-          The specific tax calculation page or resource you're looking for doesn't exist or has been moved.
+          The specific tax calculation page or resource you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
-            href="/salary-tax"
+            href="/tax/income-tax-calculator"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-sm"
           >
             Back to Tax Calculator

@@ -16,7 +16,6 @@ export default function CalculatorSchema({ name, description, url, category = 'F
     "applicationCategory": category,
     "description": description,
     "url": `https://www.e-sahulat.com${url}`,
-    "image": "https://www.e-sahulat.com/sample.jpeg",
     "softwareVersion": "1.0.0",
     "offers": {
       "@type": "Offer",

@@ -1,15 +1,10 @@
 import { NextResponse } from 'next/server';
+import { canonicalUrls, SITE_URL } from '@/lib/site-routes';
 
 export async function GET() {
-  const host = 'e-sahulat.com';
+  const host = new URL(SITE_URL).host;
   const key = '9262e3f53833446889f074d3209594e5';
-  const urlList = [
-    `https://${host}/`,
-    `https://${host}/salary-tax`,
-    `https://${host}/bmi`,
-    `https://${host}/investment`,
-    `https://${host}/loan-comparison`,
-  ];
+  const urlList = canonicalUrls;
 
   try {
     const response = await fetch('https://www.bing.com/indexnow', {

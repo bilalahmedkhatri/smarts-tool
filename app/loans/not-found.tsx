@@ -29,11 +29,11 @@ export default function LoansNotFound() {
             <HomeIcon className="w-5 h-5 text-blue-600" />
             <span className="text-sm font-bold text-slate-700">Mortgage</span>
           </Link>
-          <Link href="/loans/auto-loan" className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-colors">
+          <Link href="/loans/auto-loan-calculator" className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-colors">
             <Car className="w-5 h-5 text-indigo-600" />
             <span className="text-sm font-bold text-slate-700">Auto Loan</span>
           </Link>
-          <Link href="/loans/student-loan" className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-colors">
+          <Link href="/loans/student-loan-calculator" className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-colors">
             <GraduationCap className="w-5 h-5 text-emerald-600" />
             <span className="text-sm font-bold text-slate-700">Student Loan</span>
           </Link>
