@@ -1,12 +1,15 @@
 import { canonicalRoutes, SITE_URL } from '@/lib/site-routes';
+import { publishedIndex } from '@/lib/blog/queries';
+import { blogPath } from '@/lib/blog/config';
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
-export function GET() {
+export async function GET() {
+  const posts = await publishedIndex();
   const tools = canonicalRoutes.filter(({ path }) =>
     /^\/(loans|credit|tax|investing|health-tools)\//.test(path)
   );
-  const pages = canonicalRoutes.filter((route) => !tools.includes(route));
+  const pages = [...canonicalRoutes.filter((route) => !tools.includes(route)), ...posts.map(post => ({ title: post.title.replace(/[\r\n\[\]]/g, ' '), path: blogPath(post.locale, post.slug), priority: 0.6 }))];
   const links = (routes: typeof canonicalRoutes) => routes
     .map(({ title, path }) => `- [${title}](${new URL(path, SITE_URL).href})`)
     .join('\n');

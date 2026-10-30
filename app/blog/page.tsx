@@ -1,6 +1,11 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { blogPosts } from '@/lib/blog-posts';
+import BlogCard from '@/components/BlogCard';
+import { listPosts, normalizePage } from '@/lib/blog/queries';
+import { blogConfig, blogPath } from '@/lib/blog/config';
+import { postView } from '@/lib/blog/adapter';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Financial Blog & Guides – SmartTools',
@@ -11,9 +16,17 @@ export const metadata: Metadata = {
 
 
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage({ searchParams }: { searchParams: Promise<{ page?: string; category?: string }> }) {
+  const params = await searchParams;
+  const category = typeof params.category === 'string' ? params.category.slice(0, 160) : undefined;
+  const result = await listPosts(blogConfig.defaultLocale, normalizePage(params.page), blogConfig.pageSize, category);
+  const pageLink = (page: number) => {
+    const query = new URLSearchParams({ page: String(page) });
+    if (category) query.set('category', category);
+    return `${blogConfig.routeBase}?${query}`;
+  };
   return (
-    <div className="max-w-4xl mx-auto py-12 px-4">
+    <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
       <header className="mb-12">
         <h1 className="text-4xl font-bold text-slate-900 mb-4">Financial Guides & Insights</h1>
         <p className="text-xl text-slate-600">
@@ -21,32 +34,24 @@ export default function BlogIndexPage() {
         </p>
       </header>
 
-      <div className="grid gap-8">
-        {blogPosts.map((post) => (
-          <article key={post.slug} className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 transition-shadow hover:shadow-md">
-            <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider mb-2 block">
-              {post.category}
-            </span>
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">
-              <Link href={`/blog/${post.slug}`} className="hover:text-blue-700 transition-colors">
-                {post.title}
-              </Link>
-            </h2>
-            <p className="text-slate-600 mb-6 leading-relaxed">
-              {post.excerpt}
-            </p>
-            <Link 
-              href={`/blog/${post.slug}`}
-              className="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition-colors"
-            >
-              Read full article
-              <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </Link>
-          </article>
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {result.posts.map(postView).map((post) => (
+          <BlogCard
+            key={post.slug}
+            href={blogPath(blogConfig.defaultLocale, post.slug)}
+            title={post.title}
+            category={post.category}
+            publishDate={post.publishDate}
+            image={post.visual}
+          />
         ))}
+        {!result.posts.length && <p className="col-span-full text-slate-600">No published articles found.</p>}
       </div>
+      <nav aria-label="Blog pagination" className="flex items-center gap-6 mt-8 text-blue-600">
+        {result.page > 1 && <Link href={pageLink(result.page - 1)} rel="prev">Previous</Link>}
+        <span className="text-slate-600">Page {result.page}</span>
+        {result.hasNext && <Link href={pageLink(result.page + 1)} rel="next">Next</Link>}
+      </nav>
     </div>
   );
 }

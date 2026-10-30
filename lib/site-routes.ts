@@ -1,4 +1,3 @@
-import { blogPosts } from './blog-posts';
 import { verifiedContact } from './site-contact';
 
 export const SITE_URL = 'https://www.e-sahulat.com';
@@ -34,8 +33,8 @@ export const canonicalRoutes = [
   { path: '/terms', title: 'Terms of Service', priority: 0.3 },
   { path: '/disclaimer', title: 'Disclaimer', priority: 0.3 },
   { path: '/blog', title: 'Financial Blog & Guides', priority: 0.6 },
-  ...blogPosts.map((post) => ({ path: `/blog/${post.slug}`, title: post.title, priority: 0.6 })),
   ...(verifiedContact ? [{ path: '/contact-us', title: 'Contact SmartTools', priority: 0.3 }] : []),
 ];
 
 export const canonicalUrls = canonicalRoutes.map(({ path }) => new URL(path, SITE_URL).href);
+
