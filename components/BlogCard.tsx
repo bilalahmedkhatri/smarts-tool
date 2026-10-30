@@ -8,11 +8,12 @@ export type BlogCardProps = {
   category: string;
   /** ISO 8601 publication date. */
   publishDate: string;
+  dateLabel?: string;
   /** Pass an image URL approved by the caller's media policy. */
   image?: { src: string; alt: string };
 };
 
-export default function BlogCard({ href, title, category, publishDate, image }: BlogCardProps) {
+export default function BlogCard({ href, title, category, publishDate, image, dateLabel }: BlogCardProps) {
   return (
     <article className="h-full min-w-0">
       <Link
@@ -48,6 +49,7 @@ export default function BlogCard({ href, title, category, publishDate, image }: 
             {title}
           </h2>
           <time dateTime={publishDate} className="mt-auto text-sm text-slate-500">
+            {dateLabel && `${dateLabel} `}
             {new Date(publishDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
           </time>
         </div>

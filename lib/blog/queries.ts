@@ -61,6 +61,17 @@ export const getPost = cache(async (locale: string, slug: string) => {
   });
 });
 
+export async function recentPosts(locale: string, excludeId: number) {
+  if (!blogConfig.locales.includes(locale)) return [] as PostRow[];
+  await connection();
+  return readQuery(async sql => await sql.unsafe(
+    `SELECT ${projection} ${joins}
+     WHERE p.status = 'published' AND p.locale = $1 AND p.id <> $2
+     ORDER BY GREATEST(p.published_at, p.updated_at) DESC, p.id DESC LIMIT 3`,
+    [locale, excludeId],
+  )) as unknown as Promise<PostRow[]>;
+}
+
 export async function publishedIndex() {
   await connection();
   const rows = await readQuery(async sql => await sql<{ locale: string; slug: string; title: string; updated_at: Date; published_at: Date }[]>`

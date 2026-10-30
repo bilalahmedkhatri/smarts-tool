@@ -94,5 +94,5 @@ export function assetUrls(document: DocNode | null): string[] {
   ]))];
 }
 export function documentHeadings(document: DocNode | null) {
-  return document ? documentNodes(document).filter(node => node.type === 'heading').map((node, index) => ({ heading: documentText(node), id: `article-heading-${index}` })) : [];
+  return document ? documentNodes(document).filter(node => node.type === 'heading').map((node, index) => ({ heading: documentText(node), id: `article-heading-${index}`, level: Number(node.attrs?.level || 2) })) : [];
 }
