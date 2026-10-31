@@ -71,6 +71,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           async
           strategy="afterInteractive"
         />
+
+        {/* Google tag (gtag.js) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXQH6T7HTP" />
+        <script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-JXQH6T7HTP');
+          `}
+        </script>
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans flex flex-col min-h-screen" suppressHydrationWarning>
         {/* Google Tag Manager (noscript) */}
