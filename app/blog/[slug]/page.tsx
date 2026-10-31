@@ -6,6 +6,7 @@ import { documentHeadings } from '@/lib/blog/document';
 import BlogAuthorCard from '@/components/BlogAuthorCard';
 import BlogTableOfContents from '@/components/BlogTableOfContents';
 import BlogCard from '@/components/BlogCard';
+import BlogResources from '@/components/BlogResources';
 import { BlogContent } from '@/lib/blog/renderer';
 import { postView } from '@/lib/blog/adapter';
 import { postSeo, serializeJsonLd } from '@/lib/blog/seo';
@@ -30,12 +31,17 @@ export default async function BlogPostPage({ params }: Props) {
   const hasHeadings = headings.some(entry => entry.heading.trim());
   const recent = await recentPosts(blogConfig.defaultLocale, post.id);
   return (
-    <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-      <div className={hasHeadings ? 'grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12' : 'mx-auto max-w-3xl'}>
-        <article className="min-w-0">
+    <div className="w-full py-12">
+      <div className={hasHeadings
+        ? 'grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[14rem_minmax(0,1fr)_16rem]'
+        : 'grid items-start gap-8 xl:grid-cols-[14rem_minmax(0,1fr)]'}>
+        <aside aria-label="Useful resources" className="order-3 min-w-0 lg:col-span-full xl:order-1 xl:col-span-1 xl:sticky xl:top-28">
+          <BlogResources />
+        </aside>
+        <article className="order-2 min-w-0 break-words lg:order-1 xl:order-2">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(postSeo(post).structuredData) }} />
           <div className="mb-8">
-            <div className="flex items-center gap-4 text-sm text-slate-500 mb-4">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 mb-4">
               <span className="font-semibold text-blue-600 uppercase tracking-wider">{view.category}</span>
               <span>&bull;</span>
               <time dateTime={view.publishDate}>
@@ -54,11 +60,11 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
           <BlogAuthorCard name={post.author_name} designation={post.author_designation} description={post.author_description} avatar={view.avatar} />
         </article>
-      {hasHeadings && (
-        <aside className="order-first min-w-0 lg:order-last lg:sticky lg:top-28">
-          <BlogTableOfContents headings={headings} />
-        </aside>
-      )}
+        {hasHeadings && (
+          <aside className="order-1 min-w-0 lg:order-2 lg:sticky lg:top-28 xl:order-3">
+            <BlogTableOfContents headings={headings} />
+          </aside>
+        )}
       </div>
       {recent.length > 0 && (
         <section aria-labelledby="recent-posts-title" className="mt-16 border-t border-slate-200 pt-10">

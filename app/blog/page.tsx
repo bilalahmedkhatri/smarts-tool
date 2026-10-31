@@ -26,7 +26,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: Pr
     return `${blogConfig.routeBase}?${query}`;
   };
   return (
-    <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div className="w-full py-12">
       <header className="mb-12">
         <h1 className="text-4xl font-bold text-slate-900 mb-4">Financial Guides & Insights</h1>
         <p className="text-xl text-slate-600">
@@ -34,7 +34,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: Pr
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {result.posts.map(postView).map((post) => (
           <BlogCard
             key={post.slug}
