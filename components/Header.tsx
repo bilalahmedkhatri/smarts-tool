@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Settings2, Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
+import { Settings2, Menu, X, ArrowRight, ChevronDown, Search } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 
 const NAV_LINKS = [
@@ -64,6 +64,29 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
   const [isNavigating, setIsNavigating] = useState(false);
+  const [search, setSearch] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const visibleNavLinks = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return NAV_LINKS;
+
+    return NAV_LINKS.map((link) => {
+      if ('items' in link && link.items) {
+        return {
+          ...link,
+          items: link.items.filter((item) =>
+            `${link.label} ${item.label}`.toLowerCase().includes(query)
+          ),
+        };
+      }
+
+      return link;
+    }).filter((link) =>
+      'items' in link && link.items
+        ? link.items.length > 0
+        : link.label.toLowerCase().includes(query)
+    );
+  }, [search]);
 
   // Close mobile menu on path change
   useEffect(() => {
@@ -107,7 +130,7 @@ export default function Header() {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/50 p-1 rounded-2xl border border-slate-200/50">
-            {NAV_LINKS.map((link) => {
+            {visibleNavLinks.map((link) => {
               if ('items' in link && link.items) {
                 const isActive = link.items.some(item =>
                   item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
@@ -165,6 +188,29 @@ export default function Header() {
               );
             })}
           </nav>
+
+          <div className="flex items-center gap-2">
+            {searchOpen && (
+              <input
+                autoFocus
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search calculators"
+                aria-label="Search calculators"
+                className="h-10 w-52 rounded-2xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+              />
+            )}
+            <button
+              type="button"
+              onClick={() => setSearchOpen((open) => !open)}
+              className="flex h-10 w-10 items-center justify-center rounded-2xl text-slate-600 transition hover:bg-slate-100 hover:text-blue-600"
+              aria-label={searchOpen ? 'Close calculator search' : 'Open calculator search'}
+              aria-expanded={searchOpen}
+            >
+              <Search className="h-5 w-5" />
+            </button>
+          </div>
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2">
@@ -224,7 +270,7 @@ export default function Header() {
           {/* Navigation Links */}
           <nav className="flex-1 overflow-y-auto px-6 py-2 space-y-2">
             <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4 mb-4">Calculators</div>
-            {NAV_LINKS.map((link) => {
+            {visibleNavLinks.map((link) => {
               if ('items' in link && link.items) {
                 const isOpen = openMobileSubmenu === link.label;
                 const isActive = link.items.some(item =>

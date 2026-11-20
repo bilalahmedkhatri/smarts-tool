@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "npx tsx --test scripts/blog-seo.test.mjs",
+    "test:blog-seo": "npx tsx --test scripts/blog-seo.test.mjs",
     "test:seo": "node --test scripts/seo.test.mjs",
     "clean": "next clean"
   },

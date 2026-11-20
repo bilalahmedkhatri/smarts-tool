@@ -6,7 +6,7 @@ export const blogConfig = {
   siteName: 'SmartTools',
   locales: ['en'] as readonly string[],
   defaultLocale: 'en',
-  routeBase: '/blog',
+  routeBase: '/en/blog',
   pageSize: 12,
   maxPageSize: 48,
   maxPage: 10000,

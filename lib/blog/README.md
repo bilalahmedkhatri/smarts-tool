@@ -1,13 +1,13 @@
 # Reusable PostgreSQL blog
 
-SmartTools keeps its existing `/blog` listing cards, article layout and prose styles. The reader uses this application's PostgreSQL database directly. No admin API, gateway target lookup, uploads, author table or browser database connection is involved.
+SmartTools keeps its existing `/en/blog` listing cards, article layout and prose styles. The reader uses this application's PostgreSQL database directly. No admin API, gateway target lookup, uploads, author table or browser database connection is involved.
 
 ## Setup
 
 1. Set `BLOG_DATABASE_URL` in `.env.local` and Vercel, preferably using a dedicated SELECT-only role. Set `BLOG_DATABASE_POOLER=true` for a transaction pooler and keep verified TLS enabled. Restart after environment changes. Never use a `NEXT_PUBLIC_` name for these values.
 2. For an **empty dedicated database only**, have the database owner review and manually execute `lib/blog/schema.sql`. It creates the three content tables and the backend's separate `blog_schema_version` marker at `blog_0003`, in one transaction. Nothing executes this file at startup or during builds. It deliberately does not use `IF NOT EXISTS` or overwrite existing tables. Existing databases must be inspected and upgraded through the backend migration owner instead of rerunning this file.
 3. Configure `BLOG_MEDIA_ORIGINS` with only the exact HTTPS origins serving this application's registered public assets, for example the actual B2 bucket/CDN origin. Add an author-avatar origin only if needed. Empty means external media is omitted. Wildcards, data URLs and arbitrary iframe URLs are rejected. Public media uses native responsive image/audio/video elements, so Next image optimizer remote patterns are not needed. YouTube uses a separately validated hostname and 11-character video ID.
-4. Configure the existing admin target to write to this same application database and use `https://www.e-sahulat.com/blog` as its public blog base. The reader supports `en`; it does not invent locale routes or translations.
+4. Configure the existing admin target to write to this same application database and use `https://www.e-sahulat.com/en/blog` as its public blog base. The reader supports `en`; it does not invent locale routes or translations.
 
 The implementation was based on the actual authoritative backend sources at `D:/AIModels_SearchAPIS/app/blog/schema.py` and `app/blog/migrations/schema_v1.py`, `schema_v2.py`, `schema_v3.py`. The exact asset alternative-text column is `alt_text`, not `alt`. Current fields also include nullable `uploaded_by_membership_id` on assets and `author_description` on posts. The uploader identifier has no foreign key to the admin database.
 
@@ -42,7 +42,7 @@ This project had no direct database dependency/helper to reuse. The PostgreSQL d
 
 ## Publication, pagination and caching
 
-- `/blog?page=2` uses 12 records per page. `?category=category-slug` filters by category through bound SQL parameters. Pages/page sizes are bounded and ordered by `published_at DESC, id DESC`; joins load category/cover without N+1 queries.
+- `/en/blog?page=2` uses 12 records per page. `?category=category-slug` filters by category through bound SQL parameters. Pages/page sizes are bounded and ordered by `published_at DESC, id DESC`; joins load category/cover without N+1 queries.
 - Detail lookup uses exact stored locale/slug and never regenerates slugs. Author identity/biography/avatar are the saved post snapshot.
 - Listing, article, sitemap and `llms.txt` are dynamic, with no cross-request content cache. React `cache()` only deduplicates detail reads within one request. Admin changes appear on the next server request; an already open page must navigate/refresh to see changes. No webhook/invalidation secret is required.
 - Prepared statements are disabled for every connection, including unrecognized poolers. The connection pool is capped at 3 for detected/configured poolers and 5 otherwise, with a 5-second connect timeout, 20-second idle timeout and 300-second connection lifetime. Transactions apply an 8-second statement timeout and 2-second lock timeout through `SET LOCAL`, avoiding incompatible startup parameters.
@@ -54,3 +54,6 @@ This project had no direct database dependency/helper to reuse. The PostgreSQL d
 ## Changed integration files
 
 `app/blog/page.tsx`, `app/blog/[slug]/page.tsx`, `app/blog/error.tsx`, `middleware.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts`, `lib/site-routes.ts`, `.env.example`, `package.json`, `package-lock.json`, and this `lib/blog` module. Calculator logic, admin UI, permissions and existing database records are unchanged.
+
+English canonical routes are /en/blog and /en/blog/[slug]. Legacy /blog and nested paths permanently redirect (308) to /en/blog, preserving query parameters. Listing metadata, discovery URLs and homepage links use the English canonical base. No other locales are enabled by this route change.
+

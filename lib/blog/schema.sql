@@ -60,6 +60,7 @@ CREATE TABLE public.blog_posts (
     content_json JSONB NOT NULL, 
     content_schema_version INTEGER DEFAULT '1' NOT NULL, 
     metadata_json JSONB DEFAULT '{}' NOT NULL, 
+    blog_details_json JSONB DEFAULT '{}' NOT NULL, 
     author_name VARCHAR(160) NOT NULL, 
     author_designation VARCHAR(160),
     author_description TEXT, 

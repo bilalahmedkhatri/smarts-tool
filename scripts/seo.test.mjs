@@ -87,7 +87,7 @@ test('legacy aliases preserve query parameters and reach the correct canonical p
 test('removed URLs and the unpublished contact page return actual 404 responses', async () => {
   const removed = ['/&', '/category/35/', '/category/36/', '/kyc/',
     '/products/men-kurta-13/', '/products/sports-mat/', '/products/home-fryer/', '/products/boys-kurta-7/',
-    '/contact-us/', '/blog/not-a-real-post'];
+    '/contact-us/', '/en/blog/not-a-real-post'];
   for (const path of removed) {
     const response = await request(path);
     assert.equal(response.status, 404, path);

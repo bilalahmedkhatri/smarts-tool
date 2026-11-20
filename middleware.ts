@@ -6,7 +6,7 @@ import { BlogUnavailableError, readQuery } from './lib/blog/database';
 // Check publication before rendering so direct requests get an actual 404/503.
 export async function middleware(request: NextRequest) {
   let slug: string;
-  try { slug = decodeURIComponent(request.nextUrl.pathname.split('/')[2] || ''); }
+  try { slug = decodeURIComponent(request.nextUrl.pathname.split('/')[3] || ''); }
   catch { return missing(request); }
   if (!slug || slug.length > 200) return missing(request);
   try {
@@ -33,4 +33,4 @@ function missing(request: NextRequest) {
     status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
   });
 }
-export const config = { matcher: ['/blog/:slug'], runtime: 'nodejs' };
+export const config = { matcher: ['/en/blog/:slug'], runtime: 'nodejs' };

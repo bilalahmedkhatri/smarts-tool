@@ -110,7 +110,7 @@ export default function HomePage() {
               Get Started <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/blog"
+              href="/en/blog"
               className="px-8 py-4 bg-white text-slate-600 border border-slate-200 rounded-2xl font-black uppercase tracking-widest hover:bg-slate-50 transition-all active:scale-95"
             >
               Read Guides

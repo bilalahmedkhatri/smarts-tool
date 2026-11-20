@@ -32,7 +32,7 @@ export const canonicalRoutes = [
   { path: '/privacy', title: 'Privacy Policy', priority: 0.3 },
   { path: '/terms', title: 'Terms of Service', priority: 0.3 },
   { path: '/disclaimer', title: 'Disclaimer', priority: 0.3 },
-  { path: '/blog', title: 'Financial Blog & Guides', priority: 0.6 },
+  { path: '/en/blog', title: 'Financial Blog & Guides', priority: 0.6 },
   ...(verifiedContact ? [{ path: '/contact-us', title: 'Contact SmartTools', priority: 0.3 }] : []),
 ];
 
