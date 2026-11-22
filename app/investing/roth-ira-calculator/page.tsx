@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import RothIraPage from '@/sections/investing/RothIraPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <RothIraPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/investing/roth-ira-calculator" />
     </>
   );
 }

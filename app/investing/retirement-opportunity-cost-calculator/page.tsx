@@ -3,6 +3,7 @@ import RetirementOpportunityCostPage from '@/sections/retirement-opportunity-cos
 import CalculatorSchema from '@/components/CalculatorSchema';
 import FaqSchema from '@/components/FaqSchema';
 import ArticleSchema from '@/components/ArticleSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 import GenericSEO, { type SEOContent } from '@/components/common/GenericSEO';
 
 const faqs = [
@@ -59,6 +60,7 @@ export default function Page() {
       <RetirementOpportunityCostPage />
       
       <GenericSEO content={seoContent} />
+      <RelatedCalculators currentPath="/investing/retirement-opportunity-cost-calculator" />
     </>
   );
 }

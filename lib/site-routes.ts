@@ -33,6 +33,14 @@ export const canonicalRoutes = [
   { path: '/terms', title: 'Terms of Service', priority: 0.3 },
   { path: '/disclaimer', title: 'Disclaimer', priority: 0.3 },
   { path: '/en/blog', title: 'Financial Blog & Guides', priority: 0.6 },
+  { path: '/contributors', title: 'Editorial Staff & Creators', priority: 0.6 },
+  { path: '/contributors/ania-dmitri', title: 'Ania Dmitri – Contributor & Guest Writer', priority: 0.6 },
+  { path: '/contributors/bilal-ahmed', title: 'Bilal Ahmed – Principal Financial Software Architect', priority: 0.6 },
+  { path: '/contributors/ashaaz-ahmed', title: 'Ashaaz Ahmed – Quantitative Analyst & Modeling Lead', priority: 0.6 },
+  { path: '/contributors/alexander-john', title: 'Alexander John – Senior Tax & Retirement Strategist', priority: 0.6 },
+  { path: '/contributors/elena-rostova', title: 'Elena Rostova – Credit Systems & Debt Structuring Specialist', priority: 0.6 },
+  { path: '/contributors/david-chen', title: 'David Chen – Mortgage & Lending Research Associate', priority: 0.6 },
+  { path: '/write-for-us', title: 'Write for Us – Guest Post & Contributor Guidelines', priority: 0.6 },
   ...(verifiedContact ? [{ path: '/contact-us', title: 'Contact SmartTools', priority: 0.3 }] : []),
 ];
 

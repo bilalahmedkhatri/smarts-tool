@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import MortgagePage from '@/sections/mortgage/MortgagePage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -43,6 +44,7 @@ export default function Page() {
       />
       <MortgagePage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/loans/mortgage-calculator" />
     </>
   );
 }

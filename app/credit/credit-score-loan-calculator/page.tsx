@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import CreditScoreLoanPage from '@/sections/credit/CreditScoreLoanPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <CreditScoreLoanPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/credit/credit-score-loan-calculator" />
     </>
   );
 }

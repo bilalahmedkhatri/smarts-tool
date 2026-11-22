@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Four01kPage from '@/sections/investing/Four01kPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <Four01kPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/investing/401k-calculator" />
     </>
   );
 }

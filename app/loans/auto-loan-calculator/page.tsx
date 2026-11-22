@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import AutoLoanPage from '@/sections/loans/AutoLoanPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <AutoLoanPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/loans/auto-loan-calculator" />
     </>
   );
 }

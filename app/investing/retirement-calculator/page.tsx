@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import RetirementPage from '@/sections/investing/RetirementPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <RetirementPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/investing/retirement-calculator" />
     </>
   );
 }

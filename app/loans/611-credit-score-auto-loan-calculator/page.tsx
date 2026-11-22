@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import SixOneOneAutoLoanPage from '@/sections/loans/SixOneOneAutoLoanPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <SixOneOneAutoLoanPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/loans/611-credit-score-auto-loan-calculator" />
     </>
   );
 }

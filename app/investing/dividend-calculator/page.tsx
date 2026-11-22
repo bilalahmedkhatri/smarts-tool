@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import DividendPage from '@/sections/investing/DividendPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <DividendPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/investing/dividend-calculator" />
     </>
   );
 }

@@ -25,6 +25,7 @@ const NAV_LINKS = [
     items: [
       { href: '/loans/student-loan-calculator', label: 'Student Loan' },
       { href: '/loans/student-loan-forgiveness', label: 'Loan Forgiveness' },
+      { href: '/loans/student-loan-refinance', label: 'Student Refinance' },
     ]
   },
   {

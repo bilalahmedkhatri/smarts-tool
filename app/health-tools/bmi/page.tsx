@@ -1,6 +1,7 @@
 import BMIPage from '@/sections/bmi/BMIPage';
 import { Metadata } from 'next';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 export const metadata: Metadata = {
   title: 'Free BMI Calculator | Health & Body Mass Index Tool',
@@ -27,6 +28,7 @@ export default function Page() {
         category="HealthApplication"
       />
       <BMIPage />
+      <RelatedCalculators currentPath="/health-tools/bmi" title="Financial & Budgeting Tools" subtitle="Pair your health goals with sound financial wellness. Plan your health budget, emergency reserves, and long-term security." />
     </>
   );
 }

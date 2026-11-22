@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import ForgivenessPage from '@/sections/student-loan/ForgivenessPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <ForgivenessPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/loans/student-loan-forgiveness" />
     </>
   );
 }

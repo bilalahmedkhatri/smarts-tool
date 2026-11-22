@@ -1,6 +1,7 @@
 import DebtConsolidationPage from '@/sections/loans/DebtConsolidationPage';
 import { Metadata } from 'next';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 export const metadata: Metadata = {
   title: 'Debt Consolidation Calculator – Loan Savings & Monthly Payment',
@@ -20,6 +21,7 @@ export default function Page() {
         url="/loans/debt-consolidation-calculator"
       />
       <DebtConsolidationPage />
+      <RelatedCalculators currentPath="/loans/debt-consolidation-calculator" />
     </>
   );
 }

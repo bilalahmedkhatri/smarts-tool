@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import DebtToIncomePage from '@/sections/loans/DebtToIncomePage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <DebtToIncomePage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/loans/debt-to-income-calculator" />
     </>
   );
 }

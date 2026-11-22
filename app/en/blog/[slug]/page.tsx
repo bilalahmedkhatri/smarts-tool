@@ -36,7 +36,7 @@ export default async function BlogPostPage({ params }: Props) {
         ? 'grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[14rem_minmax(0,1fr)_16rem]'
         : 'grid items-start gap-8 xl:grid-cols-[14rem_minmax(0,1fr)]'}>
         <aside aria-label="Useful resources" className="order-3 min-w-0 lg:col-span-full xl:order-1 xl:col-span-1 xl:sticky xl:top-28">
-          <BlogResources />
+          <BlogResources category={view.category} />
         </aside>
         <article className="order-2 min-w-0 break-words lg:order-1 xl:order-2">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(postSeo(post).structuredData) }} />

@@ -38,6 +38,14 @@ const FOOTER_SECTIONS = [
       { href: '/investing/compound-interest-calculator', label: 'Interest' },
       { href: '/health-tools/bmi', label: 'BMI Calculator' },
     ]
+  },
+  {
+    title: 'Editorial & Research',
+    links: [
+      { href: '/contributors', label: 'Editorial Staff' },
+      { href: '/write-for-us', label: '+ Write for Us' },
+      { href: '/en/blog', label: 'Financial Guides' },
+    ]
   }
 ];
 
@@ -94,7 +102,7 @@ export default function Footer() {
           </div>
 
           {/* Links Section */}
-          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {FOOTER_SECTIONS.map((section) => (
               <div key={section.title} className="col-span-1">
                 <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-6">{section.title}</h4>
@@ -118,6 +126,8 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} SmartTools Systems
           </p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
+            <Link href="/contributors" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Editorial Staff</Link>
+            <Link href="/write-for-us" className="text-[10px] font-black text-blue-600 hover:text-blue-700 uppercase tracking-widest transition-colors">+ Write for Us</Link>
             {verifiedContact && <Link href="/contact-us" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Contact</Link>}
             <Link href="/privacy" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Privacy</Link>
             <Link href="/terms" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Terms</Link>

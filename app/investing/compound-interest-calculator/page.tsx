@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import CompoundInterestPage from '@/sections/compound-interest/CompoundInterestPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <CompoundInterestPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/investing/compound-interest-calculator" />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import BalanceTransferPage from '@/sections/credit/BalanceTransferPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <BalanceTransferPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/credit/balance-transfer-calculator" />
     </>
   );
 }

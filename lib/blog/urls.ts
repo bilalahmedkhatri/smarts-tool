@@ -2,10 +2,19 @@ import { mediaOrigins } from './config';
 
 export function safeLink(value: unknown): string | undefined {
   if (typeof value !== 'string' || value.length > 2048 || /[\s\u0000-\u001f\u007f\\]/u.test(value)) return;
-  if ((value.startsWith('/') && !value.startsWith('//')) || value.startsWith('#')) return value;
+  let normalized = value;
+  if (normalized.startsWith('/blog/')) {
+    normalized = `/en${normalized}`;
+  }
+  if ((normalized.startsWith('/') && !normalized.startsWith('//')) || normalized.startsWith('#')) return normalized;
   try {
-    const url = new URL(value);
-    if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+    const url = new URL(normalized);
+    if (url.protocol === 'https:' && !url.username && !url.password) {
+      if (url.pathname.startsWith('/blog/')) {
+        url.pathname = `/en${url.pathname}`;
+      }
+      return url.href;
+    }
   } catch { /* Invalid links are omitted. */ }
 }
 

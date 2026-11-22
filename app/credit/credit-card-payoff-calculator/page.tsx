@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import CreditCardPage from '@/sections/credit/CreditCardPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
+import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
       />
       <CreditCardPage />
       <CalculatorFaq faqs={faqs} />
+      <RelatedCalculators currentPath="/credit/credit-card-payoff-calculator" />
     </>
   );
 }
