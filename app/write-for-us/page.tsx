@@ -89,7 +89,7 @@ export default function WriteForUsPage() {
             name: 'What are the word count and editorial requirements for guest contributions?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Submissions must range between 1,200 and 2,500 words, include worked mathematical formulas or numerical examples, link to credible primary sources (IRS, Federal Reserve, CFPB), and be 100% original human-written content.',
+              text: 'Submissions must range between 600 and 1,500 words, include worked mathematical formulas or numerical examples, link to credible primary sources (IRS, Federal Reserve, CFPB), and be 100% original human-written content.',
             },
           },
           {
@@ -421,7 +421,7 @@ export default function WriteForUsPage() {
               What are the word count and formatting requirements?
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Articles should be between 1,200 and 2,500 words with structured H2 and H3 headings, bullet points, and worked numerical examples. We do not accept short, generic summaries or unedited AI-generated content.
+              Articles should be between 600 and 1,500 words with structured H2 and H3 headings, bullet points, and worked numerical examples. We do not accept short, generic summaries or unedited AI-generated content.
             </p>
           </div>
 
