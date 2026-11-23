@@ -72,7 +72,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto border-t border-slate-200 bg-white pt-16 pb-8">
-      <div className="container mx-auto px-4">
+      <div className="w-full max-w-7xl px-4 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
           {/* Brand Section */}
           <div className="md:col-span-4 space-y-6">

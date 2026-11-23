@@ -29,7 +29,7 @@ export default function ContributorsIndexPage() {
   const contributors = getAllContributors();
 
   return (
-    <div className="w-full max-w-6xl mx-auto py-12 px-4 sm:px-6 space-y-12">
+    <div className="w-full max-w-7xl mx-auto py-12 px-4 sm:px-6 space-y-12">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-xs font-black uppercase tracking-widest border border-blue-100">
@@ -68,11 +68,10 @@ export default function ContributorsIndexPage() {
                     {c.handle}
                   </span>
                   <span
-                    className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                      c.isGuest
+                    className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${c.isGuest
                         ? 'bg-rose-50 text-rose-600 border border-rose-200'
                         : 'bg-blue-50 text-blue-700 border border-blue-200'
-                    }`}
+                      }`}
                   >
                     {c.badge}
                   </span>

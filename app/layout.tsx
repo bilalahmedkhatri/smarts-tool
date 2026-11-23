@@ -73,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
 
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXQH6T7HTP" />
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-JXQH6T7HTP" />
         <script>
           {`
             window.dataLayer = window.dataLayer || [];
@@ -94,10 +94,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             })(window, document, "clarity", "script", "x2eylvx9vo");
           `}
         </Script>
-
-        <script type="text/javascript">
-
-        </script>
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans flex flex-col min-h-screen" suppressHydrationWarning>
         {/* Google Tag Manager (noscript) */}
@@ -111,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <SettingsProvider>
           <Header />
-          <main className="flex-1 container mx-auto py-8 px-4">
+          <main className="flex-1 w-full max-w-7xl px-4 mx-auto py-8 sm:px-6">
             {children}
           </main>
           <Footer />
