@@ -10,15 +10,15 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { YearData } from '../../lib/compound-interest-utils';
+import { useSettings } from '@/context/SettingsContext';
 
 interface CompoundInterestChartProps {
   data: YearData[];
 }
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
-
 export default function CompoundInterestChart({ data }: CompoundInterestChartProps) {
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
   return (
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={data}>

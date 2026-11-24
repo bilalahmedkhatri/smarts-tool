@@ -47,13 +47,15 @@ export function formatMoney(value: number, settings: Settings): string {
   const { currency, numberFormat, compactNumbers } = settings;
   const locale = numberFormat === 'us' ? 'en-US' : numberFormat === 'eu' ? 'de-DE' : 'en-IN';
 
-  if (compactNumbers && Math.abs(value) >= 1_000_000) {
+  const safeValue = typeof value === 'number' && !isNaN(value) && isFinite(value) ? value : 0;
+
+  if (compactNumbers && Math.abs(safeValue) >= 10_000) {
     const compact = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency,
       notation: 'compact',
       maximumFractionDigits: 1,
-    }).format(value);
+    }).format(safeValue);
     return compact;
   }
 
@@ -61,7 +63,7 @@ export function formatMoney(value: number, settings: Settings): string {
     style: 'currency',
     currency,
     maximumFractionDigits: 0,
-  }).format(value);
+  }).format(safeValue);
 }
 
 interface SettingsContextValue {

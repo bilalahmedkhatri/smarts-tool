@@ -2,15 +2,17 @@
 
 import { ForgivenessResults } from '../../lib/student-loan-utils';
 import ResultCard from '../../components/common/ResultCard';
-import { Gift, Calendar, DollarSign, Wallet } from 'lucide-react';
+import { Gift, Calendar, Wallet } from 'lucide-react';
+import { useSettings } from '@/context/SettingsContext';
+import CurrencyIcon from '@/components/common/CurrencyIcon';
 
 interface ForgivenessResultsViewProps {
   results: ForgivenessResults;
 }
 
 export function ForgivenessResultsView({ results }: ForgivenessResultsViewProps) {
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
 
   return (
     <div className="space-y-8">
@@ -25,7 +27,7 @@ export function ForgivenessResultsView({ results }: ForgivenessResultsViewProps)
         <ResultCard
           label="Total Amount to be Paid"
           value={formatCurrency(results.totalPaid)}
-          icon={<DollarSign className="w-5 h-5 text-amber-600" />}
+          icon={<CurrencyIcon className="w-5 h-5 text-amber-600" />}
           description="Sum of all payments until forgiveness"
           color="amber"
         />
@@ -63,7 +65,7 @@ export function ForgivenessResultsView({ results }: ForgivenessResultsViewProps)
       ) : (
         <div className="bg-slate-50 border-2 border-slate-100 rounded-3xl p-8">
           <h3 className="text-slate-900 font-black text-xl mb-4 flex items-center gap-2">
-            <DollarSign className="w-6 h-6" />
+            <CurrencyIcon className="w-6 h-6" />
             Full Payoff Likely
           </h3>
           <p className="text-slate-600 font-medium max-w-2xl">

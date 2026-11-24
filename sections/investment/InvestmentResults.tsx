@@ -6,6 +6,7 @@ import ResultCard from '../../components/common/ResultCard';
 import SectionHeader from '../../components/common/SectionHeader';
 import { TrendingUp, Coins, BarChart3 } from 'lucide-react';
 import AffiliateRecommendation from '@/components/AffiliateRecommendation';
+import { useSettings } from '@/context/SettingsContext';
 
 // Single dynamic boundary for the entire chart to avoid SSR issues
 const InvestmentChart = dynamic(() => import('./InvestmentChart'), {
@@ -29,10 +30,9 @@ interface InvestmentResultsProps {
   results: IResults;
 }
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
-
 export function InvestmentResults({ results }: InvestmentResultsProps) {
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
   const growthMultiple = results.totalContributions > 0
     ? (results.endBalance / results.totalContributions).toFixed(1)
     : '0';

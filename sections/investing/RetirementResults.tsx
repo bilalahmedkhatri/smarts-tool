@@ -4,18 +4,15 @@ import { RetirementResults } from '../../lib/retirement-utils';
 import ResultCard from '../../components/common/ResultCard';
 import { Landmark, TrendingUp, DollarSign, Wallet } from 'lucide-react';
 import AffiliateRecommendation from '@/components/AffiliateRecommendation';
+import { useSettings } from '@/context/SettingsContext';
 
 interface RetirementResultsViewProps {
   results: RetirementResults;
 }
 
 export function RetirementResultsView({ results }: RetirementResultsViewProps) {
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('en-US', { 
-      style: 'currency', 
-      currency: 'USD',
-      maximumFractionDigits: 0 
-    }).format(val);
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
 
   return (
     <div className="space-y-8">

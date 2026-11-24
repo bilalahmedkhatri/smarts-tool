@@ -4,14 +4,15 @@ import { StudentLoanResults } from '../../lib/student-loan-utils';
 import ResultCard from '../../components/common/ResultCard';
 import { TrendingDown, Calendar, DollarSign, Clock } from 'lucide-react';
 import AffiliateRecommendation from '@/components/AffiliateRecommendation';
+import { useSettings } from '@/context/SettingsContext';
 
 interface StudentLoanResultsViewProps {
   results: StudentLoanResults;
 }
 
 export function StudentLoanResultsView({ results }: StudentLoanResultsViewProps) {
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
 
   const formatMonths = (months: number) => {
     const years = Math.floor(months / 12);

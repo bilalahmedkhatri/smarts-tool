@@ -22,6 +22,20 @@ export function calculateStudentLoanPayment(inputs: StudentLoanInputs): StudentL
   
   const monthlyRate = interestRate / 100 / 12;
   const numberOfPayments = loanTermYears * 12;
+
+  if (!loanAmount || loanAmount <= 0 || !numberOfPayments || numberOfPayments <= 0) {
+    return {
+      monthlyPayment: 0,
+      totalInterest: 0,
+      totalCost: 0,
+      monthsToPayOff: 0,
+      totalInterestWithExtra: 0,
+      totalCostWithExtra: 0,
+      monthsToPayOffWithExtra: 0,
+      interestSavings: 0,
+      timeSavingsMonths: 0,
+    };
+  }
   
   let monthlyPayment = 0;
   if (monthlyRate === 0) {

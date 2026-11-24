@@ -3,21 +3,15 @@
 import React from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import ResultCard from '@/components/common/ResultCard';
+import { useSettings } from '@/context/SettingsContext';
 
 interface MainResultsProps {
   outputs: any;
   loanTerm: number;
 }
 
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
-};
-
 export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
+  const { formatMoney } = useSettings();
   const pieData = [
     { name: 'Principal & Interest', value: outputs.principalAndInterest, color: '#2563eb' },
     { name: 'Property Tax', value: outputs.propertyTaxMonthly, color: '#818cf8' },
@@ -31,18 +25,18 @@ export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 shrink-0">
         <ResultCard
           label="Monthly Payment"
-          value={formatCurrency(outputs.totalMonthlyPayment)}
+          value={formatMoney(outputs.totalMonthlyPayment)}
           subtitle="Estimated"
           highlight
         />
         <ResultCard
           label="Loan Amount"
-          value={formatCurrency(outputs.totalPrincipal)}
+          value={formatMoney(outputs.totalPrincipal)}
           subtitle="Principal balance"
         />
         <ResultCard
           label="Total Payoff"
-          value={formatCurrency(outputs.totalCost)}
+          value={formatMoney(outputs.totalCost)}
           subtitle={`Over ${loanTerm} years`}
         />
       </div>
@@ -60,14 +54,14 @@ export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
                 <span>{item.name}</span>
               </div>
               <span className={`font-bold ${item.name === 'HOA Fees' ? 'text-slate-400' : 'text-slate-800'}`}>
-                {formatCurrency(item.value)}
+                {formatMoney(item.value)}
               </span>
             </div>
           ))}
 
           <div className="mt-4 pt-5 border-t border-slate-100 flex justify-between items-center">
             <span className="text-lg font-black text-slate-900 tracking-tight">Monthly Total</span>
-            <span className="text-xl font-black text-blue-600">{formatCurrency(outputs.totalMonthlyPayment)}</span>
+            <span className="text-xl font-black text-blue-600">{formatMoney(outputs.totalMonthlyPayment)}</span>
           </div>
         </div>
 
@@ -93,7 +87,7 @@ export default function MainResults({ outputs, loanTerm }: MainResultsProps) {
                     ))}
                   </Pie>
                   <Tooltip
-                    formatter={(value: any) => formatCurrency(Number(value))}
+                    formatter={(value: any) => formatMoney(Number(value))}
                     contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', fontWeight: 500 }}
                   />
                 </PieChart>

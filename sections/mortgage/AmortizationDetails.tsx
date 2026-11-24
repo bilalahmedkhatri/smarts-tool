@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Table } from 'lucide-react';
 import SectionHeader from '@/components/common/SectionHeader';
+import { useSettings } from '@/context/SettingsContext';
 
 interface AmortizationDetailsProps {
   schedule: any[];
@@ -11,15 +12,8 @@ interface AmortizationDetailsProps {
   loanTerm: number;
 }
 
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
-};
-
 export default function AmortizationDetails({ schedule, outputs, loanTerm }: AmortizationDetailsProps) {
+  const { formatMoney, currencySymbol } = useSettings();
   const [showTable, setShowTable] = useState(false);
 
   // Yearly summary for the chart
@@ -58,7 +52,7 @@ export default function AmortizationDetails({ schedule, outputs, loanTerm }: Amo
           rightElement={
             <div className="text-left sm:text-right bg-slate-50 border border-slate-100 rounded-lg px-4 py-2">
                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">Total Interest</span>
-               <span className="text-xl font-black text-rose-500 tracking-tight">{formatCurrency(outputs.totalInterest)}</span>
+               <span className="text-xl font-black text-rose-500 tracking-tight">{formatMoney(outputs.totalInterest)}</span>
             </div>
           }
         />
@@ -91,11 +85,11 @@ export default function AmortizationDetails({ schedule, outputs, loanTerm }: Amo
                 axisLine={false} 
                 tickLine={false} 
                 tick={{ fill: '#94a3b8', fontSize: 11, fontWeight: 600 }}
-                tickFormatter={(value) => `$${value >= 1000 ? (value / 1000) + 'k' : value}`}
+                tickFormatter={(value) => `${currencySymbol}${value >= 1000 ? (value / 1000) + 'k' : value}`}
                 dx={-10}
               />
               <Tooltip 
-                formatter={(value: any) => formatCurrency(Number(value))}
+                formatter={(value: any) => formatMoney(Number(value))}
                 labelFormatter={(label) => `Year: ${label}`}
                 contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', fontSize: '13px', fontWeight: 600 }}
               />
@@ -153,9 +147,9 @@ export default function AmortizationDetails({ schedule, outputs, loanTerm }: Amo
                 {yearlySchedule.map((row, idx) => (
                   <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
                     <td className="px-4 py-3 font-bold text-slate-700">{row.year}</td>
-                    <td className="px-4 py-3 text-slate-600 font-medium">{formatCurrency(row.principalPaid)}</td>
-                    <td className="px-4 py-3 text-slate-600 font-medium">{formatCurrency(row.totalInterest)}</td>
-                    <td className="px-4 py-3 font-bold text-blue-600">{formatCurrency(row.balance)}</td>
+                    <td className="px-4 py-3 text-slate-600 font-medium">{formatMoney(row.principalPaid)}</td>
+                    <td className="px-4 py-3 text-slate-600 font-medium">{formatMoney(row.totalInterest)}</td>
+                    <td className="px-4 py-3 font-bold text-blue-600">{formatMoney(row.balance)}</td>
                   </tr>
                 ))}
               </tbody>

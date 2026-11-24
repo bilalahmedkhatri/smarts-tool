@@ -4,14 +4,15 @@ import { RefinanceResults } from '../../lib/student-loan-utils';
 import ResultCard from '../../components/common/ResultCard';
 import { TrendingDown, Calculator, DollarSign, ArrowDownCircle } from 'lucide-react';
 import AffiliateRecommendation from '@/components/AffiliateRecommendation';
+import { useSettings } from '@/context/SettingsContext';
 
 interface RefinanceResultsViewProps {
   results: RefinanceResults;
 }
 
 export function RefinanceResultsView({ results }: RefinanceResultsViewProps) {
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
 
   return (
     <div className="space-y-8">

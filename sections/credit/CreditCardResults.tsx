@@ -4,14 +4,15 @@ import { CreditCardResults } from '../../lib/credit-card-utils';
 import ResultCard from '../../components/common/ResultCard';
 import { Calendar, TrendingDown, DollarSign, AlertCircle } from 'lucide-react';
 import AffiliateRecommendation from '@/components/AffiliateRecommendation';
+import { useSettings } from '@/context/SettingsContext';
 
 interface CreditCardResultsViewProps {
   results: CreditCardResults;
 }
 
 export function CreditCardResultsView({ results }: CreditCardResultsViewProps) {
-  const formatCurrency = (val: number) => 
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
 
   if (!results.isPayoffPossible) {
     return (

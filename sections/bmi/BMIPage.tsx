@@ -11,7 +11,7 @@ import { Suspense } from 'react';
 
 function BMIPageContent() {
   const { settings } = useSettings();
-  const { inputs, results, updateInputs, isLoaded } = useBMICalculator();
+  const { inputs, results, updateInputs, isLoaded } = useBMICalculator(settings.defaultUnit);
 
   if (!isLoaded) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;

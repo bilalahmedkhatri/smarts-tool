@@ -1,19 +1,16 @@
+"use client";
+
 import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
+import { useSettings } from '@/context/SettingsContext';
 
 interface TaxResultsProps {
   outputs: any;
 }
 
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
-};
-
 export default function TaxResults({ outputs }: TaxResultsProps) {
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
   const taxBreakdown = [
     { name: 'Federal Income Tax', value: outputs.federalTax, color: '#2563eb' },
     { name: 'State Income Tax', value: outputs.stateTax, color: '#818cf8' },

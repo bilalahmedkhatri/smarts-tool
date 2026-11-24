@@ -1,19 +1,16 @@
+"use client";
+
 import React from 'react';
 import SectionHeader from '@/components/common/SectionHeader';
+import { useSettings } from '@/context/SettingsContext';
 
 interface TaxBreakdownProps {
   outputs: any;
 }
 
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
-};
-
 export default function TaxBreakdown({ outputs }: TaxBreakdownProps) {
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
   const rows = [
     { label: 'Gross Annual Salary', value: outputs.grossSalary, isBold: true },
     { label: 'Pre-Tax Deductions', value: -outputs.preTaxDeductions, color: 'text-rose-500' },

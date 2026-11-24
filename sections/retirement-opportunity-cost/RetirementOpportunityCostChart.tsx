@@ -11,15 +11,15 @@ import {
   Legend,
 } from 'recharts';
 import { YearlyData } from '../../lib/retirement-opportunity-cost-utils';
+import { useSettings } from '@/context/SettingsContext';
 
 interface RetirementOpportunityCostChartProps {
   data: YearlyData[];
 }
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
-
 export default function RetirementOpportunityCostChart({ data }: RetirementOpportunityCostChartProps) {
+  const { formatMoney } = useSettings();
+  const formatCurrency = formatMoney;
   return (
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={data}>

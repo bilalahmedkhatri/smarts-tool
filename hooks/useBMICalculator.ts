@@ -14,18 +14,30 @@ const DEFAULT_INPUTS: BMIInputs = {
   gender: 'male',
 };
 
-export function useBMICalculator() {
+export function useBMICalculator(defaultUnit?: UnitSystem) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const [inputs, setInputs] = useState<BMIInputs>(DEFAULT_INPUTS);
-  const [results, setResults] = useState<BMIResults>(calculateBMI(DEFAULT_INPUTS));
+  const initialUnit = (searchParams.get('u') as UnitSystem) || defaultUnit || DEFAULT_INPUTS.unitSystem;
 
-  // Initialize from URL
+  const [inputs, setInputs] = useState<BMIInputs>({
+    ...DEFAULT_INPUTS,
+    unitSystem: initialUnit,
+    weight: initialUnit === 'metric' ? 72 : 160,
+  });
+  const [results, setResults] = useState<BMIResults>(calculateBMI({
+    ...DEFAULT_INPUTS,
+    unitSystem: initialUnit,
+    weight: initialUnit === 'metric' ? 72 : 160,
+  }));
+
+  // Initialize from URL or defaultUnit
   useEffect(() => {
-    const u = (searchParams.get('u') as UnitSystem) || DEFAULT_INPUTS.unitSystem;
-    const w = parseFloat(searchParams.get('w') || '') || DEFAULT_INPUTS.weight;
+    const urlUnit = searchParams.get('u') as UnitSystem;
+    const u = urlUnit || defaultUnit || DEFAULT_INPUTS.unitSystem;
+    const defaultWeight = u === 'metric' ? 72 : DEFAULT_INPUTS.weight;
+    const w = parseFloat(searchParams.get('w') || '') || defaultWeight;
     const hf = parseInt(searchParams.get('hf') || '') || DEFAULT_INPUTS.heightFt;
     const hi = parseInt(searchParams.get('hi') || '') || DEFAULT_INPUTS.heightIn;
     const hc = parseInt(searchParams.get('hc') || '') || DEFAULT_INPUTS.heightCm;
@@ -45,7 +57,7 @@ export function useBMICalculator() {
     setInputs(newInputs);
     setResults(calculateBMI(newInputs));
     setIsLoaded(true);
-  }, [searchParams]);
+  }, [searchParams, defaultUnit]);
 
   // Sync with URL
   const updateParams = useCallback((newInputs: BMIInputs) => {
