@@ -95,7 +95,7 @@ export default async function ContributorProfilePage({ params }: Props) {
       url: `https://www.e-sahulat.com/contributors/${contributor.slug}`,
       worksFor: {
         '@type': 'Organization',
-        name: 'SmartTools',
+        name: 'SmartTools by E-Sahulat',
         url: 'https://www.e-sahulat.com',
       },
     },

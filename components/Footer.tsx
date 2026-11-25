@@ -9,6 +9,11 @@ const FOOTER_SECTIONS = [
     title: 'Lending',
     links: [
       { href: '/loans/mortgage-calculator', label: 'Mortgage' },
+      { href: '/loans/fha-loan-calculator', label: 'FHA Loan' },
+      { href: '/loans/va-loan-calculator', label: 'VA Loan' },
+      { href: '/loans/usda-loan-calculator', label: 'USDA Loan' },
+      { href: '/loans/home-equity-loan-calculator', label: 'Home Equity' },
+      { href: '/loans/home-loan-approval-calculator', label: 'Loan Approval' },
       { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
       { href: '/loans/personal-loan-calculator', label: 'Personal Loan' },
       { href: '/loans/refinance-calculator', label: 'Refinance' },

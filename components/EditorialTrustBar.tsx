@@ -16,10 +16,10 @@ interface EditorialTrustBarProps {
 export default function EditorialTrustBar({
   lastUpdated = 'November 2026',
   authorName = 'Bilal Ahmed',
-  authorRole = 'Lead Systems Architect',
+  authorRole = 'Lead Technical Architect & Systems Engineer',
   authorHref = '/contributors/bilal-ahmed',
   reviewerName = 'David Chen',
-  reviewerRole = 'Financial & Credit Analyst',
+  reviewerRole = 'Credit Risk & Debt Payoff Strategist',
   reviewerHref = '/contributors/david-chen',
   benchmarkRule = 'Validated for 2026 FHFA Conforming Limits & Lending Rules',
 }: EditorialTrustBarProps) {

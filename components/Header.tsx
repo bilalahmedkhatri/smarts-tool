@@ -11,6 +11,11 @@ const NAV_LINKS = [
     label: 'Mortgage & Loans',
     items: [
       { href: '/loans/mortgage-calculator', label: 'Mortgage' },
+      { href: '/loans/fha-loan-calculator', label: 'FHA Loan' },
+      { href: '/loans/va-loan-calculator', label: 'VA Loan' },
+      { href: '/loans/usda-loan-calculator', label: 'USDA Loan' },
+      { href: '/loans/home-equity-loan-calculator', label: 'Home Equity' },
+      { href: '/loans/home-loan-approval-calculator', label: 'Loan Approval' },
       { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
       { href: '/loans/loan-comparison', label: 'Comparison' },
       { href: '/loans/personal-loan-calculator', label: 'Personal Loan' },
@@ -68,6 +73,11 @@ interface SearchableCalculator {
 
 const ALL_CALCULATORS: SearchableCalculator[] = [
   { title: 'Mortgage Calculator', category: 'Mortgage & Loans', href: '/loans/mortgage-calculator' },
+  { title: 'FHA Home Loan Calculator', category: 'Mortgage & Loans', href: '/loans/fha-loan-calculator' },
+  { title: 'VA Home Loan Calculator', category: 'Mortgage & Loans', href: '/loans/va-loan-calculator' },
+  { title: 'USDA Home Loan Calculator', category: 'Mortgage & Loans', href: '/loans/usda-loan-calculator' },
+  { title: 'Home Equity Loan & LTV Calculator', category: 'Mortgage & Loans', href: '/loans/home-equity-loan-calculator' },
+  { title: 'Home Loan Approval & Credit Score Calculator', category: 'Mortgage & Loans', href: '/loans/home-loan-approval-calculator' },
   { title: 'Auto Loan Calculator', category: 'Mortgage & Loans', href: '/loans/auto-loan-calculator' },
   { title: 'Loan Comparison Calculator', category: 'Mortgage & Loans', href: '/loans/loan-comparison' },
   { title: 'Personal Loan Calculator', category: 'Mortgage & Loans', href: '/loans/personal-loan-calculator' },

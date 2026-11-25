@@ -37,6 +37,106 @@ export const CALCULATOR_CLUSTERS: Record<string, RelatedLink[]> = {
       category: 'Loan Comparison',
     },
   ],
+  '/loans/home-equity-loan-calculator': [
+    {
+      title: 'Mortgage Calculator',
+      href: '/loans/mortgage-calculator',
+      description: 'Estimate your primary mortgage PITI payment and full amortization schedule.',
+      category: 'Home Lending',
+    },
+    {
+      title: 'Mortgage Refinance Calculator',
+      href: '/loans/refinance-calculator',
+      description: 'Compare a cash-out refinance break-even timeline against a second mortgage.',
+      category: 'Home Refinancing',
+    },
+    {
+      title: 'Debt-to-Income (DTI) Calculator',
+      href: '/loans/debt-to-income-calculator',
+      description: 'Verify how adding a home equity payment affects your total back-end DTI.',
+      category: 'Loan Approval',
+    },
+  ],
+  '/loans/home-loan-approval-calculator': [
+    {
+      title: 'Mortgage Calculator',
+      href: '/loans/mortgage-calculator',
+      description: 'Model exact monthly PITI payments for your target home purchase price.',
+      category: 'Home Lending',
+    },
+    {
+      title: 'Debt-to-Income (DTI) Calculator',
+      href: '/loans/debt-to-income-calculator',
+      description: 'Break down your front-end and back-end debt ratios for underwriting.',
+      category: 'Loan Approval',
+    },
+    {
+      title: 'Home Equity Loan Calculator',
+      href: '/loans/home-equity-loan-calculator',
+      description: 'Calculate LTV borrowing limits and monthly payments for home equity loans.',
+      category: 'Home Equity',
+    },
+  ],
+  '/loans/fha-loan-calculator': [
+    {
+      title: 'VA Home Loan Calculator',
+      href: '/loans/va-loan-calculator',
+      description: 'Compare 0% down VA loans with $0 monthly PMI and Funding Fee options.',
+      category: 'Government Loans',
+    },
+    {
+      title: 'USDA Home Loan Calculator',
+      href: '/loans/usda-loan-calculator',
+      description: 'Estimate 0% down USDA rural loans with 1% guarantee fee and 0.35% annual fee.',
+      category: 'Government Loans',
+    },
+    {
+      title: 'Mortgage Calculator',
+      href: '/loans/mortgage-calculator',
+      description: 'Compare FHA against a conventional mortgage with 20% down and no MIP.',
+      category: 'Home Lending',
+    },
+  ],
+  '/loans/va-loan-calculator': [
+    {
+      title: 'FHA Home Loan Calculator',
+      href: '/loans/fha-loan-calculator',
+      description: 'Compare VA benefits against 3.5% down FHA loans with upfront and monthly MIP.',
+      category: 'Government Loans',
+    },
+    {
+      title: 'Home Loan Approval Calculator',
+      href: '/loans/home-loan-approval-calculator',
+      description: 'Estimate your maximum pre-approved home price based on income and DTI.',
+      category: 'Loan Approval',
+    },
+    {
+      title: 'Mortgage Calculator',
+      href: '/loans/mortgage-calculator',
+      description: 'Calculate conventional PITI payments and full 30-year amortization.',
+      category: 'Home Lending',
+    },
+  ],
+  '/loans/usda-loan-calculator': [
+    {
+      title: 'FHA Home Loan Calculator',
+      href: '/loans/fha-loan-calculator',
+      description: 'Compare 0% down USDA rural loans against 3.5% down FHA financing.',
+      category: 'Government Loans',
+    },
+    {
+      title: 'VA Home Loan Calculator',
+      href: '/loans/va-loan-calculator',
+      description: 'Check 0% down VA mortgage payments for eligible military borrowers.',
+      category: 'Government Loans',
+    },
+    {
+      title: 'Home Loan Approval Calculator',
+      href: '/loans/home-loan-approval-calculator',
+      description: 'Estimate your maximum approved home price using 28/36 and 43% DTI rules.',
+      category: 'Loan Approval',
+    },
+  ],
   '/loans/refinance-calculator': [
     {
       title: 'Mortgage Calculator',

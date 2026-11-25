@@ -9,6 +9,7 @@ import mortgageContent from '@/lib/data/mortgage-content.json';
 import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
 import EditorialTrustBar from '@/components/EditorialTrustBar';
 import MortgageGuideContent from '@/components/mortgage/MortgageGuideContent';
+import MortgageStateDirectoryGrid from '@/components/mortgage/MortgageStateDirectoryGrid';
 
 const MainResults = dynamic(() => import('@/sections/mortgage/MainResults'), {
   ssr: false,
@@ -48,7 +49,7 @@ export default function MortgagePage() {
 
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto pt-8">
+      <div className=" pt-8">
         <div className="mb-6 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Professional Mortgage Calculator
@@ -58,12 +59,12 @@ export default function MortgagePage() {
 
         <EditorialTrustBar
           lastUpdated="November 2026"
-          authorName="Bilal Ahmed"
-          authorRole="Lead Systems Architect"
-          authorHref="/contributors/bilal-ahmed"
-          reviewerName="David Chen"
-          reviewerRole="Financial & Credit Analyst"
-          reviewerHref="/contributors/david-chen"
+          authorName="Ashaaz Ahmed"
+          authorRole="Financial Advisor & Content Strategist"
+          authorHref="/contributors/ashaaz-ahmed"
+          reviewerName="Bilal Ahmed"
+          reviewerRole="Lead Technical Architect & Systems Engineer"
+          reviewerHref="/contributors/bilal-ahmed"
           benchmarkRule="Updated for 2026 FHFA Conforming Limits & Lending Rules"
         />
 
@@ -100,8 +101,11 @@ export default function MortgagePage() {
             <>
               <GenericSEO content={mortgageContent as SEOContent} />
               <MortgageGuideContent />
+              <MortgageStateDirectoryGrid />
             </>
-          ) : undefined}
+          ) : (
+            <MortgageStateDirectoryGrid />
+          )}
         />
       </div>
     </main>

@@ -157,7 +157,7 @@ export const CONTRIBUTORS: Contributor[] = [
     ],
     auditedTools: [
       {
-        title: 'Salary Tax Calculator 2025',
+        title: 'Salary Tax Calculator 2026',
         href: '/tax/income-tax-calculator',
         status: 'Engine Lead',
         score: '10 / 10',

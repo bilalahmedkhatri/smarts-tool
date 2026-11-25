@@ -18,7 +18,7 @@ function PaycheckPageContent() {
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto pt-8">
+      <div className=" pt-8">
         <div className="mb-6 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Paycheck Take-Home Calculator (2026)
@@ -28,11 +28,11 @@ function PaycheckPageContent() {
 
         <EditorialTrustBar
           lastUpdated="November 2026"
-          authorName="Alexander John"
-          authorRole="Senior Tax Strategist"
-          authorHref="/contributors/alexander-john"
+          authorName="Elena Rostova"
+          authorRole="Tax Strategy Analyst & CPA Associate"
+          authorHref="/contributors/elena-rostova"
           reviewerName="Bilal Ahmed"
-          reviewerRole="Lead Systems Architect"
+          reviewerRole="Lead Technical Architect & Systems Engineer"
           reviewerHref="/contributors/bilal-ahmed"
           benchmarkRule="Updated for 2026 Federal Tax Brackets & FICA Limits"
         />

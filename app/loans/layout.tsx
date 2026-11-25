@@ -6,7 +6,7 @@ export default function LoansLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="max-w-screen-2xl mx-auto sm:px-6">
+    <div>
       {children}
     </div>
   );

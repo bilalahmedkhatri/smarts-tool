@@ -6,7 +6,7 @@ export default function TaxLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="max-w-screen-2xl mx-auto">
+    <div>
       {children}
     </div>
   );

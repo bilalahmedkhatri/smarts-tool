@@ -4,6 +4,7 @@ import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
 import FaqSchema from '@/components/FaqSchema';
 import HowToSchema, { HowToStep } from '@/components/HowToSchema';
+import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
@@ -91,6 +92,13 @@ export default function Page() {
         name="How to Calculate Your Monthly Mortgage Payment"
         description="Step-by-step method to estimate your complete monthly housing payment including PITI."
         steps={howToSteps}
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: 'Home', url: '/' },
+          { name: 'Loans', url: '/loans/loan-comparison' },
+          { name: 'Mortgage Calculator', url: '/loans/mortgage-calculator' },
+        ]}
       />
       <MortgagePage />
       <CalculatorFaq faqs={faqs} />

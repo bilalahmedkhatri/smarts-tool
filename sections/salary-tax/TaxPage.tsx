@@ -18,7 +18,7 @@ export default function TaxPage() {
 
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto pt-8">
+      <div className=" pt-8">
         <div className="mb-8 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             US Salary Tax Calculator (2025)

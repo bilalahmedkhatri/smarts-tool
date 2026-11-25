@@ -126,7 +126,7 @@ export default async function StatePaycheckPage({ params }: Props) {
         steps={howToSteps}
       />
 
-      <div className="max-w-screen-2xl mx-auto pt-6 px-4 sm:px-6">
+      <div className=" pt-6 px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 mb-6 font-medium">
           <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
@@ -144,9 +144,8 @@ export default async function StatePaycheckPage({ params }: Props) {
             <span className="px-3 py-1 bg-blue-600 text-white rounded-lg text-xs font-black uppercase tracking-wider">
               {stateInfo.abbr} State Edition
             </span>
-            <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider ${
-              !stateInfo.hasIncomeTax ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-800'
-            }`}>
+            <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider ${!stateInfo.hasIncomeTax ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-800'
+              }`}>
               {stateInfo.taxType} ({stateInfo.topRate})
             </span>
             <span className="px-3 py-1 bg-slate-100 text-slate-600 rounded-lg text-xs font-bold">
@@ -165,11 +164,11 @@ export default async function StatePaycheckPage({ params }: Props) {
         {/* E-E-A-T Trust Bar */}
         <EditorialTrustBar
           lastUpdated="November 2026"
-          authorName="Alexander John"
-          authorRole="Senior Tax Strategist"
-          authorHref="/contributors/alexander-john"
+          authorName="Elena Rostova"
+          authorRole="Tax Strategy Analyst & CPA Associate"
+          authorHref="/contributors/elena-rostova"
           reviewerName="Bilal Ahmed"
-          reviewerRole="Lead Systems Architect"
+          reviewerRole="Lead Technical Architect & Systems Engineer"
           reviewerHref="/contributors/bilal-ahmed"
           benchmarkRule={`Validated for 2026 ${stateInfo.name} Department of Revenue Guidelines`}
         />

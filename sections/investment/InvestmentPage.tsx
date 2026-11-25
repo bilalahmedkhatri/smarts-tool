@@ -17,7 +17,7 @@ function InvestmentCalculatorContent() {
 
   return (
     <main className="min-h-screen bg-slate-50/50 pb-20">
-      <div className="max-w-screen-2xl mx-auto pt-8">
+      <div className=" pt-8">
         <div className="mb-8 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Investment Growth Calculator
@@ -45,7 +45,7 @@ function InvestmentCalculatorContent() {
 export default function InvestmentPage() {
   return (
     <Suspense fallback={
-      <div className="max-w-screen-2xl mx-auto px-4 py-12">
+      <div className=" px-4 py-12">
         <div className="animate-pulse flex flex-col gap-8">
           <div className="h-8 bg-slate-200 rounded w-1/4"></div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

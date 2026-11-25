@@ -144,7 +144,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <SettingsProvider>
           <Header />
-          <main className="flex-1 w-full max-w-7xl px-4 mx-auto py-8 sm:px-6">
+          <main className="flex-1 w-full max-w-7xl px-4 mx-auto py-8">
             {children}
           </main>
           <Footer />

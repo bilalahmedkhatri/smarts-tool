@@ -3,13 +3,19 @@ import { canonicalRoutes, SITE_URL } from '@/lib/site-routes';
 import { publishedIndex } from '@/lib/blog/queries';
 import { blogUrl } from '@/lib/blog/config';
 import { US_STATES_TAX_DATA } from '@/lib/data/us-states-tax-2026';
+import { US_STATES_MORTGAGE_DATA } from '@/lib/data/us-states-mortgage-2026';
 
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await publishedIndex();
-  const stateRoutes = US_STATES_TAX_DATA.map((state) => ({
+  const statePaycheckRoutes = US_STATES_TAX_DATA.map((state) => ({
     url: new URL(`/tax/paycheck-calculator/${state.slug}`, SITE_URL).href,
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
+  const stateMortgageRoutes = US_STATES_MORTGAGE_DATA.map((state) => ({
+    url: new URL(`/loans/mortgage-calculator/${state.slug}`, SITE_URL).href,
     changeFrequency: 'monthly' as const,
     priority: 0.75,
   }));
@@ -20,7 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: path.includes('blog') ? ('weekly' as const) : ('monthly' as const),
       priority,
     })),
-    ...stateRoutes,
+    ...statePaycheckRoutes,
+    ...stateMortgageRoutes,
     ...posts.map(post => ({
       url: blogUrl(post.locale, post.slug),
       changeFrequency: 'weekly' as const,
