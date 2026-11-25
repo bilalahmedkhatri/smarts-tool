@@ -41,7 +41,7 @@ export default function BlogCard({ href, title, category, publishDate, image, da
             </div>
           )}
         </div>
-        <div className="flex flex-1 flex-col items-start p-6">
+        <div className="flex flex-1 flex-col items-start p-4">
           <span className="mb-4 max-w-full break-words rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
             {category}
           </span>
