@@ -57,6 +57,7 @@ const NAV_LINKS = [
     ]
   },
   { href: '/health-tools/bmi', label: 'Health' },
+  { href: '/en/blog', label: 'Guides' },
 ];
 
 interface SearchableCalculator {
@@ -91,6 +92,9 @@ const ALL_CALCULATORS: SearchableCalculator[] = [
   { title: 'Dividend Reinvestment (DRIP) Calculator', category: 'Investing & Growth', href: '/investing/dividend-calculator' },
   { title: 'Roth IRA Growth Calculator', category: 'Investing & Growth', href: '/investing/roth-ira-calculator' },
   { title: 'Body Mass Index (BMI) Calculator', category: 'Health & Wellness', href: '/health-tools/bmi' },
+  { title: 'How to Calculate Mortgage Payments (Guide)', category: 'Financial Guides', href: '/en/blog/how-to-calculate-mortgage-payments' },
+  { title: '50/30/20 Budgeting Rule Strategy (Guide)', category: 'Financial Guides', href: '/en/blog/50-30-20-budgeting-rule-guide' },
+  { title: 'Financial Guides & Editorial Blog', category: 'Financial Guides', href: '/en/blog' },
 ];
 
 export default function Header() {
@@ -238,7 +242,7 @@ export default function Header() {
                     onClick={() => setIsNavigating(true)}
                     className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all duration-200 active:scale-[0.98] ${isActive
                       ? 'bg-white text-blue-600 shadow-lg ring-1 ring-slate-200'
-                      : 'text-slate-500 hover:text-blue-900 hover:bg-gray-500 active:bg-slate-100'
+                      : 'text-slate-500 hover:text-slate-900 hover:bg-white/50 active:bg-slate-100'
                       }`}
                   >
                     {link.label}

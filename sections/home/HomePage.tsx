@@ -119,6 +119,100 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Featured Financial Guides Section */}
+      <section className="container mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-black uppercase tracking-widest mb-3">
+              <BookOpen className="w-3.5 h-3.5" />
+              Editorial &amp; Research
+            </div>
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">Featured Financial Guides</h2>
+            <p className="text-slate-500 text-sm mt-1">Deep-dive strategies and benchmark formulas written by our financial research team.</p>
+          </div>
+          <Link
+            href="/en/blog"
+            className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-blue-600 hover:text-blue-700 transition-colors"
+          >
+            Explore All Guides <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <Link
+            href="/en/blog/how-to-calculate-mortgage-payments"
+            className="group bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-blue-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-600 font-bold uppercase tracking-wider text-[10px]">
+                  Mortgage &amp; Lending
+                </span>
+                <span>8 min read</span>
+              </div>
+              <h3 className="text-xl font-black text-slate-900 group-hover:text-blue-600 transition-colors">
+                How to Calculate Mortgage Payments: Formulas, Escrow &amp; 2026 Benchmarks
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                Learn the exact mathematics behind monthly PITI payments. Compare 15 vs 30-year amortization, manual calculation formulas, and escrow estimation models.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>Read Full Guide</span>
+              <ArrowRight className="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/en/blog/50-30-20-budgeting-rule-guide"
+            className="group bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-emerald-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600 font-bold uppercase tracking-wider text-[10px]">
+                  Budgeting &amp; Wealth
+                </span>
+                <span>6 min read</span>
+              </div>
+              <h3 className="text-xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors">
+                The 50/30/20 Budgeting Rule: Modern Take-Home Pay Allocation Guide
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                How to allocate your income across needs, wants, and savings in today&apos;s inflationary landscape. Real budget breakdowns for multiple salary tiers.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>Read Full Guide</span>
+              <ArrowRight className="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/loans/refinance-calculator"
+            className="group bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-xs text-slate-400">
+                <span className="px-2.5 py-1 rounded-full bg-white/10 text-blue-300 font-bold uppercase tracking-wider text-[10px]">
+                  Interactive Analysis
+                </span>
+                <span>Calculator &bull; 2 min</span>
+              </div>
+              <h3 className="text-xl font-black text-white group-hover:text-blue-300 transition-colors">
+                Refinance Break-Even Timeline &amp; Closing Cost Payoff
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Determine the exact month when your monthly interest savings will surpass your upfront closing costs.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-slate-400">
+              <span>Launch Calculator</span>
+              <ArrowRight className="w-4 h-4 text-blue-400 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {/* Main Categories Grid */}
       <section className="container mx-auto">
         <div className="text-center mb-16 space-y-4">

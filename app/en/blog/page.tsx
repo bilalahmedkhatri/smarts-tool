@@ -14,8 +14,6 @@ export const metadata: Metadata = {
   keywords: ['financial blog', 'money tips', 'personal finance guides', 'investment advice', 'loan tips'],
 };
 
-
-
 export default async function BlogIndexPage({ searchParams }: { searchParams: Promise<{ page?: string; category?: string }> }) {
   const params = await searchParams;
   const category = typeof params.category === 'string' ? params.category.slice(0, 160) : undefined;
@@ -25,8 +23,30 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: Pr
     if (category) query.set('category', category);
     return `${blogConfig.routeBase}?${query}`;
   };
+
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Financial Guides & Insights',
+    description: 'Expert advice, financial guides, and tips on mortgages, personal loans, credit cards, investing, and more.',
+    url: 'https://www.e-sahulat.com/en/blog',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: result.posts.map((post, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `https://www.e-sahulat.com${blogPath(blogConfig.defaultLocale, post.slug)}`,
+        name: post.title,
+      })),
+    },
+  };
+
   return (
     <div className="w-full py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
       <header className="mb-12">
         <h1 className="text-4xl font-bold text-slate-900 mb-4">Financial Guides & Insights</h1>
         <p className="text-xl text-slate-600">

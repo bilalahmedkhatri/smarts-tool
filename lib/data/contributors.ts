@@ -355,7 +355,6 @@ export const CONTRIBUTORS: Contributor[] = [
     ],
     socials: {
       twitter: 'https://x.com',
-      github: 'https://github.com',
       emailDesk: 'mailto:bilal.azeemlab@gmail.com?subject=Inquiry%20for%20David%20Chen',
     },
     stats: {

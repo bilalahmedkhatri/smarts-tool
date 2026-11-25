@@ -10,13 +10,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...canonicalRoutes.map(({ path, priority }) => ({
       url: new URL(path, SITE_URL).href,
-      changeFrequency: 'monthly' as const,
+      changeFrequency: path.includes('blog') ? ('weekly' as const) : ('monthly' as const),
       priority,
     })),
     ...posts.map(post => ({
       url: blogUrl(post.locale, post.slug),
       changeFrequency: 'weekly' as const,
-      priority: 0.6,
+      priority: 0.7,
     })),
   ];
 }

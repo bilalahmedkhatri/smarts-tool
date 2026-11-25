@@ -32,7 +32,7 @@ export const canonicalRoutes = [
   { path: '/privacy', title: 'Privacy Policy', priority: 0.3 },
   { path: '/terms', title: 'Terms of Service', priority: 0.3 },
   { path: '/disclaimer', title: 'Disclaimer', priority: 0.3 },
-  { path: '/en/blog', title: 'Financial Blog & Guides', priority: 0.6 },
+  { path: '/en/blog', title: 'Financial Blog & Guides', priority: 0.85 },
   { path: '/contributors', title: 'Editorial Staff & Creators', priority: 0.6 },
   { path: '/contributors/ania-dmitri', title: 'Ania Dmitri – Contributor & Guest Writer', priority: 0.6 },
   { path: '/contributors/bilal-ahmed', title: 'Bilal Ahmed – Principal Financial Software Architect', priority: 0.6 },

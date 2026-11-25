@@ -7,6 +7,8 @@ import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculator
 import { useSettings } from '@/context/SettingsContext';
 import mortgageContent from '@/lib/data/mortgage-content.json';
 import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
+import EditorialTrustBar from '@/components/EditorialTrustBar';
+import MortgageGuideContent from '@/components/mortgage/MortgageGuideContent';
 
 const MainResults = dynamic(() => import('@/sections/mortgage/MainResults'), {
   ssr: false,
@@ -47,12 +49,23 @@ export default function MortgagePage() {
   return (
     <main className="flex-1 bg-slate-50/50 pb-20">
       <div className="max-w-screen-2xl mx-auto pt-8">
-        <div className="mb-8 px-4 sm:px-0">
+        <div className="mb-6 px-4 sm:px-0">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Professional Mortgage Calculator
           </h1>
           <p className="text-slate-500 mt-2 font-medium">Estimate your monthly payments and see your full amortization schedule.</p>
         </div>
+
+        <EditorialTrustBar
+          lastUpdated="November 2026"
+          authorName="Bilal Ahmed"
+          authorRole="Lead Systems Architect"
+          authorHref="/contributors/bilal-ahmed"
+          reviewerName="David Chen"
+          reviewerRole="Financial & Credit Analyst"
+          reviewerHref="/contributors/david-chen"
+          benchmarkRule="Updated for 2026 FHFA Conforming Limits & Lending Rules"
+        />
 
         <ResponsiveCalculatorLayout
           sidebar={
@@ -84,7 +97,10 @@ export default function MortgagePage() {
             </>
           }
           seo={!settings.expertMode ? (
-            <GenericSEO content={mortgageContent as SEOContent} />
+            <>
+              <GenericSEO content={mortgageContent as SEOContent} />
+              <MortgageGuideContent />
+            </>
           ) : undefined}
         />
       </div>

@@ -102,7 +102,7 @@ export default async function ContributorProfilePage({ params }: Props) {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto py-8 px-4 sm:px-6 space-y-12">
+    <div className="w-full max-w-7xl mx-auto py-8 space-y-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -135,8 +135,8 @@ export default async function ContributorProfilePage({ params }: Props) {
             </div>
             <div
               className={`absolute -bottom-2 -right-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-white shadow-md flex items-center gap-1 ${contributor.isGuest
-                  ? 'bg-gradient-to-r from-rose-500 to-amber-500'
-                  : 'bg-gradient-to-r from-blue-600 to-indigo-600'
+                ? 'bg-gradient-to-r from-rose-500 to-amber-500'
+                : 'bg-gradient-to-r from-blue-600 to-indigo-600'
                 }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -155,8 +155,8 @@ export default async function ContributorProfilePage({ params }: Props) {
               </span>
               <span
                 className={`px-3 py-1 rounded-full text-[11px] font-black tracking-wider uppercase ${contributor.isGuest
-                    ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                    : 'bg-blue-50 text-blue-700 border border-blue-200'
+                  ? 'bg-rose-50 text-rose-600 border border-rose-200'
+                  : 'bg-blue-50 text-blue-700 border border-blue-200'
                   }`}
               >
                 {contributor.badge}
@@ -364,7 +364,7 @@ export default async function ContributorProfilePage({ params }: Props) {
           {contributor.auditedTools.map((tool) => (
             <div
               key={tool.title}
-              className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between"
+              className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -416,8 +416,8 @@ export default async function ContributorProfilePage({ params }: Props) {
               <div
                 key={c.slug}
                 className={`p-4 rounded-2xl border transition-all flex items-center justify-between ${isCurrent
-                    ? 'bg-blue-50/70 border-blue-300 ring-2 ring-blue-500/20 shadow-sm'
-                    : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
+                  ? 'bg-blue-50/70 border-blue-300 ring-2 ring-blue-500/20 shadow-sm'
+                  : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
                   }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
