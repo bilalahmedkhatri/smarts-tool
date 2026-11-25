@@ -33,7 +33,7 @@ const seoContent: SEOContent = {
 };
 
 export const metadata: Metadata = {
-  title: 'Retirement Opportunity Cost Calculator | SmartFinanceHub',
+  title: 'Retirement Opportunity Cost Calculator | SmartTools',
   description: 'Calculate the opportunity cost of taking Social Security early versus waiting. Compare total lifetime values based on your expected market return and life expectancy.',
   keywords: ['retirement calculator', 'social security calculator', 'opportunity cost calculator', 'claim early vs late', 'investment growth calculator'],
   alternates: {
@@ -54,7 +54,7 @@ export default function Page() {
         title="Retirement Opportunity Cost Calculator"
         description="Calculate the opportunity cost of taking Social Security early versus waiting. Compare total lifetime values based on your expected market return and life expectancy."
         url="/investing/retirement-opportunity-cost-calculator"
-        authorName="SmartFinanceHub Financial Team"
+        authorName="SmartTools Financial Team"
       />
       
       <RetirementOpportunityCostPage />

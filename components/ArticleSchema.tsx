@@ -32,7 +32,7 @@ export default function ArticleSchema({
     },
     "publisher": {
       "@type": "Organization",
-      "name": "SmartFinanceHub",
+      "name": "SmartTools by E-Sahulat",
       "logo": {
         "@type": "ImageObject",
         "url": "https://www.e-sahulat.com/logo.svg"

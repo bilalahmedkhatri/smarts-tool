@@ -8,7 +8,7 @@ const FOOTER_SECTIONS = [
   {
     title: 'Lending',
     links: [
-      { href: '/', label: 'Mortgage' },
+      { href: '/loans/mortgage-calculator', label: 'Mortgage' },
       { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
       { href: '/loans/personal-loan-calculator', label: 'Personal Loan' },
       { href: '/loans/refinance-calculator', label: 'Refinance' },
@@ -51,23 +51,22 @@ const FOOTER_SECTIONS = [
 
 export default function Footer() {
   const [city, setCity] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
     const fetchCity = async () => {
       try {
         const res = await fetch("/api/geo");
         const data = await res.json();
-        if (data.city) {
+        if (isMounted && data.city) {
           setCity(data.city);
         }
       } catch (err) {
-        console.error("Footer geo fetch failed:", err);
-      } finally {
-        setLoading(false);
+        // Fallback gracefully without throwing
       }
     };
     fetchCity();
+    return () => { isMounted = false; };
   }, []);
 
   return (
@@ -88,13 +87,13 @@ export default function Footer() {
               Premium financial tools designed for precision and ease of use.
               Helping you make smarter decisions with data-driven insights.
             </p>
-            {/* Conditional Location Section */}
-            {(city || loading) && (
+            {/* Conditional Location Section - Only renders when city is resolved client-side */}
+            {city && (
               <div className="pt-4">
                 <h4 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-2">Service Node</h4>
                 <div className="flex flex-col gap-4">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-                    {loading ? 'Detecting Location...' : `Regional Access: ${city}`}
+                  <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+                    {`Regional Access: ${city}`}
                   </span>
                 </div>
               </div>

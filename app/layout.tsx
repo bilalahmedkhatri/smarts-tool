@@ -16,22 +16,22 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.e-sahulat.com'),
   title: {
-    default: 'SmartTools - Free Online Calculators',
+    default: 'SmartTools by E-Sahulat - Free Financial Calculators',
     template: '%s | SmartTools'
   },
-  description: 'Free online calculators for mortgage, salary tax, BMI, investments, and loan comparisons. Fast, accurate, and easy to use.',
+  description: 'Free online financial calculators for mortgage, salary tax, loans, retirement, and investing. Fast, benchmarked, and easy to use.',
   openGraph: {
-    title: 'SmartTools - Free Online Calculators',
+    title: 'SmartTools by E-Sahulat - Free Financial Calculators',
     description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
     url: 'https://www.e-sahulat.com',
-    siteName: 'SmartTools',
+    siteName: 'SmartTools by E-Sahulat',
     locale: 'en_US',
     type: 'website',
     images: [{ url: '/og-image.svg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SmartTools - Free Online Calculators',
+    title: 'SmartTools by E-Sahulat - Free Financial Calculators',
     description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
     images: ['/og-image.svg'],
   },
@@ -48,6 +48,37 @@ export const metadata: Metadata = {
       indexnow: '9262e3f53833446889f074d3209594e5',
     },
   },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.e-sahulat.com/#organization",
+      "name": "SmartTools by E-Sahulat",
+      "alternateName": ["SmartTools", "E-Sahulat SmartTools"],
+      "url": "https://www.e-sahulat.com",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.e-sahulat.com/#logo",
+        "url": "https://www.e-sahulat.com/logo.svg",
+        "caption": "SmartTools"
+      },
+      "description": "Financial calculators and educational decision-support tools for mortgage, loans, tax, and investing."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.e-sahulat.com/#website",
+      "url": "https://www.e-sahulat.com",
+      "name": "SmartTools by E-Sahulat",
+      "alternateName": "SmartTools",
+      "publisher": {
+        "@id": "https://www.e-sahulat.com/#organization"
+      },
+      "inLanguage": "en-US"
+    }
+  ]
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -94,6 +125,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             })(window, document, "clarity", "script", "x2eylvx9vo");
           `}
         </Script>
+
+        {/* Global Organization & WebSite Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans flex flex-col min-h-screen" suppressHydrationWarning>
         {/* Google Tag Manager (noscript) */}

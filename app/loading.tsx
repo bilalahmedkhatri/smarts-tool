@@ -19,8 +19,8 @@ export default function Loading() {
       </div>
       
       {/* Loading Text */}
-      <div className="absolute mt-24 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 animate-pulse">
-        Initializing SmartTools
+      <div className="absolute mt-24 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 animate-pulse" role="status" aria-label="Loading SmartTools">
+        Loading SmartTools...
       </div>
     </div>
   );

@@ -100,7 +100,7 @@ export default function HomePage() {
             Financial Decisions Made <span className="text-blue-600">Smarter.</span>
           </h1>
           <p className="text-lg md:text-xl text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
-            Free, professional-grade financial calculators designed to help you plan, save, and grow your wealth with 100% precision.
+            Free, professional-grade financial calculators designed to help you plan, save, and grow your wealth with reliable, benchmarked accuracy.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <Link
@@ -170,10 +170,10 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-slate-900 mb-6 group-hover:text-blue-600 transition-colors">Navigating the 2026 Mortgage Market: Refinancing and Monthly Costs</h3>
             <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed space-y-4">
               <p>
-                If you've been watching the housing market lately, you know that mortgage rates are finally starting to show some mercy. But here's the thing-just because rates are down doesn't always mean you should run straight to the bank.
+                If you&apos;ve been watching the housing market lately, you know that mortgage rates are finally starting to show some mercy. But here&apos;s the thing-just because rates are down doesn&apos;t always mean you should run straight to the bank.
               </p>
               <p>
-                You've got to look at your <Link href="/loans/refinance-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">refinance break-even</Link> point. Basically, how long will it take for those monthly savings to actually cover your closing costs? We also suggest checking your <Link href="/loans/debt-to-income-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">debt to income calculator for mortgage</Link> eligibility before applying. Our <Link href="/loans/mortgage-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">mortgage payment calculator</Link> helps you do the math in seconds so you don't end up losing money just to get a lower &quot;number&quot; on your statement.
+                You&apos;ve got to look at your <Link href="/loans/refinance-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">refinance break-even</Link> point. Basically, how long will it take for those monthly savings to actually cover your closing costs? We also suggest checking your <Link href="/loans/debt-to-income-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">debt-to-income (DTI) ratio</Link> before applying. Our <Link href="/loans/mortgage-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">mortgage payment calculator</Link> helps you do the math in seconds so you don&apos;t end up losing money just to get a lower &quot;number&quot; on your statement.
               </p>
             </div>
           </article>
@@ -192,7 +192,7 @@ export default function HomePage() {
                 Every year, the tax code shifts just enough to keep us on our toes. With the latest <strong>2026 tax rules</strong> hitting the books, your take-home pay might look a little different than last year.
               </p>
               <p>
-                Whether it's changes to itemization or new deduction floors, it's a smart move to run your numbers through a <Link href="/tax/paycheck-calculator" className="font-bold text-emerald-600 hover:text-emerald-800 underline underline-offset-2 transition-colors">paycheck calculator biweekly 2026</Link>. Don't wait until April to realize you've been under-withholding. It's way easier to adjust your W-4 now than to write a massive check to the IRS later. If you're trading, don't forget to use a <Link href="/tax/capital-gains-tax-calculator" className="font-bold text-emerald-600 hover:text-emerald-800 underline underline-offset-2 transition-colors">capital gains tax calculator crypto 2026</Link> for your portfolio.
+                Whether it&apos;s changes to itemization or new deduction floors, it&apos;s a smart move to run your numbers through our <Link href="/tax/paycheck-calculator" className="font-bold text-emerald-600 hover:text-emerald-800 underline underline-offset-2 transition-colors">biweekly paycheck calculator</Link>. Don&apos;t wait until April to realize you&apos;ve been under-withholding. It&apos;s way easier to adjust your W-4 now than to write a massive check to the IRS later. If you&apos;re trading, don&apos;t forget to use a <Link href="/tax/capital-gains-tax-calculator" className="font-bold text-emerald-600 hover:text-emerald-800 underline underline-offset-2 transition-colors">crypto capital gains tax calculator</Link> for your portfolio.
               </p>
             </div>
           </article>
@@ -208,10 +208,10 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-slate-900 mb-6 group-hover:text-rose-600 transition-colors">Smart Debt Moves: From Balance Transfers to Credit Utilization</h3>
             <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed space-y-4">
               <p>
-                Managing high-interest debt is like swimming upstream. If you're carrying a balance, using a <Link href="/credit/balance-transfer-calculator" className="font-bold text-rose-600 hover:text-rose-800 underline underline-offset-2 transition-colors">balance transfer calculator 0 APR</Link> can show you exactly how much interest you could wipe out by moving your debt to a promotional card.
+                Managing high-interest debt is like swimming upstream. If you&apos;re carrying a balance, using a <Link href="/credit/balance-transfer-calculator" className="font-bold text-rose-600 hover:text-rose-800 underline underline-offset-2 transition-colors">balance transfer calculator</Link> can show you exactly how much interest you could wipe out by moving your debt to a promotional 0% APR card.
               </p>
               <p>
-                And don't overlook your score. A <Link href="/credit/credit-utilization-calculator" className="font-bold text-rose-600 hover:text-rose-800 underline underline-offset-2 transition-colors">credit utilization calculator for score</Link> tracking is essential for keeping your borrowing costs low. For those looking at bigger purchases, understanding the impact of a <Link href="/loans/611-credit-score-auto-loan-calculator" className="font-bold text-rose-600 hover:text-rose-800 underline underline-offset-2 transition-colors">611 credit score auto loan</Link> vs a prime rate can save you thousands over the life of the loan.
+                And don&apos;t overlook your score. A <Link href="/credit/credit-utilization-calculator" className="font-bold text-rose-600 hover:text-rose-800 underline underline-offset-2 transition-colors">credit utilization calculator</Link> is essential for keeping your borrowing costs low. For those looking at vehicle financing, understanding the cost difference between an <Link href="/loans/611-credit-score-auto-loan-calculator" className="font-bold text-rose-600 hover:text-rose-800 underline underline-offset-2 transition-colors">auto loan with a 611 credit score</Link> vs prime rates can save you thousands over the life of the loan.
               </p>
             </div>
           </article>
@@ -227,10 +227,10 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-slate-900 mb-6 group-hover:text-violet-600 transition-colors">Chasing FIRE? It’s All About the Math and the Reinvestment</h3>
             <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed space-y-4">
               <p>
-                The FIRE movement (Financial Independence, Retire Early) isn&apos;t just a trend-it&apos;s a math problem. To get there, you need a solid <Link href="/investing/retirement-calculator" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">FIRE calculator</Link> strategy that factors in aggressive savings and time.
+                The FIRE movement (Financial Independence, Retire Early) isn&apos;t just a trend-it&apos;s a math problem. To get there, you need a solid <Link href="/investing/retirement-calculator" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">FIRE retirement calculator</Link> strategy that factors in aggressive savings and time.
               </p>
               <p>
-                The secret weapon for many is the <Link href="/investing/dividend-calculator" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">dividend reinvestment calculator DRIP</Link>, which turns small payouts into a snowball of wealth. When you combine that with a <Link href="/investing/roth-ira-calculator" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">roth ira calculator with monthly contributions</Link>, you&apos;re building a tax-free future. Also, don&apos;t forget the <Link href="/loans/student-loan-forgiveness" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">SAVE plan calculator student loans</Link> for optimizing your education debt while you invest.
+                The secret weapon for many is the <Link href="/investing/dividend-calculator" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">dividend reinvestment (DRIP) calculator</Link>, which turns small payouts into a compounding snowball. When you combine that with a <Link href="/investing/roth-ira-calculator" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">Roth IRA calculator</Link>, you&apos;re building a tax-free future. Also, don&apos;t forget to explore the <Link href="/loans/student-loan-forgiveness" className="font-bold text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">student loan forgiveness and SAVE plan calculator</Link> to optimize education debt.
               </p>
             </div>
           </article>
@@ -242,21 +242,29 @@ export default function HomePage() {
         <div className="prose prose-slate prose-lg max-w-none">
           <h2 className="text-4xl font-black text-slate-900 mb-8">Advanced Financial Suite for 2026</h2>
           <p>
-            Success in today&apos;s economy demands precision. Whether you are calculating a <Link href="/loans/refinance-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">refinance break-even</Link> point as rates drop, using our <Link href="/tax/income-tax-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">2026 take home pay calculator</Link> to adjust for new tax rules, or building a <Link href="/investing/retirement-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">FIRE calculator</Link> strategy, SmartTools is built for the current market.
+            Success in today&apos;s economy demands clarity and verified math. Whether you are calculating a <Link href="/loans/refinance-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">refinance break-even</Link> point as rates fluctuate, using our <Link href="/tax/income-tax-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">take-home pay calculator</Link> to adjust for new tax brackets, or planning long-term investments, SmartTools gives you reliable numbers.
           </p>
           <p>
-            Our tools simplify complex data into actionable insights. Explore detailed <Link href="/loans/mortgage-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">loan amortization schedules</Link>, project <Link href="/investing/compound-interest-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">stock returns</Link> with inflation adjustment, and optimize your wealth with our <Link href="/investing/dividend-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">dividend yield</Link> and <Link href="/investing/401k-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">401(k) contribution</Link> planners.
+            Our tools simplify complex financial algorithms into actionable insights. Explore detailed <Link href="/loans/mortgage-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">loan amortization schedules</Link>, project <Link href="/investing/compound-interest-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">stock returns</Link> with inflation adjustment, and optimize your wealth with our <Link href="/investing/dividend-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">dividend reinvestment</Link> and <Link href="/investing/401k-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">401(k) contribution</Link> planners.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-12">
             <div className="p-8 bg-blue-50 rounded-3xl">
-              <h4 className="font-black text-blue-900 mb-4">Institutional Precision</h4>
-              <p className="text-sm text-blue-800 leading-relaxed">Our algorithms are updated weekly to reflect current federal tax laws, market interest rates, and loan forgiveness policies.</p>
+              <h4 className="font-black text-blue-900 mb-4">Benchmarked Accuracy</h4>
+              <p className="text-sm text-blue-800 leading-relaxed">Our calculation logic is routinely audited and benchmarked against federal tax brackets, amortization models, and statutory interest rate conventions.</p>
             </div>
             <div className="p-8 bg-indigo-50 rounded-3xl">
-              <h4 className="font-black text-indigo-900 mb-4">Professional Accuracy, Total Transparency</h4>
-              <p className="text-sm text-indigo-800 leading-relaxed">We're committed to keeping high-level financial tools accessible. Our platform uses institutional-grade formulas to help you track your <strong>50/30/20 budget</strong>, estimate <strong>mortgage payments</strong>, and plan for the future with data you can trust.</p>
+              <h4 className="font-black text-indigo-900 mb-4">Transparent Mathematical Modeling</h4>
+              <p className="text-sm text-indigo-800 leading-relaxed">We believe in complete transparency. Our tools use standard banking formulas to estimate <strong>mortgage payments</strong>, assess <strong>50/30/20 budgets</strong>, and project interest without hidden assumptions.</p>
             </div>
           </div>
+        </div>
+
+        {/* Educational Disclaimer */}
+        <div className="p-6 bg-slate-100 rounded-2xl border border-slate-200 text-xs text-slate-500 leading-relaxed">
+          <p className="font-bold text-slate-700 mb-1">Editorial & Calculation Disclosure:</p>
+          <p>
+            SmartTools by E-Sahulat provides financial calculators and educational guides for personal evaluation and decision-support purposes only. Calculations are estimates derived from user inputs and standard financial formulas. They do not constitute formal lending, tax, investment, or legal advice. Actual terms, APRs, and tax liabilities depend on individual lender underwriting, credit scores, and applicable local regulations.
+          </p>
         </div>
       </section>
     </div>
