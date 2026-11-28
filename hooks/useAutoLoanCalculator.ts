@@ -17,7 +17,7 @@ const DEFAULT_INPUTS: AutoLoanInputs = {
 export function useAutoLoanCalculator() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const [inputs, setInputs] = useState<AutoLoanInputs>(DEFAULT_INPUTS);
   const [results, setResults] = useState<AutoLoanResults>(calculateAutoLoan(DEFAULT_INPUTS));

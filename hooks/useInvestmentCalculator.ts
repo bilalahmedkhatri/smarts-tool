@@ -15,7 +15,7 @@ const DEFAULT_INPUTS: InvestmentInputs = {
 export function useInvestmentCalculator() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const [inputs, setInputs] = useState<InvestmentInputs>(DEFAULT_INPUTS);
   const [results, setResults] = useState<InvestmentResults>(calculateInvestment(DEFAULT_INPUTS));

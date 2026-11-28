@@ -27,7 +27,7 @@ export function usePersonalLoanCalculator() {
     totalInterest: 0,
     totalPaid: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: PersonalLoanInputs) => {
     if (vals.loanAmount <= 0) {

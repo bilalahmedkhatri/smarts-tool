@@ -3,6 +3,7 @@ import AutoLoanPage from '@/sections/loans/AutoLoanPage';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import CalculatorSchema from '@/components/CalculatorSchema';
 import RelatedCalculators from '@/components/RelatedCalculators';
+import AutoLoanGuideCallout from '@/components/loans/AutoLoanGuideCallout';
 
 const faqs = [
   {
@@ -37,6 +38,7 @@ export default function Page() {
         url="/loans/auto-loan-calculator"
       />
       <AutoLoanPage />
+      <AutoLoanGuideCallout currentCategory="auto" />
       <CalculatorFaq faqs={faqs} />
       <RelatedCalculators currentPath="/loans/auto-loan-calculator" />
     </>

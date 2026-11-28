@@ -15,6 +15,7 @@ const NAV_LINKS = [
       { href: '/loans/va-loan-calculator', label: 'VA Loan' },
       { href: '/loans/usda-loan-calculator', label: 'USDA Loan' },
       { href: '/loans/home-equity-loan-calculator', label: 'Home Equity' },
+      { href: '/loans/home-improvement-loan-calculator', label: 'Home Improvement' },
       { href: '/loans/home-loan-approval-calculator', label: 'Loan Approval' },
       { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
       { href: '/loans/loan-comparison', label: 'Comparison' },
@@ -77,6 +78,7 @@ const ALL_CALCULATORS: SearchableCalculator[] = [
   { title: 'VA Home Loan Calculator', category: 'Mortgage & Loans', href: '/loans/va-loan-calculator' },
   { title: 'USDA Home Loan Calculator', category: 'Mortgage & Loans', href: '/loans/usda-loan-calculator' },
   { title: 'Home Equity Loan & LTV Calculator', category: 'Mortgage & Loans', href: '/loans/home-equity-loan-calculator' },
+  { title: 'Home Improvement & Renovation Loan Calculator', category: 'Mortgage & Loans', href: '/loans/home-improvement-loan-calculator' },
   { title: 'Home Loan Approval & Credit Score Calculator', category: 'Mortgage & Loans', href: '/loans/home-loan-approval-calculator' },
   { title: 'Auto Loan Calculator', category: 'Mortgage & Loans', href: '/loans/auto-loan-calculator' },
   { title: 'Loan Comparison Calculator', category: 'Mortgage & Loans', href: '/loans/loan-comparison' },
@@ -102,8 +104,8 @@ const ALL_CALCULATORS: SearchableCalculator[] = [
   { title: 'Dividend Reinvestment (DRIP) Calculator', category: 'Investing & Growth', href: '/investing/dividend-calculator' },
   { title: 'Roth IRA Growth Calculator', category: 'Investing & Growth', href: '/investing/roth-ira-calculator' },
   { title: 'Body Mass Index (BMI) Calculator', category: 'Health & Wellness', href: '/health-tools/bmi' },
-  { title: 'How to Calculate Mortgage Payments (Guide)', category: 'Financial Guides', href: '/en/blog/how-to-calculate-mortgage-payments' },
-  { title: '50/30/20 Budgeting Rule Strategy (Guide)', category: 'Financial Guides', href: '/en/blog/50-30-20-budgeting-rule-guide' },
+  { title: 'How to Calculate Mortgage Payments (Guide)', category: 'Financial Guides', href: '/en/blog/mortgage-calculator-estimate-your-monthly-home-payments' },
+  { title: 'How Much House Can I Afford? (Guide)', category: 'Financial Guides', href: '/en/blog/how-much-house-can-i-afford-free-mortgage-affordability-calculator' },
   { title: 'Financial Guides & Editorial Blog', category: 'Financial Guides', href: '/en/blog' },
 ];
 

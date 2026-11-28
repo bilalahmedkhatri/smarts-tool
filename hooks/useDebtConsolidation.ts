@@ -35,7 +35,7 @@ export function useDebtConsolidation() {
     oldTotalInterest: 0,
     newTotalInterest: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: DebtConsolidationInputs) => {
     // Current payoff calculation

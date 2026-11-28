@@ -97,7 +97,7 @@ export default function WriteForUsPage() {
             name: 'Can I include a backlink to my website or financial software?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes, relevant non-promotional educational citations to reputable resources are permitted. In addition, every accepted contributor receives an authoritative author bio with backlinks to their personal website and social profiles.',
+              text: 'Commercial links to your personal software, consultancy, or website are featured in your verified Author Bio section alongside your professional credentials. Within the article body, we allow only non-promotional educational citations to authoritative primary sources (IRS, Federal Reserve, CFPB, BLS).',
             },
           },
           {
@@ -105,7 +105,7 @@ export default function WriteForUsPage() {
             name: 'Do guest contributors receive a dedicated author profile page?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Every verified guest writer receives a dedicated profile page in our Editorial Directory with author bio, credentials, links, and audited financial tools.',
+              text: 'Yes. Every verified guest writer receives a dedicated profile page in our Editorial Contributor Directory with author bio, credentials, links, and audited financial tools.',
             },
           },
           {
@@ -142,7 +142,7 @@ export default function WriteForUsPage() {
         </p>
         <div className="flex flex-wrap justify-center gap-4 pt-2">
           <a
-            href="mailto:bilal.azeemlab@gmail.com?subject=Guest%20Post%20Pitch%20-%20SmartTools"
+            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20SmartTools"
             className="px-8 py-4 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-wider hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 active:scale-95 flex items-center gap-2"
           >
             <Send className="w-4 h-4" />
@@ -176,7 +176,7 @@ export default function WriteForUsPage() {
           </div>
           <h3 className="text-xl font-black text-slate-900">E-E-A-T Author Profile</h3>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            Get your own verified author profile page with credentials, social links, and your verified testing rig &amp; methodology featured in our <Link href="/contributors" className="text-blue-600 font-bold hover:underline">Editorial Directory</Link>.
+            Get your own verified author profile page with credentials, social links, and your verified financial modeling methodology &amp; calculation framework featured in our <Link href="/contributors" className="text-blue-600 font-bold hover:underline">Editorial Contributor Directory</Link>.
           </p>
         </div>
 
@@ -252,7 +252,7 @@ export default function WriteForUsPage() {
               Student Loans, Education Debt &amp; Forgiveness
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Deep dives comparing federal repayment plans against the SAVE plan, estimating <Link href="/loans/student-loan-forgiveness" className="text-amber-600 underline font-semibold">public student loan forgiveness</Link>, evaluating private <Link href="/loans/student-loan-refinance" className="text-amber-600 underline font-semibold">student loan refinance interest savings</Link>, and standard <Link href="/loans/student-loan-calculator" className="text-amber-600 underline font-semibold">student loan payoff schedules</Link>.
+              Deep dives comparing statutory federal repayment frameworks (such as Income-Based Repayment [IBR] and Standard 10-Year Amortization), evaluating 2026 tax implications on forgiven balances following the ARPA sunset, estimating <Link href="/loans/student-loan-forgiveness" className="text-amber-600 underline font-semibold">public student loan forgiveness</Link>, evaluating private <Link href="/loans/student-loan-refinance" className="text-amber-600 underline font-semibold">student loan refinance interest savings</Link>, and standard <Link href="/loans/student-loan-calculator" className="text-amber-600 underline font-semibold">student loan payoff schedules</Link>.
             </p>
           </div>
 
@@ -262,7 +262,7 @@ export default function WriteForUsPage() {
               Auto Financing, Credit Tiers &amp; Loan Comparison
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Comparative guides on vehicle depreciation, evaluating trade-ins with our <Link href="/loans/auto-loan-calculator" className="text-sky-600 underline font-semibold">auto loan calculator</Link>, navigating subprime rates using the <Link href="/loans/611-credit-score-auto-loan-calculator" className="text-sky-600 underline font-semibold">611 credit score auto loan guide</Link>, and multi-term <Link href="/loans/loan-comparison" className="text-sky-600 underline font-semibold">side-by-side loan comparison</Link>.
+              Comparative guides on vehicle depreciation, evaluating trade-ins with our <Link href="/loans/auto-loan-calculator" className="text-sky-600 underline font-semibold">auto loan calculator</Link>, navigating subprime rates using the <Link href="/loans/611-credit-score-auto-loan-calculator" className="text-sky-600 underline font-semibold">611 credit score auto loan calculator</Link>, and multi-term <Link href="/loans/loan-comparison" className="text-sky-600 underline font-semibold">side-by-side loan comparison</Link>.
             </p>
           </div>
         </div>
@@ -292,11 +292,11 @@ export default function WriteForUsPage() {
             <ul className="space-y-3 text-xs sm:text-sm text-emerald-950 font-medium leading-relaxed">
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full mt-2 shrink-0" />
-                <span><strong>Comprehensive Depth:</strong> 500 to 1,500 words with thorough analysis, clear mathematical formulas, and step-by-step guidance.</span>
+                <span><strong>Comprehensive Depth:</strong> 600 to 1,500 words with thorough analysis, clear mathematical formulas, and step-by-step guidance.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full mt-2 shrink-0" />
-                <span><strong>Original Math &amp; Scenarios:</strong> Worked numeric examples showing realistic numbers (e.g. $450k mortgage, 6.8% rate, 20-year timeline).</span>
+                <span><strong>Original Math &amp; Scenarios:</strong> Worked numeric examples showing realistic numbers (e.g., $450k mortgage, 6.8% rate, 20-year timeline).</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full mt-2 shrink-0" />
@@ -430,7 +430,7 @@ export default function WriteForUsPage() {
               Can I include a backlink to my website or financial software?
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Yes. Relevant, non-promotional educational citations to reputable resources are permitted within the body. In addition, you receive a full Author Bio section with links to your professional website and social profiles.
+              Commercial links to your personal software, consultancy, or website are featured in your verified Author Bio section alongside your professional credentials. Within the article body, we allow only non-promotional educational citations to authoritative primary sources (e.g., IRS.gov, Federal Reserve, CFPB, BLS) or open financial datasets.
             </p>
           </div>
 
@@ -439,7 +439,7 @@ export default function WriteForUsPage() {
               Will I get a permanent author profile in your directory?
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Yes. Every verified contributor gets a dedicated profile page in our <Link href="/contributors" className="text-blue-600 font-bold hover:underline">Editorial Creators Directory</Link> showcasing your biography, credentials, published guides, and audited tools.
+              Yes. Every verified contributor gets a dedicated profile page in our <Link href="/contributors" className="text-blue-600 font-bold hover:underline">Editorial Contributor Directory</Link> showcasing your biography, credentials, published guides, and audited tools.
             </p>
           </div>
 
@@ -468,11 +468,11 @@ export default function WriteForUsPage() {
           </p>
         </div>
         <div className="inline-block p-4 bg-slate-50 border border-slate-200 rounded-2xl font-mono text-sm sm:text-base font-bold text-blue-600 select-all">
-          bilal.azeemlab@gmail.com
+          editorial@e-sahulat.com
         </div>
         <div>
           <a
-            href="mailto:bilal.azeemlab@gmail.com?subject=Guest%20Contribution%20Pitch"
+            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20SmartTools"
             className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-blue-200/50 active:scale-95"
           >
             <Send className="w-4 h-4" />

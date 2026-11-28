@@ -29,7 +29,7 @@ export function useCreditUtilizationCalculator() {
     target30: 0,
     target10: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: CreditUtilizationInputs) => {
     if (vals.totalLimit <= 0) {

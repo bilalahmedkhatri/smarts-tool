@@ -41,7 +41,7 @@ export function useFour01kCalculator() {
     totalEmployerContributions: 0,
     totalGrowth: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: Four01kInputs) => {
     let balance = vals.currentBalance;

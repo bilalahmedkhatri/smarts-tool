@@ -5,6 +5,7 @@ import FaqSchema from '@/components/FaqSchema';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import CalculatorFaq from '@/components/CalculatorFaq';
 import RelatedCalculators from '@/components/RelatedCalculators';
+import AutoLoanGuideCallout from '@/components/loans/AutoLoanGuideCallout';
 
 const faqs = [
   {
@@ -64,6 +65,7 @@ export default function Page() {
         ]}
       />
       <HomeLoanApprovalPage />
+      <AutoLoanGuideCallout currentCategory="home" />
       <CalculatorFaq faqs={faqs} />
       <RelatedCalculators currentPath="/loans/home-loan-approval-calculator" />
     </>

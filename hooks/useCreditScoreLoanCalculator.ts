@@ -31,7 +31,7 @@ export function useCreditScoreLoanCalculator() {
     approvalOdds: '',
     oddsColor: '',
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: CreditScoreLoanInputs) => {
     let estimatedAPR = 0;

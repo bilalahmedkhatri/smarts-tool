@@ -35,7 +35,7 @@ export function useDividendCalculator() {
     totalDividends: 0,
     finalAnnualDividend: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: DividendInputs) => {
     let balance = vals.initialInvestment;

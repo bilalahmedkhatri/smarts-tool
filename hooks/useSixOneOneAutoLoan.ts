@@ -35,7 +35,7 @@ export function useSixOneOneAutoLoan() {
     totalInterest: 0,
     totalCost: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: SixOneOneAutoLoanInputs) => {
     // Subprime tiered APRs for ~611 score in early 2026

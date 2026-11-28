@@ -20,7 +20,7 @@ const DEFAULT_INPUTS: CompoundInterestInputs = {
 export function useCompoundInterestCalculator() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
   const [inputs, setInputs] = useState<CompoundInterestInputs>(DEFAULT_INPUTS);
   const [results, setResults] = useState<CompoundInterestResults>(
     calculateCompoundInterest(DEFAULT_INPUTS)

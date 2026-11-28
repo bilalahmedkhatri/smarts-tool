@@ -35,7 +35,7 @@ export function useCapitalGainsCalculator() {
     taxRateApplied: 0,
     taxType: '',
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: CapitalGainsInputs) => {
     const totalGain = vals.salePrice - vals.purchasePrice;

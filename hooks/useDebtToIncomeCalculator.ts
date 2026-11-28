@@ -45,7 +45,7 @@ export function useDebtToIncomeCalculator() {
     maxDebt43: 0,
     remainingBorrowingPower: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: DTIInputs) => {
     const totalCurrentDebt = vals.rentMortgage + vals.autoLoans + vals.creditCards + vals.studentLoans + vals.otherDebt;

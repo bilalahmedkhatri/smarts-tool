@@ -33,7 +33,7 @@ export function useRothIraCalculator() {
     totalGrowth: 0,
     years: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: RothIraInputs) => {
     const years = Math.max(0, vals.retirementAge - vals.currentAge);

@@ -65,7 +65,7 @@ export const CONTRIBUTORS: Contributor[] = [
     socials: {
       twitter: 'https://x.com',
       github: 'https://github.com',
-      emailDesk: 'mailto:bilal.azeemlab@gmail.com?subject=Inquiry%20for%20Ania%20Dmitri',
+      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Ania%20Dmitri',
     },
     stats: {
       publishedGuides: 4,
@@ -136,7 +136,7 @@ export const CONTRIBUTORS: Contributor[] = [
     socials: {
       twitter: 'https://x.com/bilalahmed_dev',
       github: 'https://github.com/bilalahmedkhati',
-      emailDesk: 'mailto:bilal.azeemlab@gmail.com',
+      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Bilal%20Ahmed',
     },
     stats: {
       publishedGuides: 12,
@@ -203,6 +203,14 @@ export const CONTRIBUTORS: Contributor[] = [
     },
     works: [
       {
+        title: 'How to Get Pre-Approved for a Home Loan: 2026 Process & Underwriting Timeline',
+        href: '/en/blog/how-to-get-pre-approved-for-a-home-loan',
+        category: 'Home Financing',
+        publishDate: '2026-02-15',
+        excerpt: 'Complete guide to getting pre-approved for a home loan, credit score tiers, DTI rules, and what happens when an underwriter issues conditional loan approval.',
+        badge: 'Staff Guide',
+      },
+      {
         title: 'Debt-to-Income Ratio Thresholds for Home Financing',
         href: '/loans/debt-to-income-calculator',
         category: 'Home Financing',
@@ -246,7 +254,7 @@ export const CONTRIBUTORS: Contributor[] = [
     ],
     socials: {
       twitter: 'https://x.com',
-      emailDesk: 'mailto:bilal.azeemlab@gmail.com?subject=Inquiry%20for%20Alexander%20John',
+      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Alexander%20John',
     },
     stats: {
       publishedGuides: 3,
@@ -256,6 +264,22 @@ export const CONTRIBUTORS: Contributor[] = [
       tenure: '5 Months',
     },
     works: [
+      {
+        title: 'Can I Get a Car Loan After Bankruptcy or With a 500 Credit Score? (2026 Rules)',
+        href: '/en/blog/can-i-get-a-car-loan-after-bankruptcy',
+        category: 'Auto Loans',
+        publishDate: '2026-02-18',
+        excerpt: 'Learn how to get a car loan after Chapter 7 or 13 bankruptcy, qualifying with a 500 credit score, pre-approvals without credit score harm, and repo rules.',
+        badge: 'Featured Guide',
+      },
+      {
+        title: 'Can I Trade in a Car With a Loan? Refinancing, Negative Equity & Removing Cosigners',
+        href: '/en/blog/can-i-trade-in-a-car-with-a-loan',
+        category: 'Auto Loans',
+        publishDate: '2026-02-20',
+        excerpt: 'Discover how to trade in a car with an existing auto loan, handle negative equity, get a cosigner off the loan, and avoid 96-month financing traps.',
+        badge: 'Contributor Guide',
+      },
       {
         title: 'Navigating Subprime Auto Financing in 2026',
         href: '/loans/611-credit-score-auto-loan-calculator',
@@ -301,7 +325,7 @@ export const CONTRIBUTORS: Contributor[] = [
     socials: {
       twitter: 'https://x.com',
       linkedin: 'https://linkedin.com',
-      emailDesk: 'mailto:bilal.azeemlab@gmail.com?subject=Inquiry%20for%20Elena%20Rostova',
+      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Elena%20Rostova',
     },
     stats: {
       publishedGuides: 5,
@@ -355,7 +379,7 @@ export const CONTRIBUTORS: Contributor[] = [
     ],
     socials: {
       twitter: 'https://x.com',
-      emailDesk: 'mailto:bilal.azeemlab@gmail.com?subject=Inquiry%20for%20David%20Chen',
+      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20David%20Chen',
     },
     stats: {
       publishedGuides: 6,

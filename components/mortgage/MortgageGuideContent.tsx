@@ -225,7 +225,7 @@ export default function MortgageGuideContent() {
           </p>
         </div>
         <Link
-          href="/en/blog/how-to-calculate-mortgage-payments"
+          href="/en/blog/mortgage-calculator-estimate-your-monthly-home-payments"
           className="shrink-0 px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-blue-200 flex items-center gap-2"
         >
           Read Guide <ArrowRight className="w-4 h-4" />
@@ -253,11 +253,24 @@ export default function MortgageGuideContent() {
             <span className="w-8 h-8 rounded-xl bg-blue-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
               01
             </span>
-            <div>
-              <h3 className="font-bold text-slate-900 text-base mb-1">Reach the 20% Down Payment Threshold</h3>
+            <div className="space-y-2">
+              <h3 className="font-bold text-slate-900 text-base">
+                Reach the 20% Down Payment Threshold &amp; Understand Statutory PMI Removal
+              </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Putting 20% down eliminates Private Mortgage Insurance (PMI) on conventional loans. PMI typically costs between 0.5% and 1.5% of the loan amount annually ($120 to $350 monthly on an average home), which is completely removed once your loan-to-value (LTV) reaches 80%.
+                Putting 20% down eliminates Private Mortgage Insurance (PMI) on conventional loans. PMI typically costs between 0.5% and 1.5% of the loan amount annually ($120 to $350 monthly on an average home). Under the <strong>Homeowners Protection Act of 1998 (12 U.S.C. &sect; 4901 et seq.)</strong>, conventional borrowers gain two statutory protections:
               </p>
+              <ul className="text-xs text-slate-600 list-disc pl-5 space-y-1">
+                <li>
+                  <strong>Borrower-Initiated Cancellation (80% LTV):</strong> You can submit a written cancellation request once your loan balance reaches 80% of the original value (through scheduled payments or extra principal curtailment). Approval requires a good payment history (no 30-day late payments in 12 months, no 60-day lates in 24 months), certification of no junior liens (such as a second mortgage or HELOC), and servicer-ordered appraisal proof that the home has not declined below original value.
+                </li>
+                <li>
+                  <strong>Automatic Termination (78% LTV):</strong> The loan servicer must automatically terminate PMI when the loan balance is scheduled to reach 78% of the original value based on the initial amortization schedule, provided the account is current.
+                </li>
+                <li>
+                  <strong>Important Notice for FHA Borrowers:</strong> Unlike conventional PMI, FHA Mortgage Insurance Premiums (MIP) under HUD Handbook 4000.1 do <em>not</em> cancel at 80% or 78% LTV. For FHA loans originated with under 10% down, annual MIP remains in effect for the entire life of the mortgage.
+                </li>
+              </ul>
             </div>
           </div>
 
@@ -277,11 +290,26 @@ export default function MortgageGuideContent() {
             <span className="w-8 h-8 rounded-xl bg-blue-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
               03
             </span>
-            <div>
-              <h3 className="font-bold text-slate-900 text-base mb-1">Purchase Mortgage Discount Points</h3>
+            <div className="space-y-2">
+              <h3 className="font-bold text-slate-900 text-base">
+                Purchase Mortgage Discount Points &amp; Apply TRID Comparison Standards
+              </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                If you plan to live in the home for more than 5 to 7 years, purchasing discount points at closing can be highly cost-effective. One point costs 1% of the loan value and typically lowers your permanent interest rate by 0.25%. Check our <Link href="/loans/refinance-calculator" className="text-blue-600 font-bold underline">refinance break-even calculator</Link> to calculate your payoff timeline.
+                If you plan to live in the home for more than 5 to 7 years, purchasing discount points at closing can be highly cost-effective. One point costs 1% of the loan value and typically lowers your permanent interest rate by 0.25%.
               </p>
+              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 space-y-1.5">
+                <p className="font-semibold text-slate-800">
+                  CFPB TRID / Regulation Z (12 CFR &sect; 1026.37) Comparison Framework:
+                </p>
+                <p>
+                  Never evaluate competing loan offers by nominal interest rate alone, as lenders who charge steep discount points or origination fees will appear falsely cheaper on monthly payment. Always compare <strong>Page 3 of the CFPB Loan Estimate</strong>:
+                </p>
+                <ul className="list-disc pl-5 space-y-0.5">
+                  <li><strong>Annual Percentage Rate (APR):</strong> Measures the total annual cost of credit, incorporating points and upfront financing fees.</li>
+                  <li><strong>Total Interest Percentage (TIP):</strong> Shows total interest paid over the full loan term as a percentage of the amount borrowed.</li>
+                  <li><strong>In 5 Years Total Cost:</strong> Compares total principal, interest, fees, and mortgage insurance paid over the first 60 months against total equity built, identifying true point break-even over your expected ownership timeline.</li>
+                </ul>
+              </div>
             </div>
           </div>
 
@@ -324,7 +352,10 @@ export default function MortgageGuideContent() {
           <strong>Closing Costs Excluded:</strong> This calculator models ongoing recurring monthly housing costs (PITI). It does not include one-time closing costs such as lender origination fees (0.5%&ndash;1.5%), title and settlement charges, home appraisal ($400&ndash;$700), or state transfer taxes, which are paid out-of-pocket at closing.
         </p>
         <p>
-          <strong>Conforming Loan Limits:</strong> For 2026, baseline conforming loan limits established by the Federal Housing Finance Agency (FHFA) apply to conventional financing. Loans exceeding county limits require jumbo loan underwriting with potentially different reserve and down payment requirements.
+          <strong>Statutory Mortgage Insurance Disclosures:</strong> Private Mortgage Insurance (PMI) cancellation thresholds (80% borrower-requested and 78% automatic termination) are governed by the federal Homeowners Protection Act of 1998 (12 U.S.C. &sect; 4901 et seq.) and apply solely to conventional conforming mortgages. Federal Housing Administration (FHA) loans operate under HUD Handbook 4000.1 rules, where Mortgage Insurance Premiums (MIP) do not cancel at 80% LTV and remain for the life of the loan when initial down payment is under 10%.
+        </p>
+        <p>
+          <strong>TRID / Regulation Z Comparison Standards:</strong> Calculations performed here model nominal principal and interest amortization. Formal lending comparisons must incorporate the Truth in Lending Act / Regulation Z (12 CFR &sect; 1026.37) standardized disclosures on Page 3 of the CFPB Loan Estimate, specifically the Annual Percentage Rate (APR) and Total Interest Percentage (TIP).
         </p>
       </section>
     </div>

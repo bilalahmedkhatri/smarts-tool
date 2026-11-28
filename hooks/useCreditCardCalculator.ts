@@ -13,7 +13,7 @@ const DEFAULT_INPUTS: CreditCardInputs = {
 export function useCreditCardCalculator() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const [inputs, setInputs] = useState<CreditCardInputs>(DEFAULT_INPUTS);
   const [results, setResults] = useState<CreditCardResults>(calculateCreditCardPayoff(DEFAULT_INPUTS));

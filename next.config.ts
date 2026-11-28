@@ -43,6 +43,11 @@ const nextConfig: NextConfig = {
     return [
       // Preserve legacy blog links and query parameters at the English canonical base.
       { source: '/blog/:path*', destination: '/en/blog/:path*', permanent: true },
+      {
+        source: '/en/blog/how-to-calculate-mortgage-payments',
+        destination: '/en/blog/mortgage-calculator-estimate-your-monthly-home-payments',
+        permanent: true,
+      },
       // Legacy calculator URLs (Next.js uses permanent 308 redirects).
       { source: '/mortgage-calculator', destination: '/loans/mortgage-calculator', permanent: true },
       { source: '/refinance-calculator', destination: '/loans/refinance-calculator', permanent: true },

@@ -137,6 +137,26 @@ export const CALCULATOR_CLUSTERS: Record<string, RelatedLink[]> = {
       category: 'Loan Approval',
     },
   ],
+  '/loans/home-improvement-loan-calculator': [
+    {
+      title: 'Home Equity Loan Calculator',
+      href: '/loans/home-equity-loan-calculator',
+      description: 'Check your CLTV borrowing limit and fixed-rate monthly home equity payment.',
+      category: 'Home Equity',
+    },
+    {
+      title: 'Personal Loan Calculator',
+      href: '/loans/personal-loan-calculator',
+      description: 'Model an unsecured personal loan for smaller remodeling or repair budgets.',
+      category: 'Personal Loans',
+    },
+    {
+      title: 'FHA Home Loan Calculator',
+      href: '/loans/fha-loan-calculator',
+      description: 'Calculate FHA payments including 1.75% UFMIP and 0.55% annual MIP.',
+      category: 'Government Loans',
+    },
+  ],
   '/loans/refinance-calculator': [
     {
       title: 'Mortgage Calculator',

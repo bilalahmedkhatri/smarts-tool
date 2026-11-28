@@ -9,6 +9,7 @@ export const canonicalRoutes = [
   { path: '/loans/va-loan-calculator', title: 'VA Home Loan Calculator', priority: 0.9 },
   { path: '/loans/usda-loan-calculator', title: 'USDA Home Loan Calculator', priority: 0.85 },
   { path: '/loans/home-equity-loan-calculator', title: 'Home Equity Loan & LTV Calculator', priority: 0.85 },
+  { path: '/loans/home-improvement-loan-calculator', title: 'Home Improvement & Renovation Loan Calculator', priority: 0.85 },
   { path: '/loans/home-loan-approval-calculator', title: 'Home Loan Approval & Credit Score Calculator', priority: 0.85 },
   { path: '/loans/auto-loan-calculator', title: 'Auto Loan Calculator', priority: 0.9 },
   { path: '/loans/personal-loan-calculator', title: 'Personal Loan Calculator', priority: 0.8 },

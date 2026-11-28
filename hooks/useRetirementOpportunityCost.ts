@@ -21,7 +21,7 @@ const DEFAULT_INPUTS: RetirementOpportunityCostInputs = {
 export function useRetirementOpportunityCost() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
   const [inputs, setInputs] = useState<RetirementOpportunityCostInputs>(DEFAULT_INPUTS);
   const [results, setResults] = useState<RetirementOpportunityCostResults>(
     calculateRetirementOpportunityCost(DEFAULT_INPUTS)

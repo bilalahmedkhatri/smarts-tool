@@ -17,7 +17,7 @@ const DEFAULT_INPUTS: BMIInputs = {
 export function useBMICalculator(defaultUnit?: UnitSystem) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const initialUnit = (searchParams.get('u') as UnitSystem) || defaultUnit || DEFAULT_INPUTS.unitSystem;
 

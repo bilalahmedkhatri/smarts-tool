@@ -17,8 +17,8 @@ const faqs = [
     answer: 'Property taxes are billed annually by your local municipality but are typically divided into 12 equal installments and added to your monthly mortgage payment via an escrow account. Depending on your state and county, property taxes can add between $200 and $1,000+ to your monthly housing expense.',
   },
   {
-    question: 'What is Private Mortgage Insurance (PMI) and how can I avoid it?',
-    answer: 'Private Mortgage Insurance (PMI) is required by conventional lenders when your down payment is less than 20% of the home purchase price. It protects the lender in case of default and usually costs between 0.5% and 1.5% of the loan amount annually. You can avoid PMI by putting 20% down or by requesting cancellation once your equity reaches 20%.',
+    question: 'What is Private Mortgage Insurance (PMI) and how does it cancel?',
+    answer: 'Private Mortgage Insurance (PMI) is required on conventional loans when putting down less than 20%. Under the federal Homeowners Protection Act of 1998 (HPA), you can request PMI cancellation once your loan balance reaches 80% LTV, provided you have a good payment history, no junior liens, and appraisal proof the property has not declined. Lenders must automatically terminate PMI at 78% LTV. Note that FHA loans have Mortgage Insurance Premiums (MIP) that do NOT cancel at 80% and typically remain for the life of the loan if putting down less than 10%.',
   },
   {
     question: 'Is it better to choose a 15-year or 30-year fixed mortgage?',

@@ -41,7 +41,7 @@ export function useBalanceTransferCalculator() {
     currentMonths: 0,
     newMonths: 0,
   });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const calculate = useCallback((vals: BalanceTransferInputs) => {
     // Current Card Calculation

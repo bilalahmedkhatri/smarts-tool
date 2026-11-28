@@ -13,6 +13,7 @@ const FOOTER_SECTIONS = [
       { href: '/loans/va-loan-calculator', label: 'VA Loan' },
       { href: '/loans/usda-loan-calculator', label: 'USDA Loan' },
       { href: '/loans/home-equity-loan-calculator', label: 'Home Equity' },
+      { href: '/loans/home-improvement-loan-calculator', label: 'Home Improvement' },
       { href: '/loans/home-loan-approval-calculator', label: 'Loan Approval' },
       { href: '/loans/auto-loan-calculator', label: 'Auto Loan' },
       { href: '/loans/personal-loan-calculator', label: 'Personal Loan' },
@@ -40,7 +41,7 @@ const FOOTER_SECTIONS = [
       { href: '/investing/retirement-calculator', label: 'Retirement' },
       { href: '/investing/401k-calculator', label: '401(k)' },
       { href: '/investing/retirement-opportunity-cost-calculator', label: 'Opp Cost' },
-      { href: '/investing/compound-interest-calculator', label: 'Interest' },
+      { href: '/investing/compound-interest-calculator', label: 'Compound Interest' },
       { href: '/health-tools/bmi', label: 'BMI Calculator' },
     ]
   },

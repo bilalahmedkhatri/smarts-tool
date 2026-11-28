@@ -16,7 +16,7 @@ const DEFAULT_INPUTS: RetirementInputs = {
 export function useRetirementCalculator() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   const [inputs, setInputs] = useState<RetirementInputs>(DEFAULT_INPUTS);
   const [results, setResults] = useState<RetirementResults>(calculateRetirement(DEFAULT_INPUTS));
