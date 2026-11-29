@@ -33,13 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!contributor) {
     return {
-      title: 'Contributor Not Found | SmartTools',
+      title: 'Contributor Not Found',
       description: 'The requested contributor profile does not exist.',
       robots: { index: false, follow: false },
     };
   }
 
-  const title = `${contributor.name} – ${contributor.badge} | SmartTools Editorial`;
+  const title = `${contributor.name} – ${contributor.badge} (Editorial)`;
   const description = `${contributor.name} (${contributor.role}). ${contributor.bio.slice(0, 155)}...`;
 
   return {

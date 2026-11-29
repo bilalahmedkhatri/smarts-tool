@@ -5,10 +5,10 @@ import { listPosts, normalizePage } from '@/lib/blog/queries';
 import { blogConfig, blogPath } from '@/lib/blog/config';
 import { postView } from '@/lib/blog/adapter';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Financial Blog & Guides – SmartTools',
+  title: 'Financial Blog & Guides',
   description: 'Expert advice, financial guides, and tips on mortgages, personal loans, credit cards, investing, and more.',
   alternates: { canonical: blogConfig.routeBase },
   keywords: ['financial blog', 'money tips', 'personal finance guides', 'investment advice', 'loan tips'],

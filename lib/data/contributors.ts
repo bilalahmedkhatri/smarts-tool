@@ -135,7 +135,7 @@ export const CONTRIBUTORS: Contributor[] = [
     ],
     socials: {
       twitter: 'https://x.com/bilalahmed_dev',
-      github: 'https://github.com/bilalahmedkhati',
+      github: 'https://github.com/bilalahmedkhatri',
       emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Bilal%20Ahmed',
     },
     stats: {

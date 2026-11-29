@@ -14,6 +14,9 @@ const GONE_EXACT = new Set([
   '/pricing',
 ]);
 
+const PUBLISHED_SLUG_TTL_MS = 60_000;
+const publishedSlugCache = new Map<string, number>();
+
 // Root/blog loading boundaries can commit a streamed 200 before notFound().
 // Check publication before rendering so direct requests get an actual 404/503,
 // and return 410 Gone for retired legacy e-commerce/policy URLs.
@@ -45,6 +48,15 @@ export async function middleware(request: NextRequest) {
       308,
     );
   }
+
+  const now = Date.now();
+  const cachedUntil = publishedSlugCache.get(slug);
+  if (cachedUntil && cachedUntil > now) {
+    const response = NextResponse.next();
+    response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+    return response;
+  }
+
   try {
     const found = await readQuery(async sql => await sql`
       SELECT id FROM public.blog_posts
@@ -52,8 +64,9 @@ export async function middleware(request: NextRequest) {
         AND status = 'published' LIMIT 1
     `);
     if (!found.length) return missing(request);
+    publishedSlugCache.set(slug, now + PUBLISHED_SLUG_TTL_MS);
     const response = NextResponse.next();
-    response.headers.set('Cache-Control', 'private, no-store');
+    response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
     return response;
   } catch (error) {
     if (!(error instanceof BlogUnavailableError)) throw error;

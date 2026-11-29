@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import { connection } from 'next/server';
 import { blogConfig } from './config';
 import { readQuery } from './database';
@@ -24,53 +25,65 @@ export function normalizePage(value: unknown): number {
   return Number.isSafeInteger(number) ? Math.min(blogConfig.maxPage, Math.max(1, number)) : 1;
 }
 
-export async function listPosts(locale: string, requestedPage = 1, pageSize = blogConfig.pageSize, category?: string) {
-  const page = normalizePage(requestedPage);
-  if (!blogConfig.locales.includes(locale)) return { posts: [] as PostRow[], hasNext: false, page };
-  await connection();
-  const size = Number.isSafeInteger(pageSize) ? Math.min(blogConfig.maxPageSize, Math.max(1, pageSize)) : blogConfig.pageSize;
-  const filter = typeof category === 'string' ? category.slice(0, 160) : null;
-  const rows = await readQuery(async sql => await sql.unsafe(
-    `SELECT ${projection} ${joins}
-     WHERE p.status = 'published' AND p.locale = $1
-     AND ($2::text IS NULL OR c.slug = $2)
-     ORDER BY p.published_at DESC, p.id DESC LIMIT $3 OFFSET $4`,
-    [locale, filter, size + 1, (page - 1) * size],
-  )) as unknown as PostRow[];
-  return { posts: rows.slice(0, size), hasNext: rows.length > size && page < blogConfig.maxPage, page };
-}
+export const listPosts = unstable_cache(
+  async (locale: string, requestedPage = 1, pageSize = blogConfig.pageSize, category?: string) => {
+    const page = normalizePage(requestedPage);
+    if (!blogConfig.locales.includes(locale)) return { posts: [] as PostRow[], hasNext: false, page };
+    const size = Number.isSafeInteger(pageSize) ? Math.min(blogConfig.maxPageSize, Math.max(1, pageSize)) : blogConfig.pageSize;
+    const filter = typeof category === 'string' ? category.slice(0, 160) : null;
+    const rows = await readQuery(async sql => await sql.unsafe(
+      `SELECT ${projection} ${joins}
+       WHERE p.status = 'published' AND p.locale = $1
+       AND ($2::text IS NULL OR c.slug = $2)
+       ORDER BY p.published_at DESC, p.id DESC LIMIT $3 OFFSET $4`,
+      [locale, filter, size + 1, (page - 1) * size],
+    )) as unknown as PostRow[];
+    return { posts: rows.slice(0, size), hasNext: rows.length > size && page < blogConfig.maxPage, page };
+  },
+  ['blog-list-posts'],
+  { revalidate: 300 },
+);
 
-// Only request-local deduplication: admin changes appear on the next request.
+const fetchPostCached = unstable_cache(
+  async (locale: string, slug: string) => {
+    return readQuery(async sql => {
+      const rows = await sql.unsafe(`SELECT ${projection}, p.content_json ${joins}
+        WHERE p.status = 'published' AND p.locale = $1 AND p.slug = $2 LIMIT 1`, [locale, slug]) as unknown as PostRow[];
+      const post = rows[0];
+      if (!post) return null;
+      const document = validateDocument(post.content_json, post.content_schema_version);
+      const ids = assetIds(document);
+      const urls = assetUrls(document);
+      const assets = ids.length || urls.length ? await sql<Asset[]>`
+        SELECT id, public_url, media_type, original_filename, alt_text, caption, width, height
+        FROM public.blog_assets WHERE id = ANY(${sql.array(ids, 23)}::integer[])
+          OR public_url = ANY(${sql.array(urls, 25)}::text[])
+      ` : [];
+      return { post, document, assets: [...assets] as Asset[] };
+    });
+  },
+  ['blog-get-post'],
+  { revalidate: 300 },
+);
+
 export const getPost = cache(async (locale: string, slug: string) => {
   if (!blogConfig.locales.includes(locale) || !slug || slug.length > 200) return null;
-  await connection();
-  return readQuery(async sql => {
-    const rows = await sql.unsafe(`SELECT ${projection}, p.content_json ${joins}
-      WHERE p.status = 'published' AND p.locale = $1 AND p.slug = $2 LIMIT 1`, [locale, slug]) as unknown as PostRow[];
-    const post = rows[0];
-    if (!post) return null;
-    const document = validateDocument(post.content_json, post.content_schema_version);
-    const ids = assetIds(document);
-    const urls = assetUrls(document);
-    const assets = ids.length || urls.length ? await sql<Asset[]>`
-      SELECT id, public_url, media_type, original_filename, alt_text, caption, width, height
-      FROM public.blog_assets WHERE id = ANY(${sql.array(ids, 23)}::integer[])
-        OR public_url = ANY(${sql.array(urls, 25)}::text[])
-    ` : [];
-    return { post, document, assets: [...assets] as Asset[] };
-  });
+  return fetchPostCached(locale, slug);
 });
 
-export async function recentPosts(locale: string, excludeId: number) {
-  if (!blogConfig.locales.includes(locale)) return [] as PostRow[];
-  await connection();
-  return readQuery(async sql => await sql.unsafe(
-    `SELECT ${projection} ${joins}
-     WHERE p.status = 'published' AND p.locale = $1 AND p.id <> $2
-     ORDER BY GREATEST(p.published_at, p.updated_at) DESC, p.id DESC LIMIT 3`,
-    [locale, excludeId],
-  )) as unknown as Promise<PostRow[]>;
-}
+export const recentPosts = unstable_cache(
+  async (locale: string, excludeId: number) => {
+    if (!blogConfig.locales.includes(locale)) return [] as PostRow[];
+    return readQuery(async sql => await sql.unsafe(
+      `SELECT ${projection} ${joins}
+       WHERE p.status = 'published' AND p.locale = $1 AND p.id <> $2
+       ORDER BY GREATEST(p.published_at, p.updated_at) DESC, p.id DESC LIMIT 3`,
+      [locale, excludeId],
+    )) as unknown as Promise<PostRow[]>;
+  },
+  ['blog-recent-posts'],
+  { revalidate: 300 },
+);
 
 export async function publishedIndex() {
   await connection();

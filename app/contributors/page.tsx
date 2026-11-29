@@ -4,7 +4,7 @@ import { getAllContributors } from '@/lib/data/contributors';
 import { ShieldCheck, Award, ArrowRight, Sparkles, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Editorial Creators & Contributors | SmartTools Financial Review Board',
+  title: 'Editorial Creators & Contributors – Financial Review Board',
   description: 'Meet the financial analysts, software architects, and verified guest contributors behind SmartTools calculation engines, tax models, and mortgage guides.',
   keywords: [
     'SmartTools editorial board',

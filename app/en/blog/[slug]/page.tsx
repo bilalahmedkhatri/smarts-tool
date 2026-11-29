@@ -11,7 +11,7 @@ import { BlogContent } from '@/lib/blog/renderer';
 import { postView } from '@/lib/blog/adapter';
 import { postSeo, serializeJsonLd } from '@/lib/blog/seo';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

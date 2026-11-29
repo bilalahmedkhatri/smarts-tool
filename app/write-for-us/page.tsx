@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Write for Us – Finance Guest Post & Contributor Guidelines 2026 | SmartTools',
+  title: 'Write for Us – Finance Guest Post & Contributor Guidelines 2026',
   description: 'Contribute high-quality financial analysis, mortgage breakdowns, tax guides, loan comparison research, and investment strategies to SmartTools. Review our E-E-A-T editorial standards and submission process.',
   keywords: [
     'write for us finance',
