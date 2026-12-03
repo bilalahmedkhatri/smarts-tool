@@ -1,7 +1,7 @@
 import 'server-only';
 import postgres from 'postgres';
 
-const globalDb = globalThis as typeof globalThis & { E-SahulatBlogSql ?: ReturnType<typeof postgres> };
+const globalDb = globalThis as typeof globalThis & { eSahulatBlogSql?: ReturnType<typeof postgres> };
 
 export class BlogUnavailableError extends Error {
   constructor(readonly code = 'BLOG_DATABASE_UNAVAILABLE') {
@@ -21,7 +21,7 @@ export class BlogUnavailableError extends Error {
 }
 
 export function database() {
-  if (globalDb.E - SahulatBlogSql) return globalDb.E - SahulatBlogSql;
+  if (globalDb.eSahulatBlogSql) return globalDb.eSahulatBlogSql;
   const connection = process.env.BLOG_DATABASE_URL;
   if (!connection?.trim()) throw new BlogUnavailableError('BLOG_DATABASE_URL_MISSING');
   try {
@@ -31,7 +31,7 @@ export function database() {
     // statements are disabled on every connection, including unrecognized poolers.
     const pooled = process.env.BLOG_DATABASE_POOLER === 'true' || /pooler|pgbouncer|-pooler/i.test(url.hostname) || url.port === '6543';
     const ssl = process.env.BLOG_DATABASE_SSL !== 'disable';
-    globalDb.E - SahulatBlogSql = postgres(connection, {
+    globalDb.eSahulatBlogSql = postgres(connection, {
       prepare: false,
       max: pooled ? 3 : 5,
       connect_timeout: 5,
@@ -41,7 +41,7 @@ export function database() {
       connection: { application_name: 'public-blog-reader' },
       onnotice: () => { },
     });
-    return globalDb.E - SahulatBlogSql;
+    return globalDb.eSahulatBlogSql;
   } catch { throw new BlogUnavailableError('BLOG_DATABASE_URL_INVALID'); }
 }
 

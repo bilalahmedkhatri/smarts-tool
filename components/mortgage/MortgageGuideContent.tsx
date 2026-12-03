@@ -268,7 +268,7 @@ export default function MortgageGuideContent() {
                   <strong>Automatic Termination (78% LTV):</strong> The loan servicer must automatically terminate PMI when the loan balance is scheduled to reach 78% of the original value based on the initial amortization schedule, provided the account is current.
                 </li>
                 <li>
-                  <strong>Important Notice for FHA Borrowers:</strong> Unlike conventional PMI, FHA Mortgage Insurance Premiums (MIP) under HUD Handbook 4000.1 do <em>not</em> cancel at 80% or 78% LTV. For FHA loans originated with under 10% down, annual MIP remains in effect for the entire life of the mortgage.
+                  <strong>Important Notice for FHA Borrowers:</strong> Unlike conventional PMI, <Link href="/loans/fha-loan-calculator" className="text-blue-600 font-semibold underline underline-offset-2">FHA loan</Link> Mortgage Insurance Premiums (MIP) under HUD Handbook 4000.1 do <em>not</em> cancel at 80% or 78% LTV. For FHA loans originated with under 10% down, annual MIP remains in effect for the entire life of the mortgage, which is why eligible buyers often compare <Link href="/loans/va-loan-calculator" className="text-blue-600 font-semibold underline underline-offset-2">VA loan</Link> or <Link href="/loans/usda-loan-calculator" className="text-blue-600 font-semibold underline underline-offset-2">USDA loan</Link> options.
                 </li>
               </ul>
             </div>
@@ -281,7 +281,7 @@ export default function MortgageGuideContent() {
             <div>
               <h3 className="font-bold text-slate-900 text-base mb-1">Improve Your Credit Score to 740+</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Mortgage lenders tier interest rates based on FICO scores. Boosting your score from fair (660) to exceptional (740+) can lower your interest rate by 0.50% to 0.85%, saving hundreds of dollars monthly and tens of thousands over the life of your mortgage.
+                Mortgage lenders tier interest rates based on FICO scores. Boosting your score from fair (660) to exceptional (740+) can lower your interest rate by 0.50% to 0.85%, saving hundreds of dollars monthly and tens of thousands over the life of your mortgage. You can test how your credit tier affects borrowing power with our <Link href="/loans/home-loan-approval-calculator" className="text-blue-600 font-semibold underline underline-offset-2">home loan approval calculator</Link>.
               </p>
             </div>
           </div>
