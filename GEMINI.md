@@ -1,4 +1,4 @@
-# SmartTools Project Instructions
+# E-Sahulat Project Instructions
 
 This project is a high-performance financial calculator suite built with Next.js 15 and Tailwind CSS. It is designed for SEO optimization and premium user experience.
 

@@ -54,11 +54,11 @@ export default function Page() {
         title="Retirement Opportunity Cost Calculator"
         description="Calculate the opportunity cost of taking Social Security early versus waiting. Compare total lifetime values based on your expected market return and life expectancy."
         url="/investing/retirement-opportunity-cost-calculator"
-        authorName="SmartTools Financial Team"
+        authorName="E-Sahulat Financial Team"
       />
-      
+
       <RetirementOpportunityCostPage />
-      
+
       <GenericSEO content={seoContent} />
       <RelatedCalculators currentPath="/investing/retirement-opportunity-cost-calculator" />
     </>

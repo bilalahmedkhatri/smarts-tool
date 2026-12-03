@@ -5,9 +5,9 @@ import { ShieldCheck, Award, ArrowRight, Sparkles, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Editorial Creators & Contributors – Financial Review Board',
-  description: 'Meet the financial analysts, software architects, and verified guest contributors behind SmartTools calculation engines, tax models, and mortgage guides.',
+  description: 'Meet the financial analysts, software architects, and verified guest contributors behind E-Sahulat calculation engines, tax models, and mortgage guides.',
   keywords: [
-    'SmartTools editorial board',
+    'E-Sahulat editorial board',
     'financial writers',
     'guest financial contributors',
     'verified finance analysts',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     canonical: '/contributors',
   },
   openGraph: {
-    title: 'Editorial Creators & Contributors | SmartTools Financial Review Board',
-    description: 'Meet the financial analysts and engineers behind SmartTools calculation models and guides.',
+    title: 'Editorial Creators & Contributors | E-Sahulat Financial Review Board',
+    description: 'Meet the financial analysts and engineers behind E-Sahulat calculation models and guides.',
     url: '/contributors',
     type: 'website',
   },
@@ -69,8 +69,8 @@ export default function ContributorsIndexPage() {
                   </span>
                   <span
                     className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${c.isGuest
-                        ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                        : 'bg-blue-50 text-blue-700 border border-blue-200'
+                      ? 'bg-rose-50 text-rose-600 border border-rose-200'
+                      : 'bg-blue-50 text-blue-700 border border-blue-200'
                       }`}
                   >
                     {c.badge}
@@ -123,7 +123,7 @@ export default function ContributorsIndexPage() {
             Guest Contributor Program
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
-            Write for SmartTools as a Verified Contributor
+            Write for E-Sahulat as a Verified Contributor
           </h2>
           <p className="text-sm sm:text-base text-blue-100 max-w-xl leading-relaxed">
             Are you a financial analyst, tax strategist, or consumer finance writer? Share your insights, audit calculation algorithms, and get featured on our authoritative contributor roster.

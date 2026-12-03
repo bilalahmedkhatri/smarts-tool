@@ -83,7 +83,7 @@ export default function Footer() {
           <div className="md:col-span-4 space-y-6">
             <Link href="/" className="flex items-center gap-2.5">
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm">
-                <img src="/logo.svg" alt="SmartTools" className="w-4.5 h-4.5 brightness-0 invert" />
+                <img src="/logo.svg" alt="E-Sahulat" className="w-4.5 h-4.5 brightness-0 invert" />
               </div>
               <span className="font-black text-xl tracking-tight text-slate-900">
                 Smart<span className="text-blue-600">Tools</span>
@@ -128,7 +128,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-6">
           <p className="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em]">
-            &copy; {new Date().getFullYear()} SmartTools Systems
+            &copy; {new Date().getFullYear()} E-Sahulat Systems
           </p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
             <Link href="/contributors" className="text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">Editorial Staff</Link>

@@ -16,22 +16,22 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.e-sahulat.com'),
   title: {
-    default: 'SmartTools by E-Sahulat - Free Financial Calculators',
-    template: '%s | SmartTools'
+    default: 'E-Sahulat by E-Sahulat - Free Financial Calculators',
+    template: '%s | E-Sahulat'
   },
   description: 'Free online financial calculators for mortgage, salary tax, loans, retirement, and investing. Fast, benchmarked, and easy to use.',
   openGraph: {
-    title: 'SmartTools by E-Sahulat - Free Financial Calculators',
+    title: 'E-Sahulat by E-Sahulat - Free Financial Calculators',
     description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
     url: 'https://www.e-sahulat.com',
-    siteName: 'SmartTools by E-Sahulat',
+    siteName: 'E-Sahulat by E-Sahulat',
     locale: 'en_US',
     type: 'website',
     images: [{ url: '/og-image.svg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SmartTools by E-Sahulat - Free Financial Calculators',
+    title: 'E-Sahulat by E-Sahulat - Free Financial Calculators',
     description: 'Free calculators for mortgage, salary tax, BMI, investments, and loans.',
     images: ['/og-image.svg'],
   },
@@ -56,14 +56,14 @@ const organizationSchema = {
     {
       "@type": "Organization",
       "@id": "https://www.e-sahulat.com/#organization",
-      "name": "SmartTools by E-Sahulat",
-      "alternateName": ["SmartTools", "E-Sahulat SmartTools"],
+      "name": "E-Sahulat by E-Sahulat",
+      "alternateName": ["E-Sahulat", "E-Sahulat E-Sahulat"],
       "url": "https://www.e-sahulat.com",
       "logo": {
         "@type": "ImageObject",
         "@id": "https://www.e-sahulat.com/#logo",
         "url": "https://www.e-sahulat.com/logo.svg",
-        "caption": "SmartTools"
+        "caption": "E-Sahulat"
       },
       "description": "Financial calculators and educational decision-support tools for mortgage, loans, tax, and investing."
     },
@@ -71,8 +71,8 @@ const organizationSchema = {
       "@type": "WebSite",
       "@id": "https://www.e-sahulat.com/#website",
       "url": "https://www.e-sahulat.com",
-      "name": "SmartTools by E-Sahulat",
-      "alternateName": "SmartTools",
+      "name": "E-Sahulat by E-Sahulat",
+      "alternateName": "E-Sahulat",
       "publisher": {
         "@id": "https://www.e-sahulat.com/#organization"
       },

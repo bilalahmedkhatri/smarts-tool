@@ -194,7 +194,7 @@ export default function Header() {
             className="flex items-center gap-2.5 shrink-0 hover:opacity-80 transition-opacity"
           >
             <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200/50">
-              <img src="/logo.svg" alt="SmartTools" className="w-5 h-5 brightness-0 invert" />
+              <img src="/logo.svg" alt="E-Sahulat" className="w-5 h-5 brightness-0 invert" />
             </div>
             <span className="font-black text-xl tracking-tight text-slate-900 hidden xs:block">
               Smart<span className="text-blue-600">Tools</span>

@@ -1,6 +1,6 @@
-# SmartTools - High Traffic Financial Calculators
+# E-Sahulat - High Traffic Financial Calculators
 
-SmartTools is a suite of premium, SEO-optimized financial calculators designed for high performance and user engagement. Built with Next.js 15, Tailwind CSS, and a modular architecture.
+E-Sahulat is a suite of premium, SEO-optimized financial calculators designed for high performance and user engagement. Built with Next.js 15, Tailwind CSS, and a modular architecture.
 
 ## 🚀 Features
 - **Mortgage Calculator**: Advanced breakdown of monthly payments, taxes, insurance, and amortization schedules.

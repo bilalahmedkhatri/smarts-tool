@@ -336,7 +336,7 @@ export default function HomePage() {
         <div className="prose prose-slate prose-lg max-w-none">
           <h2 className="text-4xl font-black text-slate-900 mb-8">Advanced Financial Suite for 2026</h2>
           <p>
-            Success in today&apos;s economy demands clarity and verified math. Whether you are calculating a <Link href="/loans/refinance-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">refinance break-even</Link> point as rates fluctuate, using our <Link href="/tax/paycheck-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">take-home pay calculator</Link> to adjust for new tax brackets, or planning long-term investments, SmartTools gives you reliable numbers.
+            Success in today&apos;s economy demands clarity and verified math. Whether you are calculating a <Link href="/loans/refinance-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">refinance break-even</Link> point as rates fluctuate, using our <Link href="/tax/paycheck-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">take-home pay calculator</Link> to adjust for new tax brackets, or planning long-term investments, E-Sahulat gives you reliable numbers.
           </p>
           <p>
             Our tools simplify complex financial algorithms into actionable insights. Explore detailed <Link href="/loans/mortgage-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">loan amortization schedules</Link>, project <Link href="/investing/compound-interest-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">stock returns</Link> with inflation adjustment, and optimize your wealth with our <Link href="/investing/dividend-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">dividend reinvestment</Link> and <Link href="/investing/401k-calculator" className="font-bold text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors">401(k) contribution</Link> planners.
@@ -357,7 +357,7 @@ export default function HomePage() {
         <div className="p-6 bg-slate-100 rounded-2xl border border-slate-200 text-xs text-slate-500 leading-relaxed">
           <p className="font-bold text-slate-700 mb-1">Editorial & Calculation Disclosure:</p>
           <p>
-            SmartTools by E-Sahulat provides financial calculators and educational guides for personal evaluation and decision-support purposes only. Calculations are estimates derived from user inputs and standard financial formulas. They do not constitute formal lending, tax, investment, or legal advice. Actual terms, APRs, and tax liabilities depend on individual lender underwriting, credit scores, and applicable local regulations.
+            E-Sahulat by E-Sahulat provides financial calculators and educational guides for personal evaluation and decision-support purposes only. Calculations are estimates derived from user inputs and standard financial formulas. They do not constitute formal lending, tax, investment, or legal advice. Actual terms, APRs, and tax liabilities depend on individual lender underwriting, credit scores, and applicable local regulations.
           </p>
         </div>
       </section>

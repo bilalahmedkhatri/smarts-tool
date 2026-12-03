@@ -1,6 +1,6 @@
 # Reusable PostgreSQL blog
 
-SmartTools keeps its existing `/en/blog` listing cards, article layout and prose styles. The reader uses this application's PostgreSQL database directly. No admin API, gateway target lookup, uploads, author table or browser database connection is involved.
+E-Sahulat keeps its existing `/en/blog` listing cards, article layout and prose styles. The reader uses this application's PostgreSQL database directly. No admin API, gateway target lookup, uploads, author table or browser database connection is involved.
 
 ## Setup
 

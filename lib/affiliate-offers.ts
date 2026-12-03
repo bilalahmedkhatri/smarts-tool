@@ -10,21 +10,21 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'debt-consolidation': [
     {
       name: 'SoFi Personal Loan',
-      url: 'https://sofi.com/personal-loan',
+      url: 'https://www.sofi.com/personal-loan',
       apr: 'From 6.99% APR',
       description: 'Check your rate in minutes with no commitment. Consolidate high-interest debt into one monthly payment.',
       type: 'loan',
     },
     {
       name: 'Citi Balance Transfer',
-      url: 'https://citi.com/balance-transfer',
+      url: 'https://www.citi.com/balance-transfer',
       apr: '0% APR for 21 months',
       description: 'Transfer existing balances and pay 0% intro APR for 21 months. No annual fee.',
       type: 'card',
     },
     {
       name: 'Discover Personal Loan',
-      url: 'https://discover.com/personal-loans',
+      url: 'https://www.discover.com/personal-loans/',
       apr: 'From 7.99% APR',
       description: 'Fixed rates, no fees, and funds sent as fast as next business day.',
       type: 'loan',
@@ -41,7 +41,7 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
     },
     {
       name: 'Rocket Mortgage',
-      url: 'https://rocketmortgage.com',
+      url: 'https://www.rocketmortgage.com/',
       apr: 'From 6.125% APR',
       description: 'America\'s largest mortgage lender. 100% online application process.',
       type: 'loan',
@@ -51,31 +51,32 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'refinance': [
     {
       name: 'Rocket Mortgage Refinance',
-      url: 'https://rocketmortgage.com/refinance',
+      url: 'https://www.rocketmortgage.com/refinance',
       apr: 'From 5.875% APR',
       description: 'See if refinancing could lower your monthly payment. Check rates online.',
       type: 'refi',
     },
-    {
-      name: 'Better Mortgage Refinance',
-      url: 'https://better.com/refinance',
-      apr: 'From 5.75% APR',
-      description: 'No lender fees, no origination fees. Close up to 2 weeks faster.',
-      type: 'refi',
-    },
+    // Temporarily disabled due to 403 bot-block in crawl audit:
+    // {
+    //   name: 'Better Mortgage Refinance',
+    //   url: 'https://better.com/refinance',
+    //   apr: 'From 5.75% APR',
+    //   description: 'No lender fees, no origination fees. Close up to 2 weeks faster.',
+    //   type: 'refi',
+    // },
   ],
 
   'personal-loan': [
     {
       name: 'SoFi Personal Loan',
-      url: 'https://sofi.com/personal-loan',
+      url: 'https://www.sofi.com/personal-loan',
       apr: 'From 6.99% APR',
       description: 'Fixed rates from 6.99% APR. No fees required. Same-day funding available.',
       type: 'loan',
     },
     {
       name: 'LightStream',
-      url: 'https://lightstream.com',
+      url: 'https://lightstream.com/',
       apr: 'From 7.49% APR',
       description: 'Low rates for well-qualified borrowers. No fees, same-day funding.',
       type: 'loan',
@@ -92,7 +93,7 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
     },
     {
       name: 'Citi Double Cash',
-      url: 'https://citi.com/credit-cards',
+      url: 'https://www.citi.com/credit-cards',
       apr: 'From 18.74% APR',
       description: 'Earn 2% cash back on every purchase. No annual fee.',
       type: 'card',
@@ -102,7 +103,7 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'balance-transfer': [
     {
       name: 'Citi Balance Transfer',
-      url: 'https://citi.com/balance-transfer',
+      url: 'https://www.citi.com/balance-transfer',
       apr: '0% APR for 21 months',
       description: '0% intro APR for 21 months on balance transfers. No annual fee.',
       type: 'card',
@@ -119,7 +120,7 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'retirement': [
     {
       name: 'Fidelity IRA',
-      url: 'https://fidelity.com/ira',
+      url: 'https://www.fidelity.com/ira',
       apr: 'No account fees',
       description: 'Open a Roth or Traditional IRA with no account fees and no minimums.',
       type: 'brokerage',
@@ -136,7 +137,7 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'roth-ira': [
     {
       name: 'Fidelity Roth IRA',
-      url: 'https://fidelity.com/roth-ira',
+      url: 'https://www.fidelity.com/roth-ira',
       apr: 'No account fees',
       description: 'Open a Roth IRA with no fees, no minimums. Tax-free growth and withdrawals.',
       type: 'brokerage',
@@ -146,14 +147,14 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'investing': [
     {
       name: 'Fidelity Investments',
-      url: 'https://fidelity.com',
+      url: 'https://www.fidelity.com/',
       apr: 'No commission trades',
       description: 'Commission-free stock and ETF trades. Research tools and retirement planning.',
       type: 'brokerage',
     },
     {
       name: 'Charles Schwab',
-      url: 'https://schwab.com',
+      url: 'https://www.schwab.com/',
       apr: 'No commission trades',
       description: '$0 commission trades. Powerful trading platforms and 24/7 support.',
       type: 'brokerage',
@@ -163,7 +164,7 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   '401k': [
     {
       name: 'Fidelity 401(k)',
-      url: 'https://fidelity.com/401k',
+      url: 'https://www.fidelity.com/401k',
       apr: 'No account fees',
       description: 'Roll over your old 401(k) into a low-fee IRA with no account minimums.',
       type: 'brokerage',
@@ -173,14 +174,14 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'auto-loan': [
     {
       name: 'Capital One Auto Finance',
-      url: 'https://capitalone.com/auto',
+      url: 'https://www.capitalone.com/cars/auto-financing/',
       apr: 'From 5.99% APR',
       description: 'Pre-qualify for auto financing with no impact to your credit score.',
       type: 'loan',
     },
     {
       name: 'Bank of America Auto Loan',
-      url: 'https://bankofamerica.com/auto',
+      url: 'https://www.bankofamerica.com/auto-loans/',
       apr: 'From 6.49% APR',
       description: 'Competitive rates for new and used car purchases. Preferred Rewards members save even more.',
       type: 'loan',
@@ -190,14 +191,14 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'student-loan': [
     {
       name: 'SoFi Student Loans',
-      url: 'https://sofi.com/student-loans',
+      url: 'https://www.sofi.com/student-loans',
       apr: 'From 4.99% APR',
       description: 'Refinance student loans with no fees. Flexible repayment terms and rate discounts for autopay.',
       type: 'loan',
     },
     {
       name: 'Earnest Student Loans',
-      url: 'https://earnest.com',
+      url: 'https://www.earnest.com/',
       apr: 'From 4.74% APR',
       description: 'Customizable repayment terms. Skip one payment a year with no penalty.',
       type: 'loan',
@@ -207,14 +208,14 @@ export const OFFERS: Record<string, AffiliateOffer[]> = {
   'credit-score': [
     {
       name: 'Credit Karma',
-      url: 'https://creditkarma.com',
+      url: 'https://www.creditkarma.com/',
       apr: 'Free credit monitoring',
       description: 'Check your credit score for free. Get personalized recommendations for loans and cards.',
       type: 'bank',
     },
     {
       name: 'Experian Boost',
-      url: 'https://experian.com/boost',
+      url: 'https://www.experian.com/credit/score-boost/',
       apr: 'Free to use',
       description: 'Boost your credit score by adding rent, utility, and phone payments to your credit history.',
       type: 'bank',

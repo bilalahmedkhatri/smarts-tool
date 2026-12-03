@@ -17,12 +17,12 @@ import { verifiedContact } from '@/lib/site-contact';
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Contact SmartTools by E-Sahulat for calculator accuracy feedback, bug reports, editorial contributor pitches, or partnership inquiries.',
+    'Contact E-Sahulat by E-Sahulat for calculator accuracy feedback, bug reports, editorial contributor pitches, or partnership inquiries.',
   alternates: { canonical: '/contact-us' },
   openGraph: {
-    title: 'Contact Us | SmartTools',
+    title: 'Contact Us | E-Sahulat',
     description:
-      'Reach the SmartTools editorial and engineering team for calculator feedback, corrections, and contributor inquiries.',
+      'Reach the E-Sahulat editorial and engineering team for calculator feedback, corrections, and contributor inquiries.',
     url: '/contact-us',
     type: 'website',
   },
@@ -34,13 +34,13 @@ export default function ContactPage() {
   const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Contact SmartTools by E-Sahulat',
+    name: 'Contact E-Sahulat by E-Sahulat',
     description:
       'Direct contact channels for calculator support, accuracy feedback, and editorial contributor pitches.',
     url: 'https://www.e-sahulat.com/contact-us',
     mainEntity: {
       '@type': 'Organization',
-      name: 'SmartTools by E-Sahulat',
+      name: 'E-Sahulat by E-Sahulat',
       url: 'https://www.e-sahulat.com',
       email: verifiedContact.label,
     },
@@ -62,7 +62,7 @@ export default function ContactPage() {
             Direct Editorial &amp; Engineering Desk
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Contact SmartTools
+            Contact E-Sahulat
           </h1>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
             Have a question about a financial formula, spotted a calculation edge case, or want to submit a guest guide? Reach our editorial and technical review team directly.
@@ -114,7 +114,7 @@ export default function ContactPage() {
           <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <FileEdit className="w-5 h-5" />
           </div>
-          <h2 className="text-lg font-black text-slate-900">Write for SmartTools</h2>
+          <h2 className="text-lg font-black text-slate-900">Write for E-Sahulat</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             Are you a CPA, CFP, CFA, or fintech engineer? Submit data-backed financial guides for E-E-A-T review.
           </p>

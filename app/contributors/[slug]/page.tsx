@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       contributor.role,
       'guest contributor finance',
       'financial writer',
-      'SmartTools editorial',
+      'E-Sahulat editorial',
       ...contributor.tags,
     ],
     alternates: {
@@ -95,7 +95,7 @@ export default async function ContributorProfilePage({ params }: Props) {
       url: `https://www.e-sahulat.com/contributors/${contributor.slug}`,
       worksFor: {
         '@type': 'Organization',
-        name: 'SmartTools by E-Sahulat',
+        name: 'E-Sahulat by E-Sahulat',
         url: 'https://www.e-sahulat.com',
       },
     },
@@ -402,7 +402,7 @@ export default async function ContributorProfilePage({ params }: Props) {
       <section aria-labelledby="editorial-roster-title" className="space-y-6 pt-6 border-t border-slate-200">
         <div>
           <h2 id="editorial-roster-title" className="text-2xl font-black text-slate-900 tracking-tight">
-            SmartTools Editorial Staff &amp; Creators
+            E-Sahulat Editorial Staff &amp; Creators
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
             Select any content creator or editor to view their published works, hardware/software benchmarks, and audited tools.

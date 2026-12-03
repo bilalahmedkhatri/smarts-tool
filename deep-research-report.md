@@ -1,6 +1,6 @@
 # SEO Opportunity Analysis for e‑Sahulat.com (US Market)
 
-**Executive Summary:** e‑Sahulat.com (SmartTools) offers a suite of financial calculators but is currently not optimized for attracting U.S. users. Our analysis (using only Google tools) highlights several key opportunities:
+**Executive Summary:** e‑Sahulat.com (E-Sahulat) offers a suite of financial calculators but is currently not optimized for attracting U.S. users. Our analysis (using only Google tools) highlights several key opportunities:
 
 - **Indexability:** Ensure Google can crawl and index all calculator pages. Check **robots.txt** (it should allow all relevant URLs【58†L21-L24】) and submit a comprehensive XML sitemap via Search Console【60†L620-L628】.
 - **Technical Performance:** Use PageSpeed Insights/Lighthouse to measure Core Web Vitals (LCP, CLS, INP) and speed. Aim for LCP < 2.5 s, CLS < 0.1, FID/INP < 100 ms【37†L119-L127】. Address any “Poor” metrics from GSC’s Core Web Vitals report (if data is insufficient, rely on PSI/Lighthouse tests【35†L62-L70】).
@@ -31,7 +31,7 @@ Below we detail each dimension, with data-driven recommendations and implementat
 
 ## 3. On-Page SEO
 
-- **Title Tags:** Each page needs a unique, descriptive title (50–60 chars ideally). Incorporate target US keywords (e.g. “California Mortgage Calculator – Free USA Home Loan Tool | SmartTools”). The homepage title (“SmartTools | Free Financial Calculators…”) is generic – consider adding context like “SmartTools – Free USA Mortgage, Loan & Tax Calculators”. Google typically shows 50–60 chars, beyond which it may truncate【38†L11-L13】.
+- **Title Tags:** Each page needs a unique, descriptive title (50–60 chars ideally). Incorporate target US keywords (e.g. “California Mortgage Calculator – Free USA Home Loan Tool | E-Sahulat”). The homepage title (“E-Sahulat | Free Financial Calculators…”) is generic – consider adding context like “E-Sahulat – Free USA Mortgage, Loan & Tax Calculators”. Google typically shows 50–60 chars, beyond which it may truncate【38†L11-L13】.
 - **Meta Descriptions:** Write compelling descriptions (≈150–160 chars) highlighting US-specific value. E.g. “Use our free **Texas Home Mortgage Calculator** to estimate your monthly payment including property tax and insurance. Powered by up-to-date US interest rates.” Ensure unique metas per page.
 - **Headings (H1–H2):** Use a single H1 per page reflecting the main topic (e.g. “Auto Loan Calculator – Estimate Your Car Payment”). Use H2s/H3s to break content into user-relevant sections (e.g. “How to Use the Calculator”, “Average Interest Rates”). On the homepage, we see an H1 *“Financial Decisions Made Smarter.”* – that’s a tagline, not a keyword-rich title. Consider an H1 like “Free US Financial Calculators & Planning Tools” and make the tagline a subheading.
 - **Content Gaps:** The site has excellent technical calculators, but some content is templated for a global audience. Identify missing content for US users. For example, if no page explains “State Income Tax Calculators”, create one. Check common queries via GSC/Keyword Planner: if “Florida tax calculator” has volume, build related page.
@@ -159,9 +159,9 @@ We organize actions by timeframe, noting owner (SEO, Dev, Content) and expected 
 ## 8. Title/Meta Templates & US-Focused Landing Page Outline
 
 **Title Templates:**  
-- *Calculators:* `"[Tool Name] Calculator – [Key Benefit/Location] | SmartTools"`. E.g. `"Mortgage Calculator – Free Home Loan Estimate (USA) | SmartTools"`.  
-- *Category Pages:* `"[Category] Calculators & Tools – [Site/Brand Name]"`. E.g. `"Student Loan & Debt Calculators | SmartTools"`.  
-- *Blog/Guide:* `"[Topic]: [Attention-Grabbing Phrase] | SmartTools Guides"`.  
+- *Calculators:* `"[Tool Name] Calculator – [Key Benefit/Location] | E-Sahulat"`. E.g. `"Mortgage Calculator – Free Home Loan Estimate (USA) | E-Sahulat"`.  
+- *Category Pages:* `"[Category] Calculators & Tools – [Site/Brand Name]"`. E.g. `"Student Loan & Debt Calculators | E-Sahulat"`.  
+- *Blog/Guide:* `"[Topic]: [Attention-Grabbing Phrase] | E-Sahulat Guides"`.  
 
 **Meta Description Examples (US-focused):**  
 - *Mortgage Calculator:* “Use our **free US Mortgage Calculator** to estimate your monthly home loan payment, including local taxes and insurance. Updated with 2026 interest rates.”  

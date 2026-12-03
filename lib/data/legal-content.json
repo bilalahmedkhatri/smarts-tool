@@ -3,7 +3,7 @@
   "metadata": {
     "_id": "04_LEGAL_METADATA",
     "lastUpdated": "May 1, 2026",
-    "companyName": "SmartTools Systems",
+    "companyName": "E-Sahulat Systems",
     "websiteUrl": "https://www.e-sahulat.com"
   },
   "privacy": {
@@ -29,12 +29,12 @@
       {
         "_id": "TERM_SEC_01",
         "title": "Acceptable Use Policy",
-        "content": "SmartTools is provided for individual, personal planning only. Use of automated agents, scripts, or scraping tools to extract data from our calculators for commercial resale is strictly prohibited under 2026 digital asset protection laws."
+        "content": "E-Sahulat is provided for individual, personal planning only. Use of automated agents, scripts, or scraping tools to extract data from our calculators for commercial resale is strictly prohibited under 2026 digital asset protection laws."
       },
       {
         "_id": "TERM_SEC_02",
         "title": "Intellectual Property",
-        "content": "The underlying mathematical models, UI architecture, and 'Adaptive Schema' logic are the exclusive proprietary technology of SmartTools Systems."
+        "content": "The underlying mathematical models, UI architecture, and 'Adaptive Schema' logic are the exclusive proprietary technology of E-Sahulat Systems."
       }
     ]
   },
@@ -45,7 +45,7 @@
       {
         "_id": "DISC_SEC_01",
         "title": "Not Financial Advice",
-        "content": "All outputs provided by our 2026 suite are estimates for informational purposes only. SmartTools does not provide certified financial, tax, or legal advice. Market conditions, tax codes, and lending policies shift rapidly; always verify your 'out-the-door' figures with a licensed professional before committing to a mortgage, loan, or investment strategy."
+        "content": "All outputs provided by our 2026 suite are estimates for informational purposes only. E-Sahulat does not provide certified financial, tax, or legal advice. Market conditions, tax codes, and lending policies shift rapidly; always verify your 'out-the-door' figures with a licensed professional before committing to a mortgage, loan, or investment strategy."
       },
       {
         "_id": "DISC_SEC_02",

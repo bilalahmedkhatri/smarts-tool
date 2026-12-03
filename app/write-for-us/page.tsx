@@ -18,7 +18,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Write for Us – Finance Guest Post & Contributor Guidelines 2026',
-  description: 'Contribute high-quality financial analysis, mortgage breakdowns, tax guides, loan comparison research, and investment strategies to SmartTools. Review our E-E-A-T editorial standards and submission process.',
+  description: 'Contribute high-quality financial analysis, mortgage breakdowns, tax guides, loan comparison research, and investment strategies to E-Sahulat. Review our E-E-A-T editorial standards and submission process.',
   keywords: [
     'write for us finance',
     'finance guest post',
@@ -44,15 +44,15 @@ export const metadata: Metadata = {
     canonical: '/write-for-us',
   },
   openGraph: {
-    title: 'Write for Us – Finance Guest Post & Contributor Guidelines | SmartTools',
+    title: 'Write for Us – Finance Guest Post & Contributor Guidelines | E-Sahulat',
     description: 'Pitch financial articles, calculator case studies, and wealth guides. Review our editorial submission process.',
     url: '/write-for-us',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Write for Us – Finance Guest Post Guidelines | SmartTools',
-    description: 'Pitch financial articles, calculator case studies, and wealth guides to SmartTools.',
+    title: 'Write for Us – Finance Guest Post Guidelines | E-Sahulat',
+    description: 'Pitch financial articles, calculator case studies, and wealth guides to E-Sahulat.',
   },
 };
 
@@ -63,12 +63,12 @@ export default function WriteForUsPage() {
       {
         '@type': 'AboutPage',
         '@id': 'https://www.e-sahulat.com/write-for-us',
-        name: 'Write for Us – SmartTools Guest Contributor Program',
-        description: 'Editorial guidelines, contributor standards, and pitch submission process for SmartTools financial calculation platform.',
+        name: 'Write for Us – E-Sahulat Guest Contributor Program',
+        description: 'Editorial guidelines, contributor standards, and pitch submission process for E-Sahulat financial calculation platform.',
         url: 'https://www.e-sahulat.com/write-for-us',
         mainEntity: {
           '@type': 'Organization',
-          name: 'SmartTools',
+          name: 'E-Sahulat',
           url: 'https://www.e-sahulat.com',
           publishingPrinciples: 'https://www.e-sahulat.com/write-for-us',
         },
@@ -78,10 +78,10 @@ export default function WriteForUsPage() {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'Does SmartTools accept guest posts on personal finance and calculators?',
+            name: 'Does E-Sahulat accept guest posts on personal finance and calculators?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. SmartTools actively accepts high-quality guest posts, financial case studies, and calculation guides from verified practitioners, CPAs, CFPs, and financial software engineers.',
+              text: 'Yes. E-Sahulat actively accepts high-quality guest posts, financial case studies, and calculation guides from verified practitioners, CPAs, CFPs, and financial software engineers.',
             },
           },
           {
@@ -135,14 +135,14 @@ export default function WriteForUsPage() {
           Guest Contributor &amp; Author Program
         </div>
         <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-tight">
-          Write for <span className="text-blue-600">SmartTools</span>
+          Write for <span className="text-blue-600">E-Sahulat</span>
         </h1>
         <p className="text-slate-600 text-lg sm:text-xl leading-relaxed font-medium">
           Join our verified network of financial planners, quantitative analysts, and fintech engineers. We welcome data-backed guides, case studies, and calculation breakdowns.
         </p>
         <div className="flex flex-wrap justify-center gap-4 pt-2">
           <a
-            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20SmartTools"
+            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20E-Sahulat"
             className="px-8 py-4 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-wider hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 active:scale-95 flex items-center gap-2"
           >
             <Send className="w-4 h-4" />
@@ -409,10 +409,10 @@ export default function WriteForUsPage() {
         <div className="space-y-4">
           <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs">
             <h3 className="text-base font-bold text-slate-900 mb-2">
-              Does SmartTools accept guest posts on personal finance and calculators?
+              Does E-Sahulat accept guest posts on personal finance and calculators?
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Yes. SmartTools is actively accepting guest contributions from financial analysts, CPAs, CFP professionals, tax consultants, and fintech developers. We prioritize data-driven guides that explain real financial math and practical calculation scenarios.
+              Yes. E-Sahulat is actively accepting guest contributions from financial analysts, CPAs, CFP professionals, tax consultants, and fintech developers. We prioritize data-driven guides that explain real financial math and practical calculation scenarios.
             </p>
           </div>
 
@@ -472,7 +472,7 @@ export default function WriteForUsPage() {
         </div>
         <div>
           <a
-            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20SmartTools"
+            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20E-Sahulat"
             className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-blue-200/50 active:scale-95"
           >
             <Send className="w-4 h-4" />

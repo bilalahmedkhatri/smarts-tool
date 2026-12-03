@@ -3,7 +3,7 @@ import { SITE_URL } from '../site-routes';
 
 export const blogConfig = {
   origin: SITE_URL,
-  siteName: 'SmartTools',
+  siteName: 'E-Sahulat',
   locales: ['en'] as readonly string[],
   defaultLocale: 'en',
   routeBase: '/en/blog',

@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
   title: 'Terms of Service',
-  description: 'Read the terms and conditions for using the SmartTools website and calculators.',
+  description: 'Read the terms and conditions for using the E-Sahulat website and calculators.',
 };
 
 export default function TermsPage() {

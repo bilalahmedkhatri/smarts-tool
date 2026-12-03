@@ -77,11 +77,11 @@ interface SettingsContextValue {
 
 const SettingsContext = createContext<SettingsContextValue>({
   settings: DEFAULT_SETTINGS,
-  update: () => {},
+  update: () => { },
   currencySymbol: '$',
   formatMoney: (v) => `$${v}`,
   settingsOpen: false,
-  setSettingsOpen: () => {},
+  setSettingsOpen: () => { },
 });
 
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
@@ -91,19 +91,19 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('smarttools-settings');
+      const saved = localStorage.getItem('E-Sahulat-settings');
       if (saved) {
         setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(saved) });
       }
-    } catch {}
+    } catch { }
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
     try {
-      localStorage.setItem('smarttools-settings', JSON.stringify(settings));
-    } catch {}
+      localStorage.setItem('E-Sahulat-settings', JSON.stringify(settings));
+    } catch { }
 
     // Apply theme
     const root = document.documentElement;

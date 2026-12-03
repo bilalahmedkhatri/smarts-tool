@@ -15,7 +15,7 @@ export async function GET() {
     .join('\n');
 
   return new Response([
-    '# SmartTools',
+    '# E-Sahulat',
     '',
     '> Free financial and health calculators. Calculations run in your browser.',
     '',

@@ -3,7 +3,7 @@ import { verifiedContact } from './site-contact';
 export const SITE_URL = 'https://www.e-sahulat.com';
 
 export const canonicalRoutes = [
-  { path: '/', title: 'SmartTools', priority: 1.0 },
+  { path: '/', title: 'E-Sahulat', priority: 1.0 },
   { path: '/loans/mortgage-calculator', title: 'Mortgage Calculator', priority: 0.9 },
   { path: '/loans/fha-loan-calculator', title: 'FHA Home Loan Calculator', priority: 0.9 },
   { path: '/loans/va-loan-calculator', title: 'VA Home Loan Calculator', priority: 0.9 },
@@ -47,7 +47,7 @@ export const canonicalRoutes = [
   { path: '/contributors/elena-rostova', title: 'Elena Rostova – Tax Strategy Analyst & CPA Associate', priority: 0.6 },
   { path: '/contributors/david-chen', title: 'David Chen – Credit Risk & Debt Payoff Strategist', priority: 0.6 },
   { path: '/write-for-us', title: 'Write for Us – Guest Post & Contributor Guidelines', priority: 0.6 },
-  ...(verifiedContact ? [{ path: '/contact-us', title: 'Contact SmartTools', priority: 0.3 }] : []),
+  ...(verifiedContact ? [{ path: '/contact-us', title: 'Contact E-Sahulat', priority: 0.3 }] : []),
 ];
 
 export const canonicalUrls = canonicalRoutes.map(({ path }) => new URL(path, SITE_URL).href);

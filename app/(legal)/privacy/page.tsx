@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy',
-  description: 'Learn how SmartTools handles your data and protects your privacy.',
+  description: 'Learn how E-Sahulat handles your data and protects your privacy.',
 };
 
 export default function PrivacyPage() {

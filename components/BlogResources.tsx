@@ -61,7 +61,7 @@ export default function BlogResources({
 
   return (
     <section aria-labelledby="blog-resources-title" className="rounded-2xl border border-slate-200 bg-white p-5">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Explore SmartTools</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Explore E-Sahulat</p>
       <h2 id="blog-resources-title" className="text-lg font-bold text-slate-900">Put your reading into practice</h2>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">Try a calculator to explore the numbers behind your next decision.</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-3 xl:grid-cols-1">
