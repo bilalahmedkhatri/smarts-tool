@@ -142,7 +142,7 @@ export default function WriteForUsPage() {
         </p>
         <div className="flex flex-wrap justify-center gap-4 pt-2">
           <a
-            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20E-Sahulat"
+            href="mailto:merceralexrusskie@gmail.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20E-Sahulat"
             className="px-8 py-4 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-wider hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 active:scale-95 flex items-center gap-2"
           >
             <Send className="w-4 h-4" />
@@ -468,11 +468,11 @@ export default function WriteForUsPage() {
           </p>
         </div>
         <div className="inline-block p-4 bg-slate-50 border border-slate-200 rounded-2xl font-mono text-sm sm:text-base font-bold text-blue-600 select-all">
-          editorial@e-sahulat.com
+          merceralexrusskie@gmail.com
         </div>
         <div>
           <a
-            href="mailto:editorial@e-sahulat.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20E-Sahulat"
+            href="mailto:merceralexrusskie@gmail.com?subject=Guest%20Contribution%20Pitch%20%E2%80%93%20E-Sahulat"
             className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-blue-200/50 active:scale-95"
           >
             <Send className="w-4 h-4" />

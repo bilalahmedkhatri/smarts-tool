@@ -65,7 +65,7 @@ export const CONTRIBUTORS: Contributor[] = [
     socials: {
       twitter: 'https://x.com',
       github: 'https://github.com',
-      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Ania%20Dmitri',
+      emailDesk: 'mailto:merceralexrusskie@gmail.com?subject=Inquiry%20for%20Ania%20Dmitri',
     },
     stats: {
       publishedGuides: 4,
@@ -136,7 +136,7 @@ export const CONTRIBUTORS: Contributor[] = [
     socials: {
       twitter: 'https://x.com/bilalahmed_dev',
       github: 'https://github.com/bilalahmedkhatri',
-      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Bilal%20Ahmed',
+      emailDesk: 'mailto:merceralexrusskie@gmail.com?subject=Inquiry%20for%20Bilal%20Ahmed',
     },
     stats: {
       publishedGuides: 12,
@@ -254,7 +254,7 @@ export const CONTRIBUTORS: Contributor[] = [
     ],
     socials: {
       twitter: 'https://x.com',
-      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Alexander%20John',
+      emailDesk: 'mailto:merceralexrusskie@gmail.com?subject=Inquiry%20for%20Alexander%20John',
     },
     stats: {
       publishedGuides: 3,
@@ -325,7 +325,7 @@ export const CONTRIBUTORS: Contributor[] = [
     socials: {
       twitter: 'https://x.com',
       linkedin: 'https://linkedin.com',
-      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20Elena%20Rostova',
+      emailDesk: 'mailto:merceralexrusskie@gmail.com?subject=Inquiry%20for%20Elena%20Rostova',
     },
     stats: {
       publishedGuides: 5,
@@ -379,7 +379,7 @@ export const CONTRIBUTORS: Contributor[] = [
     ],
     socials: {
       twitter: 'https://x.com',
-      emailDesk: 'mailto:editorial@e-sahulat.com?subject=Inquiry%20for%20David%20Chen',
+      emailDesk: 'mailto:merceralexrusskie@gmail.com?subject=Inquiry%20for%20David%20Chen',
     },
     stats: {
       publishedGuides: 6,

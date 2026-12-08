@@ -8,7 +8,7 @@ export default function DebtConsolidationClient() {
   const [totalDebt, setTotalDebt] = useState<number>(15000);
   const [currentInterestRate, setCurrentInterestRate] = useState<number>(22);
   const [currentMonthlyPayment, setCurrentMonthlyPayment] = useState<number>(450);
-  
+
   const [newInterestRate, setNewInterestRate] = useState<number>(10);
   const [newLoanTerm, setNewLoanTerm] = useState<number>(48); // Months
 
@@ -26,7 +26,7 @@ export default function DebtConsolidationClient() {
     // Current Debt Calculation (approximate time to payoff)
     const currentMonthlyRate = currentInterestRate / 100 / 12;
     let currentTotalInterest = 0;
-    
+
     // Check if current payment covers interest
     if (currentMonthlyPayment > totalDebt * currentMonthlyRate) {
       const monthsToPayoff = Math.log(currentMonthlyPayment / (currentMonthlyPayment - totalDebt * currentMonthlyRate)) / Math.log(1 + currentMonthlyRate);

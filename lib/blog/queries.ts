@@ -41,7 +41,7 @@ export const listPosts = unstable_cache(
     return { posts: rows.slice(0, size), hasNext: rows.length > size && page < blogConfig.maxPage, page };
   },
   ['blog-list-posts'],
-  { revalidate: 300 },
+  { revalidate: 60 },
 );
 
 const fetchPostCached = unstable_cache(
@@ -63,7 +63,7 @@ const fetchPostCached = unstable_cache(
     });
   },
   ['blog-get-post'],
-  { revalidate: 300 },
+  { revalidate: 60 },
 );
 
 export const getPost = cache(async (locale: string, slug: string) => {
@@ -82,7 +82,7 @@ export const recentPosts = unstable_cache(
     )) as unknown as Promise<PostRow[]>;
   },
   ['blog-recent-posts'],
-  { revalidate: 300 },
+  { revalidate: 60 },
 );
 
 export async function publishedIndex() {

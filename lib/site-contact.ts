@@ -6,6 +6,6 @@ export interface PublicContact {
 // Populate only after the owner supplies verified public contact details.
 // This activates the page, footer link and discovery entries together.
 export const verifiedContact: PublicContact | null = {
-  label: 'editorial@e-sahulat.com',
-  href: 'mailto:editorial@e-sahulat.com',
+  label: 'merceralexrusskie@gmail.com',
+  href: 'mailto:merceralexrusskie@gmail.com',
 };
