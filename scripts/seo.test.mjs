@@ -119,7 +119,7 @@ test('all sitemap URLs return 200 with self-canonicals and no noindex directive'
   }
 });
 
-test('llms.txt and robots.txt advertise the same canonical catalog as the sitemap', async () => {
+test('llms.txt advertises published canonical pages and robots.txt lists the sitemap', async () => {
   const response = await request('/llms.txt');
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type'), /^text\/plain/);
