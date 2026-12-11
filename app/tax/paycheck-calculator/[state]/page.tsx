@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { US_STATES_TAX_DATA, getStateTaxInfo } from '@/lib/data/us-states-tax-2026';
+import { estimateStatePaycheck2026 } from '@/lib/tax/state-paycheck-2026';
 import StatePaycheckInteractive from '@/components/tax/StatePaycheckInteractive';
 import StateDirectoryGrid from '@/components/tax/StateDirectoryGrid';
 import EditorialTrustBar from '@/components/EditorialTrustBar';
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${stateInfo.name} Paycheck Calculator (2026) – Take-Home Pay & ${taxTitlePart}`,
-    description: `Calculate your take-home pay in ${stateInfo.name} for 2026. Models federal withholding, FICA, ${stateInfo.name} state income tax (${stateInfo.taxType}), and pay frequency deductions.`,
+    description: `Calculate your take-home pay in ${stateInfo.name} for 2026. Estimates federal income tax, FICA, ${stateInfo.name} state income tax (${stateInfo.taxType}), and pay frequency deductions.`,
     keywords: [
       `${stateInfo.name.toLowerCase()} paycheck calculator`,
       `${stateInfo.name.toLowerCase()} take home pay`,
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       title: `${stateInfo.name} Paycheck Calculator (2026) – Take-Home Pay`,
-      description: `Free 2026 paycheck calculator for ${stateInfo.name}. Estimate your net salary after federal, FICA, and state tax withholdings.`,
+      description: `Free 2026 paycheck calculator for ${stateInfo.name}. Estimate your net salary after estimated federal income tax, FICA, and state income tax.`,
       url: `/tax/paycheck-calculator/${stateInfo.slug}`,
       type: 'website',
     },
@@ -60,31 +61,9 @@ export default async function StatePaycheckPage({ params }: Props) {
   const stateInfo = getStateTaxInfo(slug);
   if (!stateInfo) notFound();
 
-  const salaryScenarios = [50000, 75000, 100000, 150000].map((salary) => {
-    const standardDeduction = 14600;
-    const fedTaxable = Math.max(0, salary - standardDeduction);
-    let federalTax = 0;
-    if (fedTaxable > 100525) federalTax = 16290 + (fedTaxable - 100525) * 0.24;
-    else if (fedTaxable > 47150) federalTax = 5147 + (fedTaxable - 47150) * 0.22;
-    else if (fedTaxable > 11600) federalTax = 1160 + (fedTaxable - 11600) * 0.12;
-    else federalTax = fedTaxable * 0.10;
-
-    const fica = Math.min(salary, 168600) * 0.062 + salary * 0.0145;
-    const stateTaxable = Math.max(0, salary - stateInfo.standardDeductionSingle);
-    const stateTax = stateInfo.hasIncomeTax ? stateTaxable * stateInfo.estimatedEffectiveRate : 0;
-    const netAnnual = salary - (federalTax + fica + stateTax);
-    const biweeklyNet = netAnnual / 26;
-
-    return {
-      gross: salary,
-      federalTax,
-      fica,
-      stateTax,
-      netAnnual,
-      biweeklyNet,
-      effectiveRate: (federalTax + fica + stateTax) / salary * 100
-    };
-  });
+  const salaryScenarios = [50_000, 75_000, 100_000, 150_000].map((annualSalary) =>
+    estimateStatePaycheck2026({ annualSalary, payFrequency: 26, filingStatus: 'single', stateInfo }),
+  );
 
   const howToSteps: HowToStep[] = [
     {
@@ -100,14 +79,14 @@ export default async function StatePaycheckPage({ params }: Props) {
       text: 'Select Single or Married Filing Jointly to apply correct 2026 standard deductions.',
     },
     {
-      name: `Review ${stateInfo.name} State Withholding`,
+      name: `Review ${stateInfo.name} State Income Tax`,
       text: stateInfo.hasIncomeTax
         ? `Examine state tax deductions based on ${stateInfo.name}'s ${stateInfo.taxType} structure.`
         : `${stateInfo.name} imposes 0% personal state income tax, so only federal taxes apply.`,
     },
     {
       name: 'Calculate Net Take-Home Pay',
-      text: 'Inspect your exact net pay per paycheck and total annual take-home compensation.',
+      text: 'Review your estimated net pay per paycheck and total annual take-home pay.',
     },
   ];
 
@@ -116,7 +95,7 @@ export default async function StatePaycheckPage({ params }: Props) {
       {/* Schemas */}
       <CalculatorSchema
         name={`${stateInfo.name} Paycheck Calculator`}
-        description={`Calculate take-home pay in ${stateInfo.name} after federal, FICA, and state tax withholdings.`}
+        description={`Calculate take-home pay in ${stateInfo.name} after estimated federal income tax, FICA, and state income tax.`}
         url={`/tax/paycheck-calculator/${stateInfo.slug}`}
       />
       <FaqSchema faqs={stateInfo.faqs} />
@@ -175,6 +154,10 @@ export default async function StatePaycheckPage({ params }: Props) {
 
         {/* Interactive Calculator Section */}
         <StatePaycheckInteractive stateInfo={stateInfo} />
+        <p className="mt-4 text-sm text-slate-600">
+          Estimates annual taxes for one wage earner using the standard deduction and averages them over your pay periods.
+          Actual withholding may differ based on your Form W-4, other income, benefits, and local taxes.
+        </p>
 
         {/* State Salary Benchmarks Table */}
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm my-12 space-y-6">
@@ -183,7 +166,7 @@ export default async function StatePaycheckPage({ params }: Props) {
               {stateInfo.name} Salary Take-Home Pay Scenarios (2026)
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
-              Estimated net earnings and tax withholdings across common salary tiers for single filers.
+              Estimated net earnings and taxes across common salary tiers for single filers.
             </p>
           </div>
 
@@ -209,7 +192,7 @@ export default async function StatePaycheckPage({ params }: Props) {
                       {stateInfo.hasIncomeTax ? `-$${Math.round(row.stateTax).toLocaleString()}` : '$0.00 (0%)'}
                     </td>
                     <td className="p-3 sm:p-4 font-bold text-blue-700 bg-blue-50/40">
-                      ${row.biweeklyNet.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      ${row.netPerPaycheck.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
                     <td className="p-3 sm:p-4 font-black text-emerald-700 bg-emerald-50/40">
                       ${Math.round(row.netAnnual).toLocaleString()}

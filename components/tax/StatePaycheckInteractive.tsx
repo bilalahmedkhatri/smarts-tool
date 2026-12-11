@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { StateTaxInfo } from '@/lib/data/us-states-tax-2026';
+import type { StateTaxInfo } from '@/lib/data/us-states-tax-2026';
+import { estimateStatePaycheck2026, type PaycheckFilingStatus } from '@/lib/tax/state-paycheck-2026';
 import CalculatorInput from '@/components/common/CalculatorInput';
 import ResultCard from '@/components/common/ResultCard';
 import { ShieldCheck, CheckCircle2, TrendingUp, DollarSign, Percent, ArrowRight } from 'lucide-react';
@@ -14,64 +15,12 @@ interface StatePaycheckInteractiveProps {
 export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInteractiveProps) {
   const [annualSalary, setAnnualSalary] = useState<number>(75000);
   const [payFrequency, setPayFrequency] = useState<number>(26); // Bi-weekly
-  const [filingStatus, setFilingStatus] = useState<'single' | 'married'>('single');
+  const [filingStatus, setFilingStatus] = useState<PaycheckFilingStatus>('single');
 
-  const calculations = useMemo(() => {
-    const salary = Math.max(0, annualSalary);
-    const standardDeduction = filingStatus === 'single' ? 14600 : 29200;
-    const federalTaxable = Math.max(0, salary - standardDeduction);
-
-    // Federal Tax Calculation (2026 standard brackets)
-    let federalTax = 0;
-    if (filingStatus === 'single') {
-      if (federalTaxable > 100525) federalTax = 16290 + (federalTaxable - 100525) * 0.24;
-      else if (federalTaxable > 47150) federalTax = 5147 + (federalTaxable - 47150) * 0.22;
-      else if (federalTaxable > 11600) federalTax = 1160 + (federalTaxable - 11600) * 0.12;
-      else federalTax = federalTaxable * 0.10;
-    } else {
-      if (federalTaxable > 201050) federalTax = 32580 + (federalTaxable - 201050) * 0.24;
-      else if (federalTaxable > 94300) federalTax = 10294 + (federalTaxable - 94300) * 0.22;
-      else if (federalTaxable > 23200) federalTax = 2320 + (federalTaxable - 23200) * 0.12;
-      else federalTax = federalTaxable * 0.10;
-    }
-
-    // FICA
-    const SS_LIMIT = 168600;
-    const socialSecurityTax = Math.min(salary, SS_LIMIT) * 0.062;
-    const medicareTax = salary * 0.0145;
-    const ficaTax = socialSecurityTax + medicareTax;
-
-    // State Tax
-    let stateTax = 0;
-    if (stateInfo.hasIncomeTax) {
-      const stateDeduction = filingStatus === 'single'
-        ? stateInfo.standardDeductionSingle
-        : stateInfo.standardDeductionSingle * 2;
-      const stateTaxable = Math.max(0, salary - stateDeduction);
-      stateTax = stateTaxable * stateInfo.estimatedEffectiveRate;
-    }
-
-    const totalAnnualTaxes = federalTax + ficaTax + stateTax;
-    const netAnnualIncome = Math.max(0, salary - totalAnnualTaxes);
-    const freq = payFrequency || 26;
-
-    // Benchmark comparison against a 0% tax state (e.g. Texas/Florida)
-    const zeroTaxNetAnnual = Math.max(0, salary - (federalTax + ficaTax));
-    const stateTaxSavings = stateInfo.hasIncomeTax ? 0 : federalTaxable * 0.045; // average savings in 0% state
-
-    return {
-      grossPerPaycheck: salary / freq,
-      federalPerPaycheck: federalTax / freq,
-      ficaPerPaycheck: ficaTax / freq,
-      statePerPaycheck: stateTax / freq,
-      netPerPaycheck: netAnnualIncome / freq,
-      netAnnualIncome,
-      totalAnnualTaxes,
-      effectiveTaxRate: salary > 0 ? (totalAnnualTaxes / salary) * 100 : 0,
-      stateEffectiveRate: salary > 0 ? (stateTax / salary) * 100 : 0,
-      zeroTaxDifference: stateInfo.hasIncomeTax ? zeroTaxNetAnnual - netAnnualIncome : stateTaxSavings,
-    };
-  }, [annualSalary, payFrequency, filingStatus, stateInfo]);
+  const calculations = useMemo(
+    () => estimateStatePaycheck2026({ annualSalary, payFrequency, filingStatus, stateInfo }),
+    [annualSalary, payFrequency, filingStatus, stateInfo],
+  );
 
   return (
     <div className="space-y-8">
@@ -172,7 +121,7 @@ export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInt
           {/* Paycheck Deductions Breakdown Table */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
             <h3 className="text-lg font-black text-slate-900">
-              Per-Paycheck Withholding Breakdown ({stateInfo.name})
+              Estimated Per-Paycheck Tax Breakdown ({stateInfo.name})
             </h3>
             <div className="divide-y divide-slate-100 text-sm">
               <div className="py-2.5 flex justify-between items-center font-bold text-slate-900">
@@ -182,7 +131,7 @@ export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInt
               <div className="py-2.5 flex justify-between items-center text-slate-600">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-rose-500" />
-                  Federal Withholding
+                  Federal Income Tax Estimate
                 </span>
                 <span className="font-semibold text-rose-600">
                   -${calculations.federalPerPaycheck.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
