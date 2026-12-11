@@ -62,6 +62,7 @@ export default function MortgageStateDirectoryGrid({
             <Link
               key={state.slug}
               href={`/loans/mortgage-calculator/${state.slug}`}
+              prefetch={false}
               className={`p-3.5 rounded-2xl border transition-all flex flex-col justify-between group ${
                 isCurrent
                   ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-200'

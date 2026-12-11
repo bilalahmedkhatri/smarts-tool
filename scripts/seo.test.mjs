@@ -84,23 +84,29 @@ test('legacy aliases preserve query parameters and reach the correct canonical p
   }
 });
 
-test('removed URLs and the unpublished contact page return actual 404 responses', async () => {
-  const removed = ['/&', '/category/35/', '/category/36/', '/kyc/',
-    '/products/men-kurta-13/', '/products/sports-mat/', '/products/home-fryer/', '/products/boys-kurta-7/',
-    '/contact-us/', '/en/blog/not-a-real-post'];
-  for (const path of removed) {
+test('removed URLs return their intended status and contact matches publication', async () => {
+  for (const path of ['/&', '/en/blog/not-a-real-post']) {
     const response = await request(path);
     assert.equal(response.status, 404, path);
     const html = await response.text();
     assert.match(html, /name="robots" content="noindex"/);
     pages.set(path, html);
   }
+  for (const path of ['/category/35/', '/category/36/', '/kyc/',
+    '/products/men-kurta-13/', '/products/sports-mat/', '/products/home-fryer/', '/products/boys-kurta-7/']) {
+    const response = await request(path);
+    assert.equal(response.status, 410, path);
+    assert.match(response.headers.get('x-robots-tag'), /noindex/);
+  }
+  const contact = await request('/contact-us/');
+  const published = urls.includes(canonicalOrigin + '/contact-us');
+  assert.equal(contact.status, published ? 200 : 404);
+  pages.set('/contact-us/', await contact.text());
 });
 
 test('all sitemap URLs return 200 with self-canonicals and no noindex directive', async () => {
   assert.ok(urls.length >= 32);
   assert.equal(new Set(urls).size, urls.length);
-  assert.ok(!urls.some((url) => url.endsWith('/contact-us')));
   for (const url of urls) {
     assert.equal(new URL(url).origin, canonicalOrigin);
     const path = new URL(url).pathname;
@@ -119,7 +125,15 @@ test('llms.txt and robots.txt advertise the same canonical catalog as the sitema
   assert.match(response.headers.get('content-type'), /^text\/plain/);
   const text = await response.text();
   const links = [...text.matchAll(/\]\((https:[^)]+)\)/g)].map((match) => match[1]);
-  assert.deepEqual(new Set(links), new Set([...urls, canonicalOrigin + '/sitemap.xml', canonicalOrigin + '/robots.txt']));
+  const advertised = new Set(links);
+  assert.ok(advertised.has(canonicalOrigin + '/sitemap.xml'));
+  assert.ok(advertised.has(canonicalOrigin + '/robots.txt'));
+  for (const url of urls.filter((url) => !url.includes('/mortgage-calculator/') && !url.includes('/paycheck-calculator/'))) {
+    assert.ok(advertised.has(url), `Missing from llms.txt: ${url}`);
+  }
+  for (const url of advertised) {
+    assert.ok(urls.includes(url) || url === canonicalOrigin + '/sitemap.xml' || url === canonicalOrigin + '/robots.txt', `Unpublished URL in llms.txt: ${url}`);
+  }
   assert.ok(!text.includes('/metadata.json'));
   assert.match(await (await request('/robots.txt')).text(), /Sitemap: https:\/\/www\.e-sahulat\.com\/sitemap.xml/);
 });

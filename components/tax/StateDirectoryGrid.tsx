@@ -69,6 +69,7 @@ export default function StateDirectoryGrid({
               <Link
                 key={state.slug}
                 href={`/tax/paycheck-calculator/${state.slug}`}
+                prefetch={false}
                 className="px-3 py-1 bg-white hover:bg-emerald-600 hover:text-white border border-emerald-200 rounded-lg text-xs font-bold text-emerald-800 transition-colors shadow-2xs"
               >
                 {state.name} ({state.abbr}) &rarr;
@@ -86,6 +87,7 @@ export default function StateDirectoryGrid({
             <Link
               key={state.slug}
               href={`/tax/paycheck-calculator/${state.slug}`}
+              prefetch={false}
               className={`p-3.5 rounded-2xl border transition-all flex flex-col justify-between group ${
                 isCurrent
                   ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-200'
