@@ -53,7 +53,7 @@ export const CONTRIBUTORS: Contributor[] = [
     role: 'Frontend Engineer & Financial UI Systems Developer',
     location: 'Warsaw, Poland',
     bio: 'Frontend engineer specializing in financial component architecture, Tailwind design systems, and Next.js App Router performance. Focuses on high-accuracy client-side calculator algorithms and accessible editorial-grade UI across desktop and mobile devices.',
-    avatar: '/teams/ania-dmitri.png',
+    avatar: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/e_sahulat/ania-dmitri-e771c7b882b08cf7.png',
     tags: [
       'REACT ARCHITECTURE',
       'TAILWIND CSS V4',
@@ -125,7 +125,7 @@ export const CONTRIBUTORS: Contributor[] = [
     role: 'Lead Technical Architect & Systems Engineer',
     location: 'Islamabad, Pakistan',
     bio: 'Full-stack lead architect building high-performance financial calculation suites, reactive state synchronization, and SEO/AEO/GEO generative discovery pipelines.',
-    avatar: '/teams/bilal-ahmed.jpeg',
+    avatar: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/e_sahulat/bilal-ahmed-0d29ae8b1d0c176a.jpeg',
     tags: [
       'FULL-STACK ARCHITECTURE',
       'TYPESCRIPT',
@@ -181,7 +181,7 @@ export const CONTRIBUTORS: Contributor[] = [
     role: 'Financial Advisor & Content Strategist',
     location: 'London, UK',
     bio: 'Dedicated financial strategist specializing in consumer lending analysis, mortgage interest mitigation, tax-advantaged investing (FIRE), and household wealth building.',
-    avatar: '/teams/marcus-thorne.png',
+    avatar: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/e_sahulat/ashaaz-ahmed-0d2b17e1638b4a4b.png',
     tags: [
       'MORTGAGE LENDING',
       'TAX STRATEGY',
@@ -245,7 +245,7 @@ export const CONTRIBUTORS: Contributor[] = [
     role: 'Consumer Credit & Auto Lending Analyst',
     location: 'Chicago, USA',
     bio: 'Financial research analyst specializing in credit score distribution, subprime auto loan underwriting, and vehicle depreciation modeling.',
-    avatar: '/teams/alex-mercer.png',
+    avatar: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/e_sahulat/alexander-john-9000a7ed897503e9.png',
     tags: [
       'AUTO FINANCING',
       'SUBPRIME CREDIT',
@@ -315,7 +315,7 @@ export const CONTRIBUTORS: Contributor[] = [
     role: 'Tax Strategy Analyst & CPA Associate',
     location: 'Toronto, Canada',
     bio: 'Specialist in capital gains tax modeling, cryptocurrency asset distributions, and pre-tax retirement deduction optimization for growth portfolios.',
-    avatar: '/teams/alena-rostova.png',
+    avatar: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/e_sahulat/elena-rostova-3502aec7a8299de9.png',
     tags: [
       'CAPITAL GAINS',
       'CRYPTO TAXATION',
@@ -370,7 +370,7 @@ export const CONTRIBUTORS: Contributor[] = [
     role: 'Credit Risk & Debt Payoff Strategist',
     location: 'San Francisco, USA',
     bio: 'Credit industry researcher tracking promotional 0% APR balance transfer fees, revolving utilization scoring models, and accelerated debt avalanche algorithms.',
-    avatar: '/teams/david-Chen1.png',
+    avatar: 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/e_sahulat/david-chen-cca0f1b041ee03b0.png',
     tags: [
       'CREDIT UTILIZATION',
       'BALANCE TRANSFERS',
