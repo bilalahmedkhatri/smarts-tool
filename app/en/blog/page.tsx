@@ -2,6 +2,9 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import BlogCard from '@/components/BlogCard';
 import { listPosts, normalizePage } from '@/lib/blog/queries';
+import { listCategories } from '@/lib/blog/categories';
+import { BlogUnavailableError } from '@/lib/blog/database';
+import BlogCategoryFilter from '@/components/BlogCategoryFilter';
 import { blogConfig, blogPath } from '@/lib/blog/config';
 import { postView } from '@/lib/blog/adapter';
 
@@ -16,7 +19,11 @@ export const metadata: Metadata = {
 
 export default async function BlogIndexPage({ searchParams }: { searchParams: Promise<{ page?: string; category?: string }> }) {
   const params = await searchParams;
-  const category = typeof params.category === 'string' ? params.category.slice(0, 160) : undefined;
+  const category = typeof params.category === 'string' && params.category.trim() ? params.category.trim().slice(0, 160) : undefined;
+  const categories = await listCategories().catch(error => {
+    if (!(error instanceof BlogUnavailableError)) throw error;
+    return [];
+  });
   const result = await listPosts(blogConfig.defaultLocale, normalizePage(params.page), blogConfig.pageSize, category);
   const pageLink = (page: number) => {
     const query = new URLSearchParams({ page: String(page) });
@@ -54,6 +61,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: Pr
         </p>
       </header>
 
+      <BlogCategoryFilter action={blogConfig.routeBase} categories={categories} selected={category} labels={{ category: 'Category', all: 'All categories', apply: 'Apply' }} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {result.posts.map(postView).map((post) => (
           <BlogCard
