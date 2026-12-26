@@ -43,7 +43,7 @@ const CURRENCY_LOCALES: Record<Currency, string> = {
   AUD: 'en-AU',
 };
 
-export function formatMoney(value: number, settings: Settings): string {
+export function formatMoney(value: number, settings: Settings, fractionDigits = 0): string {
   const { currency, numberFormat, compactNumbers } = settings;
   const locale = numberFormat === 'us' ? 'en-US' : numberFormat === 'eu' ? 'de-DE' : 'en-IN';
 
@@ -62,7 +62,8 @@ export function formatMoney(value: number, settings: Settings): string {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: fractionDigits > 0 && Math.round(safeValue * 100) % 100 !== 0 ? fractionDigits : 0,
+    maximumFractionDigits: fractionDigits,
   }).format(safeValue);
 }
 

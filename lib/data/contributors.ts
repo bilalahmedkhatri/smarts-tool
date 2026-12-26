@@ -145,16 +145,7 @@ export const CONTRIBUTORS: Contributor[] = [
       averageRating: '9.9 / 10',
       tenure: '2 Years',
     },
-    works: [
-      {
-        title: 'Building Modern Financial Calculation Engines in Next.js',
-        href: '/tax/income-tax-calculator',
-        category: 'Engineering & Architecture',
-        publishDate: '2026-11-15',
-        excerpt: 'How client-side computation eliminates server bottlenecks and delivers instant financial insights.',
-        badge: 'Core Architecture',
-      },
-    ],
+    works: [],
     auditedTools: [
       {
         title: 'Salary Tax Calculator 2026',
@@ -334,16 +325,7 @@ export const CONTRIBUTORS: Contributor[] = [
       averageRating: '9.7 / 10',
       tenure: '7 Months',
     },
-    works: [
-      {
-        title: 'Capital Gains Tax Strategies for Stock and Crypto Investors',
-        href: '/tax/capital-gains-tax-calculator',
-        category: 'Tax Strategy',
-        publishDate: '2026-10-25',
-        excerpt: 'Maximizing after-tax returns by understanding qualified dividends and holding periods.',
-        badge: 'Contributor Guide',
-      },
-    ],
+    works: [],
     auditedTools: [
       {
         title: 'Capital Gains Tax Calculator',
@@ -388,16 +370,7 @@ export const CONTRIBUTORS: Contributor[] = [
       averageRating: '9.6 / 10',
       tenure: '9 Months',
     },
-    works: [
-      {
-        title: 'When Is a 0% APR Balance Transfer Card Truly Profitable?',
-        href: '/credit/balance-transfer-calculator',
-        category: 'Credit Cards',
-        publishDate: '2026-11-05',
-        excerpt: 'How to calculate upfront transfer fees against interest saved during promotional windows.',
-        badge: 'Contributor Guide',
-      },
-    ],
+    works: [],
     auditedTools: [
       {
         title: 'Balance Transfer Calculator',

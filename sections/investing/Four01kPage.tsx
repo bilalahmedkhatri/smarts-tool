@@ -6,12 +6,15 @@ import { Four01kResultsView } from './Four01kResults';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
-import investingContent from '@/lib/data/investing-content.json';
-import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
+import { retirementPlanWarnings } from '@/lib/tax/retirement-limits';
+import { retirementProjectionSEO } from '@/lib/tax/retirement-seo';
+import GenericSEO from '@/components/common/GenericSEO';
 
 function Four01kPageContent() {
   const { settings } = useSettings();
   const { inputs, results, updateInputs, isLoaded } = useFour01kCalculator();
+
+  const warning = retirementPlanWarnings(inputs.taxYear, inputs.currentAge, inputs.annualSalary, inputs.contributionPercent, inputs.employerMatchPercent, inputs.employerMatchLimit);
 
   if (!isLoaded) {
     return <div className="min-h-screen flex items-center justify-center text-slate-400 font-bold uppercase tracking-widest animate-pulse">Loading 401(k) Planner...</div>;
@@ -24,14 +27,17 @@ function Four01kPageContent() {
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             401(k) Retirement Planner
           </h1>
-          <p className="text-slate-500 mt-2 font-medium">Project your future wealth based on salary, contributions, and employer matching.</p>
+          <p className="text-slate-500 mt-2 font-medium">Illustrate future account growth in USD based on salary, contributions and employer matching; contribution limits are first-year warnings, not guarantees.</p>
         </div>
 
         <ResponsiveCalculatorLayout
           sidebar={<Four01kSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={<Four01kResultsView results={results} inputs={inputs} />}
+          results={<>
+            {(warning.exceedsEmployee || warning.exceedsPlan || warning.exceedsCompensation) && <p role="status" className="lg:hidden bg-rose-50 text-rose-800 rounded-xl p-4 text-sm">The entered first-year values exceed a general {inputs.taxYear} contribution or compensation limit. This projection is hypothetical; review the input warnings.</p>}
+            <Four01kResultsView results={results} inputs={inputs} />
+          </>}
           seo={!settings.expertMode ? (
-            <GenericSEO content={investingContent as SEOContent} />
+            <GenericSEO content={retirementProjectionSEO} />
           ) : undefined}
         />
       </div>

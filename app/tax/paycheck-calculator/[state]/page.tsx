@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!stateInfo) return { title: 'State Not Found' };
 
   const taxTitlePart = stateInfo.hasIncomeTax
-    ? `${stateInfo.topRate} State Tax & Withholdings`
+    ? `${stateInfo.topRate} State Tax Estimate`
     : '0% State Income Tax';
 
   return {
@@ -65,6 +65,22 @@ export default async function StatePaycheckPage({ params }: Props) {
     estimateStatePaycheck2026({ annualSalary, payFrequency: 26, filingStatus: 'single', stateInfo }),
   );
 
+  const officialSources: Record<string, { label: string; url: string }[]> = {
+    nebraska: [
+      { label: '2026 Nebraska tax calculation schedule', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_calculation_schedule.pdf' },
+      { label: '2026 Nebraska income tax booklet', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_Individual_Income_Tax_Booklet.pdf' },
+      { label: 'Nebraska minimum wage schedule', url: 'https://dol.nebraska.gov/webdocs/getfile/1de74298-7be2-43be-afab-0428b079e287' },
+    ],
+    indiana: [{ label: 'Indiana DOR tax rates', url: 'https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/' }],
+    kentucky: [
+      { label: 'Kentucky 2026 standard deduction', url: 'https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx' },
+      { label: 'Kentucky 2026 tax rate', url: 'https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf' },
+    ],
+    'north-carolina': [
+      { label: 'NC income tax rates', url: 'https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules' },
+      { label: 'NC standard deduction', url: 'https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-standard-deduction-or-north-carolina-itemized-deductions' },
+    ],
+  };
   const howToSteps: HowToStep[] = [
     {
       name: `Enter Your Gross Salary in ${stateInfo.name}`,
@@ -81,7 +97,7 @@ export default async function StatePaycheckPage({ params }: Props) {
     {
       name: `Review ${stateInfo.name} State Income Tax`,
       text: stateInfo.hasIncomeTax
-        ? `Examine state tax deductions based on ${stateInfo.name}'s ${stateInfo.taxType} structure.`
+        ? `Examine state tax deductions for ${stateInfo.name}; actual liabilities may differ.`
         : `${stateInfo.name} imposes 0% personal state income tax, so only federal taxes apply.`,
     },
     {
@@ -142,21 +158,21 @@ export default async function StatePaycheckPage({ params }: Props) {
 
         {/* E-E-A-T Trust Bar */}
         <EditorialTrustBar
-          lastUpdated="November 2026"
+          lastUpdated={['nebraska', 'indiana', 'kentucky', 'north-carolina'].includes(stateInfo.slug) ? "December 2026" : "November 2026"}
           authorName="Elena Rostova"
           authorRole="Tax Strategy Analyst & CPA Associate"
           authorHref="/contributors/elena-rostova"
           reviewerName="Bilal Ahmed"
           reviewerRole="Lead Technical Architect & Systems Engineer"
           reviewerHref="/contributors/bilal-ahmed"
-          benchmarkRule={`Validated for 2026 ${stateInfo.name} Department of Revenue Guidelines`}
+          benchmarkRule="2026 annualized planning estimate — not official payroll withholding"
         />
 
         {/* Interactive Calculator Section */}
         <StatePaycheckInteractive stateInfo={stateInfo} />
         <p className="mt-4 text-sm text-slate-600">
           Estimates annual taxes for one wage earner using the standard deduction and averages them over your pay periods.
-          Actual withholding may differ based on your Form W-4, other income, benefits, and local taxes.
+          State figures are estimates; local/county taxes, individual credits (except the basic Nebraska resident exemption credit), additional state adjustments and employer-specific withholding are not included. Actual withholding may differ based on Form W-4, other income and benefits.
         </p>
 
         {/* State Salary Benchmarks Table */}
@@ -224,6 +240,11 @@ export default async function StatePaycheckPage({ params }: Props) {
             {stateInfo.description}
           </p>
 
+          {officialSources[stateInfo.slug] && (
+            <p className="text-sm text-slate-600">Official references: {officialSources[stateInfo.slug].map((source, index) => (
+              <span key={source.url}>{index > 0 ? '; ' : ''}<a className="underline text-blue-700" href={source.url}>{source.label}</a></span>
+            ))}</p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             {stateInfo.highlights.map((highlight, idx) => (
               <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">

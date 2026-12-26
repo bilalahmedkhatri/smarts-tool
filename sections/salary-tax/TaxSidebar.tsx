@@ -1,10 +1,14 @@
 "use client";
 
-import React from 'react';
-import { DollarSign, Landmark } from 'lucide-react';
+import React, { useId } from 'react';
+import { Landmark } from 'lucide-react';
 import CalculatorInput from '@/components/common/CalculatorInput';
 
+import type { TaxYear } from '@/lib/tax-utils';
+
 interface TaxSidebarProps {
+  taxYear: TaxYear;
+  onTaxYearChange: (val: TaxYear) => void;
   grossSalary: number;
   filingStatus: 'single' | 'married';
   state: string;
@@ -16,6 +20,8 @@ interface TaxSidebarProps {
 }
 
 export default function TaxSidebar({
+  taxYear,
+  onTaxYearChange,
   grossSalary,
   filingStatus,
   state,
@@ -25,6 +31,7 @@ export default function TaxSidebar({
   onStateChange,
   onPreTaxDeductionsChange,
 }: TaxSidebarProps) {
+  const yearId = useId();
   const states = [
     'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida',
     'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine',
@@ -43,12 +50,18 @@ export default function TaxSidebar({
       </div>
 
       <div className="space-y-5">
+        <div className="space-y-2">
+          <label htmlFor={yearId} className="text-[10px] font-black text-slate-400 uppercase tracking-widest block px-1">Tax Year</label>
+          <select id={yearId} value={taxYear} onChange={(event) => onTaxYearChange(Number(event.target.value) as TaxYear)} className="w-full h-11 px-4 bg-slate-50 border-2 border-slate-100 rounded-xl font-bold text-slate-800">
+            {[2025, 2026, 2027].map(year => <option key={year} value={year}>{year}</option>)}
+          </select>
+        </div>
         <CalculatorInput
           label="Gross Annual Salary"
           value={grossSalary}
           onChange={onGrossSalaryChange}
-          icon={<DollarSign className="w-4 h-4" />}
-          suffix="$"
+          suffix="USD"
+          min={0}
         />
 
         <div className="space-y-2">
@@ -72,7 +85,7 @@ export default function TaxSidebar({
                   : 'text-slate-500 hover:text-slate-700'
               }`}
             >
-              Married
+              Married Filing Jointly
             </button>
           </div>
         </div>
@@ -97,18 +110,19 @@ export default function TaxSidebar({
         </div>
 
         <CalculatorInput
-          label="Pre-Tax Deductions (401k, etc.)"
+          label="Income-Tax-Only Pre-Tax Deductions"
           value={preTaxDeductions}
           onChange={onPreTaxDeductionsChange}
-          icon={<DollarSign className="w-4 h-4" />}
-          suffix="$"
-          helpText="Annual total deductions"
+          suffix="USD"
+          min={0}
+          max={grossSalary}
+          helpText="Annual deductions such as traditional 401(k); capped at salary in this estimate."
         />
       </div>
 
       <div className="mt-auto p-4 bg-slate-50 rounded-lg border border-slate-200">
         <p className="text-xs text-slate-500 leading-relaxed italic">
-          *Tax estimates based on 2025 federal tax brackets. State tax is estimated.
+          Federal rates and Social Security cap for {taxYear}. State tax is an illustrative 5% of federal taxable income outside no-wage-tax states, not the actual state rate. One wage earner; no local tax, credits, itemized deductions or actual payroll withholding.
         </p>
       </div>
     </aside>

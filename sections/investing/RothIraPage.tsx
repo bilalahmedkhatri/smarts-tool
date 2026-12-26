@@ -6,8 +6,9 @@ import { RothIraResultsView } from './RothIraResults';
 import ResponsiveCalculatorLayout from '@/components/common/ResponsiveCalculatorLayout';
 import { useSettings } from '@/context/SettingsContext';
 import { Suspense } from 'react';
-import investingContent from '@/lib/data/investing-content.json';
-import GenericSEO, { SEOContent } from '@/components/common/GenericSEO';
+import { iraLimit } from '@/lib/tax/retirement-limits';
+import { retirementProjectionSEO } from '@/lib/tax/retirement-seo';
+import GenericSEO from '@/components/common/GenericSEO';
 
 function RothIraPageContent() {
   const { settings } = useSettings();
@@ -24,14 +25,17 @@ function RothIraPageContent() {
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Roth IRA Calculator
           </h1>
-          <p className="text-slate-500 mt-2 font-medium">Estimate your tax-free retirement growth based on annual contributions and returns.</p>
+          <p className="text-slate-500 mt-2 font-medium">Illustrate retirement growth in USD. Qualified withdrawals may be tax-free; this is not an eligibility or tax calculation.</p>
         </div>
 
         <ResponsiveCalculatorLayout
           sidebar={<RothIraSidebar inputs={inputs} onUpdate={updateInputs} />}
-          results={<RothIraResultsView results={results} retirementAge={inputs.retirementAge} />}
+          results={<>
+            {inputs.annualContribution > iraLimit(inputs.taxYear, inputs.currentAge) && <p role="status" className="lg:hidden bg-rose-50 text-rose-800 rounded-xl p-4 text-sm">The entered contribution exceeds the general {inputs.taxYear} IRA limit. This projection is hypothetical and does not establish eligibility.</p>}
+            <RothIraResultsView results={results} retirementAge={inputs.retirementAge} />
+          </>}
           seo={!settings.expertMode ? (
-            <GenericSEO content={investingContent as SEOContent} />
+            <GenericSEO content={retirementProjectionSEO} />
           ) : undefined}
         />
       </div>

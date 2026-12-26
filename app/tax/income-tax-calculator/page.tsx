@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     question: 'How does the standard deduction affect my taxes?',
-    answer: 'The standard deduction reduces your taxable income. For 2026, it is $15,000 for single filers and $30,000 for married filing jointly, which lowers your overall tax bill.',
+    answer: 'The standard deduction reduces your taxable income. For 2025 it is $15,750 single and $31,500 married filing jointly; for 2026, $16,100 and $32,200; for 2027, $16,600 and $33,200. Eligibility and filing status affect the actual deduction.',
   },
   {
     question: 'Why is my paycheck less than my salary?',
@@ -20,15 +20,15 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Salary Tax Calculator 2025 | Free US Take-Home Pay Estimator',
-  description: 'Calculate your US take-home pay for 2025. Includes federal tax, state tax, Social Security, and Medicare. Get a detailed monthly and bi-weekly breakdown.',
-  keywords: ['salary calculator', 'tax calculator 2025', 'take home pay', 'net income calculator', 'federal tax calculator'],
+  title: 'Salary Tax Calculator 2025–2027 | Free US Take-Home Pay Estimator',
+  description: 'Estimate US take-home pay for 2025, 2026 or 2027 using federal income tax, FICA and illustrative state tax. Get a detailed monthly and bi-weekly breakdown.',
+  keywords: ['salary calculator', 'tax calculator 2025', 'tax calculator 2026', 'tax calculator 2027', 'take home pay', 'net income calculator', 'federal tax calculator'],
   alternates: {
     canonical: '/tax/income-tax-calculator',
   },
   openGraph: {
-    title: 'Salary Tax Calculator 2025 | Free US Take-Home Pay Estimator',
-    description: 'Calculate your US take-home pay for 2025 with our free estimator.',
+    title: 'Salary Tax Calculator 2025–2027 | Free US Take-Home Pay Estimator',
+    description: 'Estimate US take-home pay for 2025, 2026 or 2027 with our free calculator.',
     url: '/tax/income-tax-calculator',
     type: 'website',
   },
@@ -39,7 +39,7 @@ export default function Page() {
     <>
       <CalculatorSchema
         name="Income Tax Calculator"
-        description="Calculate your US take-home pay for 2025 including federal and state taxes."
+        description="Estimate US take-home pay for 2025–2027 using federal rates and simplified state tax."
         url="/tax/income-tax-calculator"
       />
       <TaxPage />

@@ -92,7 +92,7 @@ export default function SettingsPanel() {
           {/* Currency */}
           <SettingRow
             label="Currency"
-            hint="Used in all money calculations"
+            hint="Display currency for supported calculators; US salary and retirement tax-limit tools remain in USD. No exchange conversion."
             icon={<CurrencyIcon className="w-4 h-4" />}
           >
             {(['USD', 'EUR', 'GBP', 'CAD', 'AUD'] as Currency[]).map((c) => (
