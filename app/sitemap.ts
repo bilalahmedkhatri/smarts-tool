@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { canonicalRoutes, SITE_URL } from '@/lib/site-routes';
-import { publishedIndex } from '@/lib/blog/queries';
+import { discoveryPublishedIndex } from '@/lib/discovery-published-index';
 import { blogUrl } from '@/lib/blog/config';
 import { US_STATES_TAX_DATA } from '@/lib/data/us-states-tax-2026';
 import { US_STATES_MORTGAGE_DATA } from '@/lib/data/us-states-mortgage-2026';
@@ -8,7 +8,7 @@ import { US_STATES_MORTGAGE_DATA } from '@/lib/data/us-states-mortgage-2026';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await publishedIndex();
+  const posts = await discoveryPublishedIndex();
   const statePaycheckRoutes = US_STATES_TAX_DATA.map((state) => ({
     url: new URL(`/tax/paycheck-calculator/${state.slug}`, SITE_URL).href,
     changeFrequency: 'monthly' as const,

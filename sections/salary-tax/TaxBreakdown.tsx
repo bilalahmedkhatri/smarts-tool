@@ -2,23 +2,24 @@
 
 import React from 'react';
 import SectionHeader from '@/components/common/SectionHeader';
-import { useSettings } from '@/context/SettingsContext';
+import { formatMoney, useSettings } from '@/context/SettingsContext';
+import type { TaxOutputs } from '@/lib/tax-utils';
 
 interface TaxBreakdownProps {
-  outputs: any;
+  outputs: TaxOutputs;
 }
 
 export default function TaxBreakdown({ outputs }: TaxBreakdownProps) {
-  const { formatMoney } = useSettings();
-  const formatCurrency = formatMoney;
+  const { settings } = useSettings();
+  const formatCurrency = (value: number) => formatMoney(value, { ...settings, currency: 'USD' }, 2);
   const rows = [
     { label: 'Gross Annual Salary', value: outputs.grossSalary, isBold: true },
     { label: 'Pre-Tax Deductions', value: -outputs.preTaxDeductions, color: 'text-rose-500' },
     { label: 'Taxable Income', value: outputs.taxableIncome, isBold: true, indent: false },
     { label: 'Federal Income Tax', value: -outputs.federalTax, color: 'text-rose-500' },
-    { label: 'State Income Tax', value: -outputs.stateTax, color: 'text-rose-500' },
-    { label: 'FICA (Social Security)', value: -outputs.ficaTax * 0.8, color: 'text-rose-500' }, // Approximation for split
-    { label: 'FICA (Medicare)', value: -outputs.ficaTax * 0.2, color: 'text-rose-500' },
+    { label: 'Illustrative State Income Tax', value: -outputs.stateTax, color: 'text-rose-500' },
+    { label: 'FICA (Social Security)', value: -outputs.socialSecurityTax, color: 'text-rose-500' },
+    { label: 'FICA (Medicare including additional tax)', value: -outputs.medicareTax, color: 'text-rose-500' },
     { label: 'Total Net Pay (Annual)', value: outputs.netPay, isBold: true, isTotal: true },
   ];
 

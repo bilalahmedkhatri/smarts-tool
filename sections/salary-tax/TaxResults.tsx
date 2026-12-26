@@ -2,18 +2,19 @@
 
 import React from 'react';
 import ResultCard from '@/components/common/ResultCard';
-import { useSettings } from '@/context/SettingsContext';
+import { formatMoney, useSettings } from '@/context/SettingsContext';
+import type { TaxOutputs } from '@/lib/tax-utils';
 
 interface TaxResultsProps {
-  outputs: any;
+  outputs: TaxOutputs;
 }
 
 export default function TaxResults({ outputs }: TaxResultsProps) {
-  const { formatMoney } = useSettings();
-  const formatCurrency = formatMoney;
+  const { settings } = useSettings();
+  const formatCurrency = (value: number) => formatMoney(value, { ...settings, currency: 'USD' }, 2);
   const taxBreakdown = [
     { name: 'Federal Income Tax', value: outputs.federalTax, color: '#2563eb' },
-    { name: 'State Income Tax', value: outputs.stateTax, color: '#818cf8' },
+    { name: 'Illustrative State Income Tax', value: outputs.stateTax, color: '#818cf8' },
     { name: 'FICA (Social Security & Medicare)', value: outputs.ficaTax, color: '#7dd3fc' },
   ];
 
@@ -52,7 +53,7 @@ export default function TaxResults({ outputs }: TaxResultsProps) {
                   className="h-full rounded-full"
                   style={{
                     backgroundColor: item.color,
-                    width: `${(item.value / outputs.grossSalary) * 100}%`
+                    width: `${outputs.grossSalary > 0 ? (item.value / outputs.grossSalary) * 100 : 0}%`
                   }}
                 ></div>
               </div>

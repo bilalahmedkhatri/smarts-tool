@@ -25,7 +25,7 @@ export const canonicalRoutes = [
   { path: '/credit/balance-transfer-calculator', title: 'Balance Transfer Calculator', priority: 0.8 },
   { path: '/credit/credit-score-loan-calculator', title: 'Loan Calculator by Credit Score', priority: 0.8 },
   { path: '/credit/credit-utilization-calculator', title: 'Credit Utilization Calculator', priority: 0.8 },
-  { path: '/tax/income-tax-calculator', title: 'Salary Tax Calculator 2026', priority: 0.9 },
+  { path: '/tax/income-tax-calculator', title: 'Salary Tax Calculator 2025–2027', priority: 0.9 },
   { path: '/tax/capital-gains-tax-calculator', title: 'Capital Gains Tax Calculator', priority: 0.8 },
   { path: '/tax/paycheck-calculator', title: 'Paycheck Calculator', priority: 0.8 },
   { path: '/investing/retirement-calculator', title: 'Retirement Calculator', priority: 0.9 },

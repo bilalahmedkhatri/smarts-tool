@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import type { StateTaxInfo } from '@/lib/data/us-states-tax-2026';
-import { estimateStatePaycheck2026, type PaycheckFilingStatus } from '@/lib/tax/state-paycheck-2026';
+import { estimateStatePaycheck, supports2027, reviewedTopRate, type PaycheckYear, type PaycheckFilingStatus } from '@/lib/tax/state-paycheck-2026';
 import CalculatorInput from '@/components/common/CalculatorInput';
 import ResultCard from '@/components/common/ResultCard';
 import { ShieldCheck, CheckCircle2, TrendingUp, DollarSign, Percent, ArrowRight } from 'lucide-react';
@@ -13,13 +13,15 @@ interface StatePaycheckInteractiveProps {
 }
 
 export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInteractiveProps) {
+  const [taxYear, setTaxYear] = useState<PaycheckYear>(2026);
+  const has2027 = supports2027(stateInfo.slug);
   const [annualSalary, setAnnualSalary] = useState<number>(75000);
   const [payFrequency, setPayFrequency] = useState<number>(26); // Bi-weekly
   const [filingStatus, setFilingStatus] = useState<PaycheckFilingStatus>('single');
 
   const calculations = useMemo(
-    () => estimateStatePaycheck2026({ annualSalary, payFrequency, filingStatus, stateInfo }),
-    [annualSalary, payFrequency, filingStatus, stateInfo],
+    () => estimateStatePaycheck({ annualSalary, payFrequency, filingStatus, stateInfo, taxYear }),
+    [annualSalary, payFrequency, filingStatus, stateInfo, taxYear],
   );
 
   return (
@@ -30,10 +32,16 @@ export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInt
         <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
           <h2 className="text-xl font-black text-slate-900 flex items-center justify-between">
             <span>{stateInfo.name} Paycheck Inputs</span>
-            <span className="text-xs px-2.5 py-1 bg-blue-50 text-blue-700 font-bold rounded-lg">2026</span>
+            <span className="text-xs px-2.5 py-1 bg-blue-50 text-blue-700 font-bold rounded-lg">{taxYear}</span>
           </h2>
 
           <div className="space-y-4">
+            {has2027 && <label className="block text-xs font-bold text-slate-700">Tax year
+              <select aria-label="Tax year" value={taxYear} onChange={e => setTaxYear(Number(e.target.value) as PaycheckYear)}
+                className="block w-full mt-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm">
+                <option value={2026}>2026</option><option value={2027}>2027</option>
+              </select>
+            </label>}
             <CalculatorInput
               label="Gross Annual Salary ($)"
               value={annualSalary}
@@ -89,6 +97,7 @@ export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInt
             </div>
           </div>
 
+          <p className="text-xs text-slate-600">Annual planning estimate for {taxYear}, not exact withholding. Excludes county/local taxes, dependents, extra deductions and state-specific credits except basic Nebraska personal exemptions. Nebraska 2027 uses the official estimated-tax worksheet, not final filing instructions.</p>
           {/* State Tax Rule Highlight Box */}
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-600 space-y-2">
             <div className="flex items-center gap-2 font-bold text-slate-900">
@@ -96,10 +105,10 @@ export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInt
               <span>{stateInfo.name} Tax Profile</span>
             </div>
             <p>
-              <strong>Tax Structure:</strong> {stateInfo.taxType} (Top Rate: {stateInfo.topRate})
+              <strong>Tax Structure:</strong> {stateInfo.taxType} (Top Rate: {reviewedTopRate(stateInfo.slug, taxYear) ?? stateInfo.topRate})
             </p>
             <p>
-              <strong>State Minimum Wage:</strong> {stateInfo.minimumWage}
+              <strong>State Minimum Wage (2026 reference):</strong> {stateInfo.minimumWage}
             </p>
           </div>
         </div>

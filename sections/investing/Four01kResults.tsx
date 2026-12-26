@@ -3,7 +3,7 @@
 import ResultCard from '@/components/common/ResultCard';
 import SectionHeader from '@/components/common/SectionHeader';
 import { Four01kResults, Four01kInputs } from '@/hooks/useFour01kCalculator';
-import { useSettings } from '@/context/SettingsContext';
+import { formatMoney as formatWithSettings, useSettings } from '@/context/SettingsContext';
 import { PiggyBank, Building2, TrendingUp, Target } from 'lucide-react';
 import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
@@ -13,7 +13,8 @@ interface Four01kResultsViewProps {
 }
 
 export function Four01kResultsView({ results, inputs }: Four01kResultsViewProps) {
-  const { formatMoney } = useSettings();
+  const { settings } = useSettings();
+  const formatMoney = (value: number) => formatWithSettings(value, { ...settings, currency: 'USD' });
 
   const employerRatio = results.totalEmployerContributions > 0
     ? ((results.totalEmployerContributions / results.balance) * 100).toFixed(0)

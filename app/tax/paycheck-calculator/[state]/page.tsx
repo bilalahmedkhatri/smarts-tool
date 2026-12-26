@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { US_STATES_TAX_DATA, getStateTaxInfo } from '@/lib/data/us-states-tax-2026';
-import { estimateStatePaycheck2026 } from '@/lib/tax/state-paycheck-2026';
+import { estimateStatePaycheck2026, supports2027 } from '@/lib/tax/state-paycheck-2026';
 import StatePaycheckInteractive from '@/components/tax/StatePaycheckInteractive';
 import StateDirectoryGrid from '@/components/tax/StateDirectoryGrid';
 import EditorialTrustBar from '@/components/EditorialTrustBar';
@@ -29,13 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stateInfo = getStateTaxInfo(slug);
   if (!stateInfo) return { title: 'State Not Found' };
 
+  const years = supports2027(slug) ? "2026–2027" : "2026";
   const taxTitlePart = stateInfo.hasIncomeTax
-    ? `${stateInfo.topRate} State Tax & Withholdings`
+    ? supports2027(slug) ? "State Tax Estimate" : `${stateInfo.topRate} State Tax Estimate`
     : '0% State Income Tax';
 
   return {
-    title: `${stateInfo.name} Paycheck Calculator (2026) – Take-Home Pay & ${taxTitlePart}`,
-    description: `Calculate your take-home pay in ${stateInfo.name} for 2026. Estimates federal income tax, FICA, ${stateInfo.name} state income tax (${stateInfo.taxType}), and pay frequency deductions.`,
+    title: `${stateInfo.name} Paycheck Calculator (${years}) – Take-Home Pay & ${taxTitlePart}`,
+    description: `Calculate your take-home pay in ${stateInfo.name} for ${years}. Estimates federal income tax, FICA, ${stateInfo.name} state income tax (${stateInfo.taxType}), and pay frequency deductions.`,
     keywords: [
       `${stateInfo.name.toLowerCase()} paycheck calculator`,
       `${stateInfo.name.toLowerCase()} take home pay`,
@@ -48,8 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `/tax/paycheck-calculator/${stateInfo.slug}`,
     },
     openGraph: {
-      title: `${stateInfo.name} Paycheck Calculator (2026) – Take-Home Pay`,
-      description: `Free 2026 paycheck calculator for ${stateInfo.name}. Estimate your net salary after estimated federal income tax, FICA, and state income tax.`,
+      title: `${stateInfo.name} Paycheck Calculator (${years}) – Take-Home Pay`,
+      description: `Free ${years} paycheck calculator for ${stateInfo.name}. Estimate your net salary after estimated federal income tax, FICA, and state income tax.`,
       url: `/tax/paycheck-calculator/${stateInfo.slug}`,
       type: 'website',
     },
@@ -61,10 +62,31 @@ export default async function StatePaycheckPage({ params }: Props) {
   const stateInfo = getStateTaxInfo(slug);
   if (!stateInfo) notFound();
 
+  const years = supports2027(slug) ? "2026–2027" : "2026";
   const salaryScenarios = [50_000, 75_000, 100_000, 150_000].map((annualSalary) =>
     estimateStatePaycheck2026({ annualSalary, payFrequency: 26, filingStatus: 'single', stateInfo }),
   );
 
+  const officialSources: Record<string, { label: string; url: string }[]> = {
+    nebraska: [
+      { label: '2027 Nebraska estimated tax worksheet', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n-es.pdf' },
+      { label: '2026 Nebraska tax calculation schedule', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_calculation_schedule.pdf' },
+      { label: '2026 Nebraska income tax booklet', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_Individual_Income_Tax_Booklet.pdf' },
+      { label: 'Nebraska minimum wage schedule', url: 'https://dol.nebraska.gov/webdocs/getfile/1de74298-7be2-43be-afab-0428b079e287' },
+    ],
+    indiana: [{ label: 'Indiana DOR tax rates', url: 'https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/' }],
+    kentucky: [
+      { label: 'Kentucky 2027 standard deduction', url: 'https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx' },
+      { label: 'Kentucky 2027 withholding formula', url: 'https://revenue.ky.gov/Forms/2027%20Withholding%20Comp%20Formula%2042A003%20TCF.pdf' },
+      { label: 'Kentucky 2026 standard deduction', url: 'https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx' },
+      { label: 'Kentucky 2026 tax rate', url: 'https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf' },
+    ],
+    'north-carolina': [
+      { label: 'NC enacted tax schedule (G.S. 105-153.7)', url: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.7.html' },
+      { label: 'NC income tax rates', url: 'https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules' },
+      { label: 'NC standard deduction', url: 'https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-standard-deduction-or-north-carolina-itemized-deductions' },
+    ],
+  };
   const howToSteps: HowToStep[] = [
     {
       name: `Enter Your Gross Salary in ${stateInfo.name}`,
@@ -76,12 +98,12 @@ export default async function StatePaycheckPage({ params }: Props) {
     },
     {
       name: 'Choose Tax Filing Status',
-      text: 'Select Single or Married Filing Jointly to apply correct 2026 standard deductions.',
+      text: 'Select Single or Married Filing Jointly to apply the selected-year deductions.',
     },
     {
       name: `Review ${stateInfo.name} State Income Tax`,
       text: stateInfo.hasIncomeTax
-        ? `Examine state tax deductions based on ${stateInfo.name}'s ${stateInfo.taxType} structure.`
+        ? `Examine state tax deductions for ${stateInfo.name}; actual liabilities may differ.`
         : `${stateInfo.name} imposes 0% personal state income tax, so only federal taxes apply.`,
     },
     {
@@ -125,7 +147,7 @@ export default async function StatePaycheckPage({ params }: Props) {
             </span>
             <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider ${!stateInfo.hasIncomeTax ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-800'
               }`}>
-              {stateInfo.taxType} ({stateInfo.topRate})
+              {stateInfo.taxType} ({stateInfo.topRate} in 2026)
             </span>
             <span className="px-3 py-1 bg-slate-100 text-slate-600 rounded-lg text-xs font-bold">
               Min. Wage: {stateInfo.minimumWage}
@@ -133,30 +155,30 @@ export default async function StatePaycheckPage({ params }: Props) {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-            {stateInfo.name} Paycheck Calculator (2026)
+            {stateInfo.name} Paycheck Calculator ({years})
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed font-medium">
-            Estimate your take-home pay in {stateInfo.name}. Factoring in federal tax brackets, FICA contributions (Social Security &amp; Medicare), and {stateInfo.name} state tax rules for 2026.
+            Estimate your take-home pay in {stateInfo.name}. Factoring in federal tax brackets, FICA contributions (Social Security &amp; Medicare), and {stateInfo.name} state tax rules for {years}.
           </p>
         </div>
 
         {/* E-E-A-T Trust Bar */}
         <EditorialTrustBar
-          lastUpdated="November 2026"
+          lastUpdated={['nebraska', 'indiana', 'kentucky', 'north-carolina'].includes(stateInfo.slug) ? "December 2026" : "November 2026"}
           authorName="Elena Rostova"
           authorRole="Tax Strategy Analyst & CPA Associate"
           authorHref="/contributors/elena-rostova"
           reviewerName="Bilal Ahmed"
           reviewerRole="Lead Technical Architect & Systems Engineer"
           reviewerHref="/contributors/bilal-ahmed"
-          benchmarkRule={`Validated for 2026 ${stateInfo.name} Department of Revenue Guidelines`}
+          benchmarkRule={`${years} annualized planning estimate — not official payroll withholding`}
         />
 
         {/* Interactive Calculator Section */}
         <StatePaycheckInteractive stateInfo={stateInfo} />
         <p className="mt-4 text-sm text-slate-600">
           Estimates annual taxes for one wage earner using the standard deduction and averages them over your pay periods.
-          Actual withholding may differ based on your Form W-4, other income, benefits, and local taxes.
+          State figures are estimates; local/county taxes, individual credits (except the basic Nebraska resident exemption credit), additional state adjustments and employer-specific withholding are not included. Actual withholding may differ based on Form W-4, other income and benefits.
         </p>
 
         {/* State Salary Benchmarks Table */}
@@ -224,6 +246,11 @@ export default async function StatePaycheckPage({ params }: Props) {
             {stateInfo.description}
           </p>
 
+          {officialSources[stateInfo.slug] && (
+            <p className="text-sm text-slate-600">Official references: {officialSources[stateInfo.slug].map((source, index) => (
+              <span key={source.url}>{index > 0 ? '; ' : ''}<a className="underline text-blue-700" href={source.url}>{source.label}</a></span>
+            ))}</p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             {stateInfo.highlights.map((highlight, idx) => (
               <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">

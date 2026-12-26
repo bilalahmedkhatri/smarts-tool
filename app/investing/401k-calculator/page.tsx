@@ -6,12 +6,12 @@ import RelatedCalculators from '@/components/RelatedCalculators';
 
 const faqs = [
   {
-    question: 'What is the 401k contribution limit for 2026?',
-    answer: 'The 2026 401k contribution limit is $23,500 ($31,000 if you are 50+). Check the IRS website for the latest annual limits.',
+    question: 'What is the 401(k) contribution limit for 2026 and 2027?',
+    answer: 'For most 401(k)s, the employee deferral limit is $24,500 in 2026 and $25,500 in 2027. Eligible age 50+ totals are $32,500 and $34,000; eligible ages 60–63 totals are $35,750 and $37,250. Employer contributions are separate; total annual additions limits (excluding eligible catch-up) are $72,000 and $75,000, subject to compensation and plan rules.',
   },
   {
     question: 'Should I choose a Roth or Traditional 401k?',
-    answer: 'Choose Roth if you expect to be in a higher tax bracket in retirement. Choose Traditional if you want upfront tax deductions. Our calculator can model both scenarios.',
+    answer: 'Traditional and Roth 401(k) contributions have different tax treatment. The calculator illustrates account growth, not the taxes or eligibility of either option.',
   },
   {
     question: 'Can I borrow from my 401k?',

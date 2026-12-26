@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useCallback, useEffect } from 'react';
+import { defaultRetirementYear, type RetirementYear } from '@/lib/tax/retirement-limits';
 
 export interface RothIraInputs {
+  taxYear: RetirementYear;
   currentAge: number;
   retirementAge: number;
   currentBalance: number;
@@ -18,6 +20,7 @@ export interface RothIraResults {
 }
 
 const DEFAULT_INPUTS: RothIraInputs = {
+  taxYear: 2026,
   currentAge: 0,
   retirementAge: 0,
   currentBalance: 0,
@@ -34,6 +37,7 @@ export function useRothIraCalculator() {
     years: 0,
   });
   const [isLoaded, setIsLoaded] = useState(true);
+  useEffect(() => { setInputs(prev => ({ ...prev, taxYear: defaultRetirementYear() })); }, []);
 
   const calculate = useCallback((vals: RothIraInputs) => {
     const years = Math.max(0, vals.retirementAge - vals.currentAge);

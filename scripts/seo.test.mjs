@@ -128,12 +128,14 @@ test('llms.txt advertises published canonical pages and robots.txt lists the sit
   const advertised = new Set(links);
   assert.ok(advertised.has(canonicalOrigin + '/sitemap.xml'));
   assert.ok(advertised.has(canonicalOrigin + '/robots.txt'));
-  for (const url of urls.filter((url) => !url.includes('/mortgage-calculator/') && !url.includes('/paycheck-calculator/'))) {
+  for (const url of urls) {
     assert.ok(advertised.has(url), `Missing from llms.txt: ${url}`);
   }
   for (const url of advertised) {
     assert.ok(urls.includes(url) || url === canonicalOrigin + '/sitemap.xml' || url === canonicalOrigin + '/robots.txt', `Unpublished URL in llms.txt: ${url}`);
   }
+  assert.equal(links.length, advertised.size, 'Duplicate llms.txt links');
+  assert.match(text, /\[Salary Tax Calculator 2025–2027\]/);
   assert.ok(!text.includes('/metadata.json'));
   assert.match(await (await request('/robots.txt')).text(), /Sitemap: https:\/\/www\.e-sahulat\.com\/sitemap.xml/);
 });

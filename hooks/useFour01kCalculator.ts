@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useCallback, useEffect } from 'react';
+import { defaultRetirementYear, type RetirementYear } from '@/lib/tax/retirement-limits';
 
 export interface Four01kInputs {
+  taxYear: RetirementYear;
   currentAge: number;
   retirementAge: number;
   currentBalance: number;
@@ -22,6 +24,7 @@ export interface Four01kResults {
 }
 
 const DEFAULT_INPUTS: Four01kInputs = {
+  taxYear: 2026,
   currentAge: 0,
   retirementAge: 0,
   currentBalance: 0,
@@ -42,6 +45,7 @@ export function useFour01kCalculator() {
     totalGrowth: 0,
   });
   const [isLoaded, setIsLoaded] = useState(true);
+  useEffect(() => { setInputs(prev => ({ ...prev, taxYear: defaultRetirementYear() })); }, []);
 
   const calculate = useCallback((vals: Four01kInputs) => {
     let balance = vals.currentBalance;
