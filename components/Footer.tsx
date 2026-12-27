@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { verifiedContact } from '@/lib/site-contact';
 
 const FOOTER_SECTIONS = [
@@ -55,6 +56,13 @@ const FOOTER_SECTIONS = [
   }
 ];
 
+const SOCIAL_LINKS = [
+  { href: 'https://www.facebook.com/profile.php?id=61598365220544', label: 'Facebook', icon: Facebook },
+  { href: 'https://www.linkedin.com/company/e-sahulat/', label: 'LinkedIn', icon: Linkedin },
+  { href: 'https://www.youtube.com/', label: 'YouTube', icon: Youtube },
+  { href: 'https://www.instagram.com/', label: 'Instagram', icon: Instagram },
+];
+
 export default function Footer() {
   const [city, setCity] = useState<string | null>(null);
 
@@ -93,6 +101,19 @@ export default function Footer() {
               Premium financial tools designed for precision and ease of use.
               Helping you make smarter decisions with data-driven insights.
             </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Social media links">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[20px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors"
+                >
+                  <social.icon aria-hidden="true" className="inline-block w-4 h-4 mr-1.5 align-[-3px]" strokeWidth={2.25} />
+                </a>
+              ))}
+            </div>
             {/* Conditional Location Section - Only renders when city is resolved client-side */}
             {city && (
               <div className="pt-4">
