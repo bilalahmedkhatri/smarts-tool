@@ -78,11 +78,11 @@ export const US_STATES_TAX_DATA: StateTaxInfo[] = [
     taxType: 'Graduated Brackets',
     topRate: '13.30%',
     estimatedEffectiveRate: 0.048,
-    minimumWage: '$16.50/hr',
+    minimumWage: '$16.90/hr',
     standardDeductionSingle: 5540,
     description: 'California imposes progressive tax brackets from 1% up to 13.3% for high earners, alongside mandatory State Disability Insurance (SDI) deductions.',
-    highlights: ['Graduated rates from 1% to 12.3% plus 1% Mental Health surtax over $1M', 'Mandatory 1.1% SDI payroll withholding with no wage cap', 'High state minimum wage of $16.50/hr'],
-    faqs: [{ question: 'What payroll taxes are unique to California paychecks?', answer: 'California workers pay State Disability Insurance (SDI) at roughly 1.1% on all wage earnings with no maximum limit.' }]
+    highlights: ['Graduated rates from 1% to 12.3% plus 1% Mental Health surtax over $1M', '2026 SDI withholding is 1.3% with no wage cap; excluded from this estimate', 'General statewide minimum wage: $16.90/hr in 2026; $17.40/hr from January 1, 2027 (local and industry exceptions)'],
+    faqs: [{ question: 'What payroll taxes are unique to California paychecks?', answer: 'Covered California employees generally pay SDI withholding of 1.3% in 2026 (1.4% in 2027), with no taxable wage cap. This calculator excludes SDI; actual take-home pay may be lower.' }]
   },
   {
     slug: 'colorado',

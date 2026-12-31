@@ -2,7 +2,7 @@
 
 import CalculatorInput from '@/components/common/CalculatorInput';
 import { PaycheckInputs } from '@/hooks/usePaycheckCalculator';
-import { DollarSign, Calendar, FileText } from 'lucide-react';
+import { DollarSign } from 'lucide-react';
 
 interface PaycheckSidebarProps {
   inputs: PaycheckInputs;
@@ -61,6 +61,15 @@ export function PaycheckSidebar({ inputs, onUpdate }: PaycheckSidebarProps) {
             <p className="text-xs text-slate-500 font-medium">Your filing status</p>
           </div>
 
+          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">Tax year
+            <select aria-label="Tax year" value={inputs.taxYear}
+              onChange={e => onUpdate({ taxYear: e.target.value === '2027' ? 2027 : 2026 })}
+              className="block w-full mt-2 bg-slate-100 rounded-xl p-3 text-sm">
+              <option value={2026}>2026</option>
+              <option value={2027}>2027</option>
+            </select>
+          </label>
+
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
               Filing Status
@@ -93,7 +102,7 @@ export function PaycheckSidebar({ inputs, onUpdate }: PaycheckSidebarProps) {
 
       <div className="mt-4 p-4 bg-blue-50 border border-blue-100 rounded-xl">
         <p className="text-xs text-blue-700 leading-relaxed font-medium">
-          <strong>Note:</strong> This calculator provides a simplified estimate. Actual withholdings depend on your W-4 elections, state taxes, and other deductions.
+          <strong>Note:</strong> Annual federal planning estimate for one wage earner using the standard deduction. State and local taxes, credits, benefits and other payroll deductions are excluded. Actual withholding depends on Form W-4 and employer payroll calculations.
         </p>
       </div>
     </aside>

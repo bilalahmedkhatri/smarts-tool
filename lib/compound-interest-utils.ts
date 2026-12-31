@@ -29,42 +29,43 @@ const FREQ_MAP: Record<CompoundingFrequency, number> = {
   annually: 1,
 };
 
-export function calculateCompoundInterest(inputs: CompoundInterestInputs): CompoundInterestResults {
-  const { initialInvestment, monthlyContribution, interestRate, years, compoundingFrequency } = inputs;
-  const r = interestRate / 100;
-  const n = FREQ_MAP[compoundingFrequency];
+const finite = (value: number, fallback = 0) => Number.isFinite(value) ? value : fallback;
+const cents = (value: number) => Math.round(value * 100) / 100;
 
-  const yearlyBreakdown: YearData[] = [];
+export function normalizeCompoundInputs(inputs: CompoundInterestInputs): CompoundInterestInputs {
+  return {
+    initialInvestment: Math.max(0, finite(inputs.initialInvestment)),
+    monthlyContribution: Math.max(0, finite(inputs.monthlyContribution)),
+    interestRate: Math.min(100, Math.max(0, finite(inputs.interestRate))),
+    years: Math.min(50, Math.max(0, Math.floor(finite(inputs.years)))),
+    compoundingFrequency: Object.prototype.hasOwnProperty.call(FREQ_MAP, inputs.compoundingFrequency) ? inputs.compoundingFrequency : 'monthly',
+  };
+}
+
+export function calculateCompoundInterest(raw: CompoundInterestInputs): CompoundInterestResults {
+  const { initialInvestment, monthlyContribution, interestRate, years, compoundingFrequency } = normalizeCompoundInputs(raw);
+  const n = FREQ_MAP[compoundingFrequency];
+  // Equivalent monthly rate derived from nominal annual rate and selected frequency.
+  // Deposits occur at each month's end; nonmonthly crediting is an approximation.
+  const monthlyRate = Math.expm1(Math.log1p(interestRate / 100 / n) * n / 12);
   let currentBalance = initialInvestment;
   let totalContrib = initialInvestment;
-
-  yearlyBreakdown.push({
-    year: 0,
-    balance: initialInvestment,
-    totalContributions: initialInvestment,
-    totalInterest: 0,
+  const snapshot = (year: number): YearData => ({
+    year, balance: cents(currentBalance), totalContributions: cents(totalContrib),
+    totalInterest: cents(currentBalance - totalContrib),
   });
-
+  const yearlyBreakdown = [snapshot(0)];
   for (let year = 1; year <= years; year++) {
     for (let month = 1; month <= 12; month++) {
-      currentBalance += monthlyContribution;
+      currentBalance = currentBalance * (1 + monthlyRate) + monthlyContribution;
       totalContrib += monthlyContribution;
     }
-    const annualMultiplier = Math.pow(1 + r / n, n);
-    currentBalance *= annualMultiplier;
-
-    yearlyBreakdown.push({
-      year,
-      balance: Math.round(currentBalance),
-      totalContributions: Math.round(totalContrib),
-      totalInterest: Math.round(currentBalance - totalContrib),
-    });
+    yearlyBreakdown.push(snapshot(year));
   }
-
   return {
-    endBalance: Math.round(currentBalance),
-    totalContributions: Math.round(totalContrib),
-    totalInterest: Math.round(currentBalance - totalContrib),
+    endBalance: cents(currentBalance),
+    totalContributions: cents(totalContrib),
+    totalInterest: cents(currentBalance - totalContrib),
     yearlyBreakdown,
   };
 }

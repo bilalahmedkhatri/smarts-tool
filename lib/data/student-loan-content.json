@@ -3,7 +3,7 @@
   "seo": {
     "_id": "06_STUDENT_LOAN_SEO",
     "metaTitle": "Student Loan Payoff & Forgiveness Calculators 2026",
-    "metaDescription": "Optimize your student debt strategy with our 2026 calculators. Estimate SAVE plan payments, PSLF timelines, and refinance savings with real-time interest analysis.",
+    "metaDescription": "Estimate student loan payoff, conditional PSLF or IBR projections, and refinancing costs. Check current federal repayment options.",
     "keywords": [
       "student loan forgiveness calculator",
       "SAVE plan calculator student loans",
@@ -43,12 +43,12 @@
     {
       "_id": "SEC_01",
       "title": "Winning the Student Debt Game in 2026",
-      "content": "The landscape of federal student loans has shifted dramatically as we enter 2026. With the SAVE plan now fully implemented, 'interest subsidy' is the term you need to know. For many, your balance will no longer grow even if your payment is $0, provided you're on a qualifying IDR plan. Our suite of tools helps you navigate whether you should stay in the federal safety net or seek lower private rates via refinancing-a move that depends entirely on your specific career trajectory and risk tolerance."
+      "content": "A federal court order ended SAVE in March 2026. RAP became available in July 2026; repayment options depend on loan type and disbursement date. Use Federal Student Aid to confirm eligibility and payment terms before comparing any forgiveness or refinancing scenarios."
     },
     {
       "_id": "SEC_02",
       "title": "PSLF: The 120-Payment Sprint",
-      "content": "Public Service Loan Forgiveness (PSLF) remains the gold standard for debt discharge in 2026. The key is strict documentation. Every month you work for a government or non-profit counts toward your 120-payment goal. Use our PSLF estimator to track your exact discharge date and ensure your IDR payments are as low as legally possible, maximizing the 'forgiven' portion of your debt."
+      "content": "PSLF may discharge the remaining eligible Direct Loan balance after 120 qualifying payments while employed full-time by a qualifying employer. Confirm your credited payments and repayment plan using the official PSLF Help Tool."
     }
   ],
   "proTips": [
@@ -60,7 +60,7 @@
     {
       "_id": "TIP_02",
       "tag": "Refi-Danger",
-      "text": "Never refinance federal loans into private ones until you've calculated your potential forgiveness value. Once you go private, you lose all federal protections, including the SAVE plan interest subsidies."
+      "text": "Refinancing federal loans into private loans generally removes federal repayment and forgiveness protections. Compare eligibility and costs before refinancing."
     }
   ],
   "faqs": [
@@ -72,17 +72,17 @@
     {
       "_id": "FAQ_02",
       "question": "Are forgiven student loans taxable?",
-      "answer": "Under current federal law (through 2025), forgiven federal student loans are not considered taxable income at the federal level. However, some states may still tax the forgiven amount. PSLF has always been federally tax-free."
+      "answer": "The broad temporary federal exclusion expired at the end of 2025. PSLF remains federally tax-free; other discharges may be taxable, depending on the program and applicable law. State rules can differ."
     },
     {
       "_id": "FAQ_03",
-      "question": "How does the SAVE plan calculator work?",
-      "answer": "The SAVE plan calculator uses your discretionary income and family size to estimate your monthly payment, often resulting in $0 payments for lower earners."
+      "question": "Is the SAVE plan still available?",
+      "answer": "No. A federal court order ended SAVE in March 2026. Use the Federal Student Aid Loan Simulator to compare plans available for your loans."
     },
     {
       "_id": "FAQ_04",
       "question": "Can I calculate my PSLF forgiveness date?",
-      "answer": "Yes, our PSLF calculator helps you track your 120 qualifying payments and estimates the remaining balance that will be forgiven tax-free."
+      "answer": "A conditional projection can estimate the remaining months and balance using your confirmed qualifying payment count. Check your official count and eligibility with Federal Student Aid."
     }
   ]
 }

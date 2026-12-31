@@ -1,33 +1,19 @@
 "use client";
 
 import { useState, useCallback } from 'react';
-import { ForgivenessInputs, ForgivenessResults, calculateForgiveness } from '../lib/student-loan-utils';
+import { ForgivenessInputs, calculateForgiveness } from '../lib/student-loan-utils';
 
 const DEFAULT_INPUTS: ForgivenessInputs = {
-  loanBalance: 0,
-  interestRate: 0,
-  annualIncome: 0,
-  familySize: 0,
-  state: 'conus',
-  plan: 'SAVE',
+  loanBalance: 0, interestRate: 0, monthlyPayment: 0,
+  qualifyingPayments: 0, plan: 'PSLF', confirmed: false,
 };
 
 export function useStudentLoanForgiveness() {
   const [inputs, setInputs] = useState<ForgivenessInputs>(DEFAULT_INPUTS);
-  const [results, setResults] = useState<ForgivenessResults>(calculateForgiveness(DEFAULT_INPUTS));
-
   const updateInputs = useCallback((updates: Partial<ForgivenessInputs>) => {
-    setInputs(prev => {
-      const next = { ...prev, ...updates };
-      setResults(calculateForgiveness(next));
-      return next;
-    });
+    setInputs(prev => ({ ...prev, ...updates,
+      confirmed: updates.confirmed ?? false,
+    }));
   }, []);
-
-  return {
-    inputs,
-    results,
-    updateInputs,
-    isLoaded: true,
-  };
+  return { inputs, results: calculateForgiveness(inputs), updateInputs, isLoaded: true };
 }

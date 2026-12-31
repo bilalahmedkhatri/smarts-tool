@@ -98,6 +98,7 @@ export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInt
           </div>
 
           <p className="text-xs text-slate-600">Annual planning estimate for {taxYear}, not exact withholding. Excludes county/local taxes, dependents, extra deductions and state-specific credits except basic Nebraska personal exemptions. Nebraska 2027 uses the official estimated-tax worksheet, not final filing instructions.</p>
+          {stateInfo.slug === 'california' && <p className="text-xs text-slate-600">California SDI is not included in the calculation.</p>}
           {/* State Tax Rule Highlight Box */}
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-600 space-y-2">
             <div className="flex items-center gap-2 font-bold text-slate-900">
@@ -117,7 +118,7 @@ export default function StatePaycheckInteractive({ stateInfo }: StatePaycheckInt
         <div className="lg:col-span-7 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <ResultCard
-              label={`${stateInfo.abbr} Net Pay Per Check`}
+              label={`${stateInfo.abbr} Estimated Net Pay Per Check`}
               value={`$${calculations.netPerPaycheck.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
               highlight
             />

@@ -35,7 +35,7 @@ export function CompoundInterestSidebar({ inputs, onUpdate }: CompoundInterestSi
         />
 
         <CalculatorInput
-          label="Monthly Contribution"
+          label="Monthly Contribution (end of month)"
           value={inputs.monthlyContribution}
           onChange={(v) => onUpdate({ monthlyContribution: v })}
           icon={<PlusCircle className="w-4 h-4" />}
@@ -45,7 +45,7 @@ export function CompoundInterestSidebar({ inputs, onUpdate }: CompoundInterestSi
 
         <div className="grid grid-cols-2 gap-4">
           <CalculatorInput
-            label="Interest Rate"
+            label="Nominal Annual Interest Rate"
             value={inputs.interestRate}
             onChange={(v) => onUpdate({ interestRate: v })}
             icon={<Percent className="w-4 h-4" />}
@@ -88,7 +88,7 @@ export function CompoundInterestSidebar({ inputs, onUpdate }: CompoundInterestSi
 
       <div className="mt-4 p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
         <p className="text-xs text-indigo-700 leading-relaxed font-medium">
-          <strong>Pro Tip:</strong> Higher compounding frequency generates more returns over time. Compare daily vs annual to see the difference.
+          <strong>Pro Tip:</strong> Deposits are made at each month end. For daily, quarterly and annual compounding, the calculator uses an equivalent monthly growth rate. Projections exclude taxes, fees and inflation.
         </p>
       </div>
     </aside>

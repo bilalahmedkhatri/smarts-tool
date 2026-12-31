@@ -1,11 +1,10 @@
-import { TAX_TABLES } from '../tax-utils';
+import { estimateFederalWageTaxes } from '../tax-utils';
 import type { StateTaxInfo } from '../data/us-states-tax-2026';
 
 export type PaycheckFilingStatus = 'single' | 'married';
 type StateTaxInputs = Pick<StateTaxInfo, 'hasIncomeTax' | 'standardDeductionSingle' | 'estimatedEffectiveRate'> & Partial<Pick<StateTaxInfo, 'slug'>>;
 
 export type PaycheckYear = 2026 | 2027;
-const rates = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37] as const;
 const reviewedRates = {
   nebraska: { 2026: '4.55%', 2027: '3.99%' },
   indiana: { 2026: '2.95%', 2027: '2.90%' },
@@ -35,20 +34,9 @@ export function estimateStatePaycheck({
   const gross = Number.isFinite(annualSalary) ? Math.max(0, annualSalary) : 0;
   const frequency = Number.isInteger(payFrequency) && payFrequency > 0 ? payFrequency : 26;
   if (taxYear === 2027 && !supports2027(stateInfo.slug)) throw new Error("2027 is not reviewed for this state");
-  const table = TAX_TABLES[taxYear];
-  const federalTaxable = Math.max(0, gross - table.deduction[filingStatus]);
-  const limits = table.brackets[filingStatus];
-  const federalTax = rates.reduce((tax, rate, i) => {
-    const floor = i === 0 ? 0 : limits[i - 1];
-    const ceiling = limits[i] ?? Infinity;
-    return tax + Math.max(0, Math.min(federalTaxable, ceiling) - floor) * rate;
-  }, 0);
-
-  const socialSecurityTax = Math.min(gross, table.wageBase) * 0.062;
-  const medicareTax = gross * 0.0145;
-  // Estimate final liability, not employer withholding: https://www.irs.gov/taxtopics/tc560
-  const additionalMedicareTax = Math.max(0, gross - (filingStatus === 'married' ? 250_000 : 200_000)) * 0.009;
-  const fica = socialSecurityTax + medicareTax + additionalMedicareTax;
+  const { taxableIncome: federalTaxable, federalTax, socialSecurityTax,
+    regularMedicareTax: medicareTax, additionalMedicareTax, ficaTax: fica } =
+    estimateFederalWageTaxes({ grossSalary: gross, filingStatus, taxYear, preTaxDeductions: 0 });
 
   // Four reviewed 2026 state schedules; remaining states retain illustrative estimates.
   // Resident employee wages only. Local taxes and other adjustments/credits excluded.

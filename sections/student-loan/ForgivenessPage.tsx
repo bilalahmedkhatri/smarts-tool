@@ -25,7 +25,7 @@ function ForgivenessPageContent() {
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Student Loan Forgiveness Calculator
           </h1>
-          <p className="text-slate-500 mt-2 font-medium">Estimate your payments and potential discharge amount under SAVE, PSLF, and IDR plans.</p>
+          <p className="text-slate-500 mt-2 font-medium">Project the remaining balance under confirmed PSLF or IBR terms. This tool does not determine eligibility.</p>
         </div>
 
         <ResponsiveCalculatorLayout
@@ -35,7 +35,7 @@ function ForgivenessPageContent() {
               <SectionHeader
                 title="Forgiveness Estimation"
                 subtitle="Project your path to debt freedom"
-                description="Determine how much you might have forgiven through federal programs like Public Service Loan Forgiveness (PSLF) or Income-Driven Repayment (IDR) plans like SAVE."
+                description="Model a fixed-payment scenario using your confirmed program terms. For personalized payment amounts, use the official Federal Student Aid Loan Simulator."
               />
               <ForgivenessResultsView results={results} />
             </div>

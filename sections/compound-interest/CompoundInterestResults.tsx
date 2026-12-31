@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import type { CompoundInterestResults as IResults, CompoundInterestInputs } from '../../lib/compound-interest-utils';
 import ResultCard from '../../components/common/ResultCard';
 import SectionHeader from '../../components/common/SectionHeader';
-import { useSettings } from '@/context/SettingsContext';
+import { useSettings, formatMoney as formatWithSettings } from '@/context/SettingsContext';
 import { TrendingUp, Coins, BarChart3, Timer } from 'lucide-react';
 import AffiliateRecommendation from '@/components/AffiliateRecommendation';
 
@@ -31,7 +31,8 @@ interface CompoundInterestResultsProps {
 }
 
 export function CompoundInterestResults({ results, inputs }: CompoundInterestResultsProps) {
-  const { formatMoney } = useSettings();
+  const { settings } = useSettings();
+  const formatMoney = (value: number) => formatWithSettings(value, settings, 2);
 
   const growthMultiple = results.totalContributions > 0
     ? (results.endBalance / results.totalContributions).toFixed(1)
@@ -48,6 +49,7 @@ export function CompoundInterestResults({ results, inputs }: CompoundInterestRes
         subtitle={`${inputs.initialInvestment.toLocaleString()} initial investment · ${inputs.monthlyContribution.toLocaleString()}/month · ${inputs.interestRate}% · ${inputs.years} years · ${inputs.compoundingFrequency} compounding`}
       />
 
+      <p className="text-sm text-slate-600">Monthly deposits are modeled at month end using an equivalent monthly return for the selected compounding frequency. Returns are illustrative and exclude fees, taxes and inflation.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <ResultCard
           label="End Balance"
@@ -110,7 +112,7 @@ export function CompoundInterestResults({ results, inputs }: CompoundInterestRes
               </p>
             </div>
             <div className="text-left sm:text-right shrink-0">
-              <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Free Money Earned</p>
+              <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Projected Interest Earned</p>
               <p className="text-3xl font-bold text-emerald-400">{formatMoney(results.totalInterest)}</p>
             </div>
           </div>

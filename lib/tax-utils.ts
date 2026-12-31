@@ -70,8 +70,8 @@ export function nonnegative(value: number): number {
   return Number.isFinite(value) ? Math.max(0, value) : 0;
 }
 
-/** Simplified annual liability estimate for one wage earner, not Form W-4 withholding. */
-export function calculateTax(inputs: TaxInputs): TaxOutputs {
+/** Shared annual federal wage-tax estimate, not Form W-4 withholding. */
+export function estimateFederalWageTaxes(inputs: Omit<TaxInputs, 'state'>) {
   const grossSalary = nonnegative(inputs.grossSalary);
   const filingStatus = inputs.filingStatus === 'married' ? 'married' : 'single';
   const preTaxDeductions = Math.min(grossSalary, nonnegative(inputs.preTaxDeductions));
@@ -86,9 +86,18 @@ export function calculateTax(inputs: TaxInputs): TaxOutputs {
   // Modeled deductions reduce income-tax wages only (e.g. traditional 401(k)).
   // Additional Medicare estimates annual liability, not employer withholding.
   const socialSecurityTax = Math.min(grossSalary, table.wageBase) * 0.062;
-  const medicareTax = grossSalary * 0.0145 +
-    Math.max(0, grossSalary - (filingStatus === 'married' ? 250000 : 200000)) * 0.009;
+  const regularMedicareTax = grossSalary * 0.0145;
+  const additionalMedicareTax = Math.max(0, grossSalary - (filingStatus === 'married' ? 250000 : 200000)) * 0.009;
+  const medicareTax = regularMedicareTax + additionalMedicareTax;
   const ficaTax = socialSecurityTax + medicareTax;
+  return { grossSalary, taxableIncome, preTaxDeductions, federalTax, socialSecurityTax,
+    regularMedicareTax, additionalMedicareTax, medicareTax, ficaTax };
+}
+
+/** Simplified annual liability estimate for one wage earner, not Form W-4 withholding. */
+export function calculateTax(inputs: TaxInputs): TaxOutputs {
+  const { grossSalary, taxableIncome, preTaxDeductions, federalTax, socialSecurityTax,
+    medicareTax, ficaTax } = estimateFederalWageTaxes(inputs);
   // An illustrative 5% allowance, not a state-specific rate or tax return.
   const stateTax = noTaxStates.has(inputs.state) ? 0 : taxableIncome * 0.05;
   const totalTax = federalTax + ficaTax + stateTax;

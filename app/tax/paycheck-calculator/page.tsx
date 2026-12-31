@@ -7,41 +7,41 @@ import TaxRelatedCalculators from '@/components/TaxRelatedCalculators';
 
 const faqs = [
   {
-    question: 'How much should I withhold from my paycheck in 2026?',
-    answer: 'Use our paycheck calculator to estimate your exact withholding obligations based on 2026 standard deductions. Withholding too little means a tax bill on Tax Day, while withholding too much gives the IRS an interest-free loan.',
+    question: 'Is this an exact paycheck withholding calculator?',
+    answer: 'No. It estimates annual federal income tax and FICA for one wage earner, divided by payment frequency. Actual employer withholding depends on Form W-4, payroll rules and other deductions.',
   },
   {
-    question: 'What mandatory deductions show up on every US paycheck?',
-    answer: 'Standard deductions include Federal Income Tax, State Income Tax (in states with an income tax), Social Security (6.2% up to the statutory wage base), and Medicare (1.45% on all earnings, plus 0.9% for high earners).',
+    question: 'What payroll taxes may apply to a US paycheck?',
+    answer: 'Federal income tax, Social Security and Medicare generally apply to covered wages. State and local taxes and other deductions may also apply. Additional Medicare liability depends on filing status and wages; employer withholding follows separate rules.',
   },
   {
     question: 'Why does take-home pay vary so dramatically by state?',
-    answer: 'Nine states (including Texas, Florida, Nevada, and Washington) impose 0% personal state income tax on wages, while states like California and New York have top marginal rates exceeding 10%. On an $80,000 salary, state taxes can create a $3,500 to $5,000 difference in annual net take-home pay.',
+    answer: 'State and local taxes and other deductions vary by location. This federal-only calculator excludes those amounts; use the separate state pages for reviewed state estimates.',
   },
   {
     question: 'What is the difference between bi-weekly and semi-monthly pay periods?',
-    answer: 'Bi-weekly pay schedules occur every two weeks, resulting in 26 paychecks per year and two months with three paychecks. Semi-monthly schedules occur twice per month (typically on the 15th and last day), resulting in exactly 24 paychecks per year.',
+    answer: 'Biweekly schedules usually have 26 checks per year (occasionally 27). The calculator uses 26. Semimonthly schedules have 24 checks per year.',
   },
 ];
 
 export const metadata: Metadata = {
-  title: 'Paycheck Calculator (2026) – Salary Take-Home & 50-State Tax Estimate',
-  description: 'Calculate net take-home pay, federal withholdings, FICA, and state income tax deductions for all 50 US states. Free 2026 paycheck calculator.',
+  title: 'Paycheck Calculator (2026–2027) – Federal Take-Home Estimate',
+  description: 'Estimate take-home pay after federal income tax and FICA for 2026 or 2027. State and local taxes are excluded; separate state calculators are linked.',
   keywords: [
     'paycheck calculator',
-    'salary after tax 2026',
+    'salary after tax 2026', 'salary after tax 2027',
     'take home pay calculator',
     'net pay estimator',
     'biweekly paycheck calculator',
     'state paycheck calculator',
-    '2026 tax withholding'
+    'federal paycheck estimate'
   ],
   alternates: {
     canonical: '/tax/paycheck-calculator',
   },
   openGraph: {
-    title: 'Paycheck Calculator (2026) – Salary Take-Home & 50-State Tax Estimate',
-    description: 'Calculate net take-home pay, federal withholdings, FICA, and state income tax deductions for all 50 US states.',
+    title: 'Paycheck Calculator (2026–2027) – Federal Take-Home Estimate',
+    description: 'Estimate federal income tax and FICA for 2026 or 2027, before state/local taxes.',
     url: '/tax/paycheck-calculator',
     type: 'website',
   },
@@ -52,7 +52,7 @@ export default function Page() {
     <>
       <CalculatorSchema
         name="Paycheck Calculator"
-        description="Estimate your paycheck after federal taxes, FICA deductions, and state tax withholdings."
+        description="Estimate annual federal income tax and FICA averaged over pay periods; excludes state and local taxes."
         url="/tax/paycheck-calculator"
       />
       <FaqSchema faqs={faqs} />

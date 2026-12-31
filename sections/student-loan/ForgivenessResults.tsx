@@ -2,76 +2,28 @@
 
 import { ForgivenessResults } from '../../lib/student-loan-utils';
 import ResultCard from '../../components/common/ResultCard';
-import { Gift, Calendar, Wallet } from 'lucide-react';
-import { useSettings } from '@/context/SettingsContext';
-import CurrencyIcon from '@/components/common/CurrencyIcon';
 
-interface ForgivenessResultsViewProps {
-  results: ForgivenessResults;
-}
-
-export function ForgivenessResultsView({ results }: ForgivenessResultsViewProps) {
-  const { formatMoney } = useSettings();
-  const formatCurrency = formatMoney;
-
+export function ForgivenessResultsView({ results }: { results: ForgivenessResults | null }) {
+  const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <ResultCard
-          label="Estimated Monthly Payment"
-          value={formatCurrency(results.monthlyPayment)}
-          icon={<Wallet className="w-5 h-5 text-blue-600" />}
-          description="Based on your discretionary income"
-          color="blue"
-        />
-        <ResultCard
-          label="Total Amount to be Paid"
-          value={formatCurrency(results.totalPaid)}
-          icon={<CurrencyIcon className="w-5 h-5 text-amber-600" />}
-          description="Sum of all payments until forgiveness"
-          color="amber"
-        />
-        <ResultCard
-          label="Amount Forgiven"
-          value={formatCurrency(results.amountForgiven)}
-          icon={<Gift className="w-5 h-5 text-emerald-600" />}
-          description="Estimated balance remaining at discharge"
-          color="emerald"
-        />
-        <ResultCard
-          label="Time to Forgiveness"
-          value={`${results.monthsToForgiveness / 12} Years`}
-          icon={<Calendar className="w-5 h-5 text-indigo-600" />}
-          description="Required period of qualifying payments"
-          color="indigo"
-        />
+    <div className="space-y-6">
+      <div className="rounded-2xl bg-blue-50 border border-blue-100 p-5 text-sm text-blue-900">
+        <strong>Illustrative estimate only.</strong> Assumes one loan, no existing unpaid interest, constant monthly payments, interest accrued monthly on principal, no interest subsidy, capitalization or fees. Actual payments, interest and eligibility may change; potential taxes on discharge are not included. Confirm your eligibility and payment count with Federal Student Aid or your servicer.
       </div>
-
-      {results.amountForgiven > 0 ? (
-        <div className="bg-emerald-50 border-2 border-emerald-100 rounded-3xl p-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 p-4 opacity-10">
-            <Gift className="w-32 h-32 text-emerald-600 rotate-12" />
-          </div>
-          <div className="relative z-10">
-            <h3 className="text-emerald-900 font-black text-xl mb-4 flex items-center gap-2">
-              <Gift className="w-6 h-6" />
-              High Forgiveness Potential
-            </h3>
-            <p className="text-emerald-800 font-medium max-w-2xl">
-              Based on your current income and loan balance, you are on track to have <strong>{formatCurrency(results.amountForgiven)}</strong> of your debt forgiven after {results.monthsToForgiveness / 12} years of qualifying payments.
-            </p>
-          </div>
+      {!results ? (
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 text-slate-600">
+          Enter a positive principal balance and valid repayment details, then confirm the terms to see a projection.
         </div>
       ) : (
-        <div className="bg-slate-50 border-2 border-slate-100 rounded-3xl p-8">
-          <h3 className="text-slate-900 font-black text-xl mb-4 flex items-center gap-2">
-            <CurrencyIcon className="w-6 h-6" />
-            Full Payoff Likely
-          </h3>
-          <p className="text-slate-600 font-medium max-w-2xl">
-            Based on your income, your calculated monthly payments are high enough that you will likely pay off your balance in full before reaching the forgiveness threshold.
-          </p>
-        </div>
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ResultCard label="Assumed monthly payment" value={money(results.monthlyPayment)} />
+            <ResultCard label="Projected payments from today" value={money(results.totalPaid)} />
+            <ResultCard label="Potential remaining balance at discharge" value={money(results.amountForgiven)} highlight />
+            <ResultCard label={results.amountForgiven > 0 ? "Remaining qualifying payment months" : "Projected payoff months"} value={String(results.amountForgiven > 0 ? results.monthsToForgiveness : results.monthsProjected)} />
+          </div>
+          <p className="text-sm text-slate-600">{results.amountForgiven > 0 ? 'This is the projected balance if all remaining payments qualify; it is not an approved forgiveness amount.' : 'Under these assumptions, the projected balance is fully repaid by the end of the qualifying period.'}</p>
+        </>
       )}
     </div>
   );

@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     question: 'How is short-term capital gains tax different?',
-    answer: 'Short-term gains (assets held less than a year) are taxed as ordinary income at your regular tax rate, which can be up to 37%.',
+    answer: 'Short-term gains (assets held one year or less) are taxed as ordinary income at your regular tax rate, which can be up to 37%.',
   },
   {
     question: 'Can I offset capital gains with capital losses?',
@@ -20,8 +20,8 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Capital Gains Tax Calculator – Investment Tax Estimate 2026',
-  description: 'Estimate taxes owed on stock, crypto, and property capital gains for 2026. Compare short-term vs long-term tax rates and optimize your exit strategy.',
+  title: 'Capital Gains Tax Calculator - Federal Tax Estimate 2026 & 2027',
+  description: 'Estimate additional federal tax on investment gains for 2026 or 2027. Compare short-term and long-term progressive tax rates.',
   keywords: ['capital gains tax calculator', 'stock tax calculator', 'crypto tax estimator', 'investment tax calculator 2026', 'long term capital gains rates'],
   alternates: {
     canonical: '/tax/capital-gains-tax-calculator',

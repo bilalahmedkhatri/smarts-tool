@@ -27,7 +27,7 @@ export function CapitalGainsResultsView({ results }: CapitalGainsResultsViewProp
         <ResultCard
           title="Estimated Tax Owed"
           value={`$${results.taxOwed.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-          description={`At ${results.taxRateApplied}% (${results.taxType})`}
+          description={`${results.taxYear} federal estimate · ${results.taxRateApplied}% effective rate`}
           highlight
         />
         <ResultCard
@@ -41,14 +41,14 @@ export function CapitalGainsResultsView({ results }: CapitalGainsResultsViewProp
         <h3 className="text-xl font-black text-slate-900 mb-6 border-b pb-4">Gain Breakdown</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Unrealized Gain</p>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Realized Gain</p>
             <p className="text-2xl font-black text-slate-900">
               ${results.totalGain.toLocaleString()}
             </p>
             <p className="text-xs text-slate-500 font-medium">Sale Price - Cost Basis</p>
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tax Bracket</p>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Effective Tax Rate on Gain</p>
             <p className="text-2xl font-black text-blue-600">
               {results.taxRateApplied}%
             </p>
@@ -60,11 +60,12 @@ export function CapitalGainsResultsView({ results }: CapitalGainsResultsViewProp
       <div className="mt-8 bg-blue-50 p-6 rounded-3xl border border-blue-100">
         <h3 className="font-black text-blue-900 mb-2 uppercase tracking-tight text-sm flex items-center gap-2">
            <div className="w-1.5 h-4 bg-blue-600 rounded-full" />
-           2026 Crypto & Stock Note
+           Scope and assumptions
         </h3>
         <p className="text-sm text-blue-800 leading-relaxed font-medium">
-          Holding assets for at least 366 days is the most effective tax strategy. In 2026, long-term rates remain significantly lower (often 0% or 15%) compared to short-term ordinary income rates which can reach 37%.
+          Estimate for one ordinary investment sale, using federal taxable income after deductions, excluding the sale and other preferential-rate income. This does not include NIIT, state taxes, collectibles, depreciation recapture, home-sale exclusions, wash sales, other losses or credits. See IRS Topic 409 for details.
         </p>
+        <a className="text-sm underline text-blue-800" href="https://www.irs.gov/taxtopics/tc409">IRS Topic 409: Capital Gains and Losses</a>
       </div>
     </div>
   );

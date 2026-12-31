@@ -6,6 +6,7 @@ import {
   CompoundInterestInputs,
   CompoundInterestResults,
   calculateCompoundInterest,
+  normalizeCompoundInputs,
   CompoundingFrequency,
 } from '../lib/compound-interest-utils';
 
@@ -29,16 +30,17 @@ export function useCompoundInterestCalculator() {
   useEffect(() => {
     const get = (key: string, def: number) => {
       const v = searchParams.get(key);
-      return v !== null ? (parseFloat(v) || 0) : def;
+      const value = v === null || v.trim() === "" ? def : Number(v);
+      return Number.isFinite(value) ? value : def;
     };
 
-    const newInputs: CompoundInterestInputs = {
+    const newInputs = normalizeCompoundInputs({
       initialInvestment: get('ii', DEFAULT_INPUTS.initialInvestment),
       monthlyContribution: get('mc', DEFAULT_INPUTS.monthlyContribution),
       interestRate: get('ir', DEFAULT_INPUTS.interestRate),
       years: get('y', DEFAULT_INPUTS.years),
       compoundingFrequency: (searchParams.get('cf') as CompoundingFrequency) || DEFAULT_INPUTS.compoundingFrequency,
-    };
+    });
 
     setInputs(newInputs);
     setResults(calculateCompoundInterest(newInputs));
@@ -59,7 +61,7 @@ export function useCompoundInterestCalculator() {
   );
 
   const updateInputs = (updates: Partial<CompoundInterestInputs>) => {
-    const nextInputs = { ...inputs, ...updates };
+    const nextInputs = normalizeCompoundInputs({ ...inputs, ...updates });
     setInputs(nextInputs);
     setResults(calculateCompoundInterest(nextInputs));
     updateParams(nextInputs);

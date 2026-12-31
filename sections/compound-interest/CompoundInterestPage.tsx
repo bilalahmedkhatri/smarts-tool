@@ -15,7 +15,7 @@ const seoContent: SEOContent = {
     'Daily, monthly, quarterly, and annual compounding',
     'Year-by-year growth breakdown',
     'Visual chart comparing balance vs contributions',
-    'Inflation-adjusted projections',
+    'End-of-month contributions with nominal return assumptions',
   ],
   educationalSections: [
     {
@@ -26,7 +26,7 @@ const seoContent: SEOContent = {
     {
       title: 'Compounding Frequency: Why It Matters',
       content:
-        'The frequency at which interest compounds has a meaningful impact on your total returns. Daily compounding yields slightly more than monthly, which yields more than quarterly, which yields more than annual compounding. While the differences are small over a single year, they compound (literally) into significant sums over decades. This calculator lets you compare all four frequencies side by side so you can see the impact for yourself.',
+        'The frequency at which interest compounds has a meaningful impact on your total returns. Daily compounding yields slightly more than monthly, which yields more than quarterly, which yields more than annual compounding. While the differences are small over a single year, they compound (literally) into significant sums over decades. This calculator lets you select and compare all four frequencies so you can see the impact for yourself.',
     },
   ],
   proTips: [
@@ -53,7 +53,7 @@ const seoContent: SEOContent = {
     {
       question: 'How do monthly contributions affect compound interest?',
       answer:
-        'Regular monthly contributions dramatically amplify the power of compound interest. Each contribution starts earning returns immediately, and over time, the returns on those contributions compound as well. Consistent contributions are often more impactful than the initial lump sum.',
+        'Regular monthly contributions dramatically amplify the power of compound interest. Each contribution starts earning modeled returns after its end-of-month deposit, and over time, the returns on those contributions compound as well. Consistent contributions are often more impactful than the initial lump sum.',
     },
   ],
 };

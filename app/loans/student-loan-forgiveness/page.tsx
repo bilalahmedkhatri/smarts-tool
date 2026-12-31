@@ -7,7 +7,7 @@ import RelatedCalculators from '@/components/RelatedCalculators';
 const faqs = [
   {
     question: 'What is the current status of the federal SAVE plan in 2026?',
-    answer: 'Following federal court injunctions in 2024 and ongoing legal proceedings, the SAVE (Saving on a Valuable Education) plan implementation was blocked. Borrowers enrolled in SAVE have been placed in administrative forbearance or are transitioning into statutory income-driven repayment plans such as Income-Based Repayment (IBR). Our calculator reflects both standard IBR formulas and legacy benchmarks.',
+    answer: 'A federal court order ended SAVE in March 2026. Borrowers must choose another available repayment plan based on their loan eligibility. The official Federal Student Aid Loan Simulator can help compare available options.',
   },
   {
     question: 'How does Public Service Loan Forgiveness (PSLF) work?',
@@ -19,13 +19,13 @@ const faqs = [
   },
   {
     question: 'Can I qualify for student loan forgiveness under current rules?',
-    answer: 'Eligibility depends on your loan type (federal Direct vs FFEL/Perkins), repayment plan (IBR, ICR, or Standard), and employment status. Use our calculator to model your monthly payments and projected payoff timelines.',
+    answer: 'Eligibility depends on loan type, disbursement dates, repayment plan and, for PSLF, qualifying employment. RAP became available in July 2026. Confirm your eligibility and exact payment amount with Federal Student Aid before using this conditional projection.',
   },
 ];
 
 export const metadata: Metadata = {
   title: 'Student Loan Forgiveness Calculator (2026) | IBR, PSLF & IDR Estimator',
-  description: 'Estimate your monthly payments and potential loan forgiveness under Income-Based Repayment (IBR), PSLF, and IDR plans updated for 2026 tax rules and court injunctions.',
+  description: 'Estimate the remaining student loan balance using confirmed PSLF or IBR payment terms. Learn about the SAVE plan transition and current federal repayment options.',
   keywords: ['student loan forgiveness calculator', 'student loan repayment calculator 2026', 'PSLF estimator', 'IBR calculator', 'student loan taxability 2026'],
   alternates: {
     canonical: '/loans/student-loan-forgiveness',

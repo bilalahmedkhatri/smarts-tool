@@ -25,7 +25,7 @@ function CapitalGainsPageContent() {
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Capital Gains Tax Calculator
           </h1>
-          <p className="text-slate-500 mt-2 font-medium">Estimate your tax liability on stocks, crypto, and real estate sales for 2026.</p>
+          <p className="text-slate-500 mt-2 font-medium">Estimate additional federal income tax on ordinary investment sales for 2026 or 2027.</p>
         </div>
 
         <ResponsiveCalculatorLayout
@@ -35,7 +35,7 @@ function CapitalGainsPageContent() {
               <SectionHeader
                 title="Tax Analysis"
                 subtitle="Optimize your exit strategy"
-                description="Compare short-term vs long-term tax rates to see how much you keep after the IRS takes its share. Factor in your annual income for a precise estimate."
+                description="Compare short-term and long-term federal estimates using progressive tax bands and your ordinary taxable income."
               />
               <CapitalGainsResultsView results={results} />
             </div>

@@ -70,8 +70,17 @@ export function CapitalGainsSidebar({ inputs, onUpdate }: CapitalGainsSidebarPro
             <p className="text-xs text-slate-500 font-medium">Your income and filing status</p>
           </div>
 
+          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+            Tax year
+            <select value={inputs.taxYear} onChange={e => onUpdate({ taxYear: Number(e.target.value) as 2026 | 2027 })} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900">
+              <option value={2026}>2026</option>
+              <option value={2027}>2027</option>
+            </select>
+          </label>
+
           <CalculatorInput
-            label="Annual Taxable Income"
+            label="Ordinary taxable income (excluding this gain)"
+            helpText="After applicable deductions; exclude this sale and other preferential-rate gains."
             value={inputs.taxableIncome}
             onChange={(v) => onUpdate({ taxableIncome: v })}
             icon={<Percent className="w-4 h-4" />}
@@ -111,7 +120,7 @@ export function CapitalGainsSidebar({ inputs, onUpdate }: CapitalGainsSidebarPro
 
       <div className="mt-4 p-4 bg-amber-50 border border-amber-100 rounded-xl">
         <p className="text-xs text-amber-700 leading-relaxed font-medium">
-          <strong>Tax Tip:</strong> Holding assets for more than 1 year qualifies for lower long-term capital gains rates (0%, 15%, or 20%) instead of ordinary income rates.
+          <strong>Tax Tip:</strong> Ordinary investment assets held for more than one year may qualify for lower long-term capital gains rates (0%, 15%, or 20%) instead of ordinary income rates.
         </p>
       </div>
     </aside>

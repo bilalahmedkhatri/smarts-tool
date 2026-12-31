@@ -2,13 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { CreditCardInputs, CreditCardResults, calculateCreditCardPayoff } from '../lib/credit-card-utils';
+import { CreditCardInputs, CreditCardResults, calculateCreditCardPayoff, parseCreditCardInputs, DEFAULT_CREDIT_CARD_INPUTS } from '../lib/credit-card-utils';
 
-const DEFAULT_INPUTS: CreditCardInputs = {
-  balance: 5000,
-  apr: 19.99,
-  monthlyPayment: 250,
-};
+const DEFAULT_INPUTS = DEFAULT_CREDIT_CARD_INPUTS;
 
 export function useCreditCardCalculator() {
   const router = useRouter();
@@ -20,15 +16,7 @@ export function useCreditCardCalculator() {
 
   // Initialize from URL
   useEffect(() => {
-    const b = parseFloat(searchParams.get('b') || '') || DEFAULT_INPUTS.balance;
-    const r = parseFloat(searchParams.get('r') || '') || DEFAULT_INPUTS.apr;
-    const p = parseFloat(searchParams.get('p') || '') || DEFAULT_INPUTS.monthlyPayment;
-
-    const newInputs: CreditCardInputs = {
-      balance: b,
-      apr: r,
-      monthlyPayment: p,
-    };
+    const newInputs = parseCreditCardInputs(searchParams);
 
     setInputs(newInputs);
     setResults(calculateCreditCardPayoff(newInputs));

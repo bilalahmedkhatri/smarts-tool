@@ -68,6 +68,11 @@ export default async function StatePaycheckPage({ params }: Props) {
   );
 
   const officialSources: Record<string, { label: string; url: string }[]> = {
+    california: [
+      { label: 'California minimum wage', url: 'https://www.dir.ca.gov/dlse/Minimum_Wage.htm' },
+      { label: '2027 California wage order', url: 'https://dir.ca.gov/IWC/MW-2027.pdf' },
+      { label: 'California SDI contribution rates', url: 'https://edd.ca.gov/en/payroll_taxes/rates_and_withholding' },
+    ],
     nebraska: [
       { label: '2027 Nebraska estimated tax worksheet', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n-es.pdf' },
       { label: '2026 Nebraska tax calculation schedule', url: 'https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_calculation_schedule.pdf' },
@@ -164,7 +169,7 @@ export default async function StatePaycheckPage({ params }: Props) {
 
         {/* E-E-A-T Trust Bar */}
         <EditorialTrustBar
-          lastUpdated={['nebraska', 'indiana', 'kentucky', 'north-carolina'].includes(stateInfo.slug) ? "December 2026" : "November 2026"}
+          lastUpdated={['nebraska', 'indiana', 'kentucky', 'north-carolina', 'california'].includes(stateInfo.slug) ? "December 2026" : "November 2026"}
           authorName="Elena Rostova"
           authorRole="Tax Strategy Analyst & CPA Associate"
           authorHref="/contributors/elena-rostova"
@@ -178,6 +183,7 @@ export default async function StatePaycheckPage({ params }: Props) {
         <StatePaycheckInteractive stateInfo={stateInfo} />
         <p className="mt-4 text-sm text-slate-600">
           Estimates annual taxes for one wage earner using the standard deduction and averages them over your pay periods.
+          {stateInfo.slug === 'california' && 'California SDI is excluded from this estimate; actual take-home pay may be lower. '}
           State figures are estimates; local/county taxes, individual credits (except the basic Nebraska resident exemption credit), additional state adjustments and employer-specific withholding are not included. Actual withholding may differ based on Form W-4, other income and benefits.
         </p>
 

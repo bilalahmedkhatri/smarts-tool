@@ -86,14 +86,16 @@ export function calculateStudentLoanPayment(inputs: StudentLoanInputs): StudentL
   };
 }
 
-// Forgiveness Utilities
+// Conditional projection only: use payment and qualifying count confirmed by the servicer.
+export type ForgivenessPlan = 'PSLF' | 'IBR20' | 'IBR25';
+
 export interface ForgivenessInputs {
   loanBalance: number;
   interestRate: number;
-  annualIncome: number;
-  familySize: number;
-  state: 'conus' | 'alaska' | 'hawaii';
-  plan: 'PSLF' | 'SAVE' | 'IDR';
+  monthlyPayment: number;
+  qualifyingPayments: number;
+  plan: ForgivenessPlan;
+  confirmed: boolean;
 }
 
 export interface ForgivenessResults {
@@ -101,57 +103,43 @@ export interface ForgivenessResults {
   totalPaid: number;
   amountForgiven: number;
   monthsToForgiveness: number;
+  monthsProjected: number;
 }
 
-export function calculateForgiveness(inputs: ForgivenessInputs): ForgivenessResults {
-  const { loanBalance, annualIncome, familySize, state, plan } = inputs;
-  
-  // Poverty guidelines (approximate 2024 values)
-  const povertyBase = state === 'alaska' ? 18810 : state === 'hawaii' ? 17310 : 15060;
-  const povertyPerPerson = state === 'alaska' ? 6730 : state === 'hawaii' ? 6190 : 5380;
-  const povertyGuideline = povertyBase + (familySize - 1) * povertyPerPerson;
+export const FORGIVENESS_TERMS: Record<ForgivenessPlan, number> = {
+  PSLF: 120, IBR20: 240, IBR25: 300,
+};
 
-  let monthlyPayment = 0;
-  let monthsToForgiveness = 240; // Default for many IDR plans
-
-  if (plan === 'SAVE') {
-    // SAVE plan: 10% of discretionary income (income above 225% of poverty guideline)
-    // NOTE: For undergraduate loans it's 5%, for graduate 10%. We'll assume 10% for simplicity or average.
-    const discretionaryIncome = Math.max(0, annualIncome - (povertyGuideline * 2.25));
-    monthlyPayment = (discretionaryIncome * 0.10) / 12;
-    monthsToForgiveness = 240; // 20 years
-  } else if (plan === 'PSLF') {
-    // PSLF is usually paired with an IDR plan, but forgiveness happens after 120 payments
-    const discretionaryIncome = Math.max(0, annualIncome - (povertyGuideline * 1.5));
-    monthlyPayment = (discretionaryIncome * 0.10) / 12;
-    monthsToForgiveness = 120; // 10 years
-  } else {
-    // Standard IDR (like IBR)
-    const discretionaryIncome = Math.max(0, annualIncome - (povertyGuideline * 1.5));
-    monthlyPayment = (discretionaryIncome * 0.15) / 12;
-    monthsToForgiveness = 300; // 25 years
+export function calculateForgiveness(inputs: ForgivenessInputs): ForgivenessResults | null {
+  const { loanBalance, interestRate, monthlyPayment, qualifyingPayments, plan, confirmed } = inputs;
+  const term = FORGIVENESS_TERMS[plan];
+  if (!confirmed || !term || !Number.isFinite(loanBalance) || loanBalance <= 0 ||
+      !Number.isFinite(interestRate) || interestRate < 0 || interestRate > 100 ||
+      !Number.isFinite(monthlyPayment) || monthlyPayment < 0 ||
+      !Number.isInteger(qualifyingPayments) || qualifyingPayments < 0 || qualifyingPayments > term) {
+    return null;
   }
 
-  const monthlyRate = inputs.interestRate / 100 / 12;
-  let balance = loanBalance;
+  // Single loan, no existing unpaid interest, constant payment and simple interest.
+  // Accrued interest is paid before principal; no subsidy or capitalization is modeled.
+  const monthsToForgiveness = term - qualifyingPayments;
+  let principal = loanBalance;
+  let unpaidInterest = 0;
   let totalPaid = 0;
-
-  for (let i = 0; i < monthsToForgiveness; i++) {
-    const interest = balance * monthlyRate;
-    totalPaid += monthlyPayment;
-    
-    // In SAVE, unpaid interest is subsidized
-    const actualInterestToAdd = plan === 'SAVE' ? Math.min(interest, monthlyPayment) : interest;
-    balance = balance + actualInterestToAdd - monthlyPayment;
-    
-    if (balance < 0) balance = 0;
+  let monthsProjected = 0;
+  while (principal + unpaidInterest > 0.000001 && monthsProjected < monthsToForgiveness) {
+    unpaidInterest += principal * interestRate / 1200;
+    const payment = Math.min(monthlyPayment, principal + unpaidInterest);
+    const interestPaid = Math.min(unpaidInterest, payment);
+    unpaidInterest -= interestPaid;
+    principal = Math.max(0, principal - (payment - interestPaid));
+    totalPaid += payment;
+    monthsProjected++;
   }
-
+  const round = (v: number) => Math.round(v * 100) / 100;
   return {
-    monthlyPayment: Math.round(monthlyPayment * 100) / 100,
-    totalPaid: Math.round(totalPaid * 100) / 100,
-    amountForgiven: Math.round(Math.max(0, balance) * 100) / 100,
-    monthsToForgiveness,
+    monthlyPayment, totalPaid: round(totalPaid),
+    amountForgiven: round(principal + unpaidInterest), monthsToForgiveness, monthsProjected,
   };
 }
 

@@ -43,7 +43,7 @@ export function CreditCardSidebar({ inputs, onUpdate }: CreditCardSidebarProps) 
           onChange={(v) => onUpdate({ monthlyPayment: v })}
           icon={<DollarSign className="w-4 h-4" />}
           suffix="$"
-          min={1}
+          min={0}
           helpText="How much you pay each month"
         />
       </div>

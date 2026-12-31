@@ -1,8 +1,7 @@
 "use client";
 
-import { ForgivenessInputs } from '../../lib/student-loan-utils';
+import { FORGIVENESS_TERMS, ForgivenessInputs, ForgivenessPlan } from '../../lib/student-loan-utils';
 import CalculatorInput from '../../components/common/CalculatorInput';
-import { DollarSign, Percent, Users, MapPin, Briefcase } from 'lucide-react';
 
 interface ForgivenessSidebarProps {
   inputs: ForgivenessInputs;
@@ -11,95 +10,33 @@ interface ForgivenessSidebarProps {
 
 export function ForgivenessSidebar({ inputs, onUpdate }: ForgivenessSidebarProps) {
   return (
-    <aside className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-sm z-10 lg:sticky lg:top-8">
+    <aside className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-sm lg:sticky lg:top-8">
       <div>
-        <h2 className="text-lg font-bold text-slate-800 mb-1">Forgiveness Details</h2>
-        <p className="text-xs text-slate-500 font-medium">Estimate your eligibility and amount</p>
+        <h2 className="text-lg font-bold text-slate-800 mb-1">Forgiveness scenario</h2>
+        <p className="text-xs text-slate-500">Use the repayment amount and count confirmed by your loan servicer.</p>
       </div>
-
-      <div className="flex flex-col gap-5">
-        <CalculatorInput
-          label="Current Loan Balance"
-          value={inputs.loanBalance}
-          onChange={(v) => onUpdate({ loanBalance: v })}
-          icon={<DollarSign className="w-4 h-4" />}
-          suffix="$"
-          min={0}
-        />
-
-        <CalculatorInput
-          label="Interest Rate"
-          value={inputs.interestRate}
-          onChange={(v) => onUpdate({ interestRate: v })}
-          icon={<Percent className="w-4 h-4" />}
-          suffix="%"
-          step="0.1"
-          min={0}
-        />
-
-        <CalculatorInput
-          label="Annual Household Income"
-          value={inputs.annualIncome}
-          onChange={(v) => onUpdate({ annualIncome: v })}
-          icon={<DollarSign className="w-4 h-4" />}
-          suffix="$"
-          min={0}
-        />
-
-        <CalculatorInput
-          label="Family Size"
-          value={inputs.familySize}
-          onChange={(v) => onUpdate({ familySize: v })}
-          icon={<Users className="w-4 h-4" />}
-          min={1}
-          max={20}
-        />
-
-        {/* State Toggle */}
-        <div className="space-y-2">
-          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block px-1">Residence State</label>
-          <div className="flex bg-slate-100 p-1 rounded-xl">
-            {(['conus', 'alaska', 'hawaii'] as const).map((s) => (
-              <button
-                key={s}
-                onClick={() => onUpdate({ state: s })}
-                className={`flex-1 py-2 px-1 rounded-lg text-[10px] font-bold transition-all uppercase tracking-tighter ${
-                  inputs.state === s
-                    ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'
-                }`}
-              >
-                {s === 'conus' ? 'Lower 48' : s.toUpperCase()}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Plan Toggle */}
-        <div className="space-y-2">
-          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block px-1">Repayment Plan</label>
-          <div className="flex flex-wrap gap-2">
-            {(['SAVE', 'PSLF', 'IDR'] as const).map((p) => (
-              <button
-                key={p}
-                onClick={() => onUpdate({ plan: p })}
-                className={`flex-1 min-w-[60px] py-2 px-3 border-2 rounded-xl text-xs font-bold transition-all ${
-                  inputs.plan === p
-                    ? 'border-blue-600 bg-blue-50 text-blue-700'
-                    : 'border-slate-100 hover:border-slate-200 text-slate-500'
-                }`}
-              >
-                {p}
-              </button>
-            ))}
-          </div>
-        </div>
+      <div className="space-y-5">
+        <CalculatorInput id="forgiveness-principal" label="Current principal balance (USD)" value={inputs.loanBalance} onChange={loanBalance => onUpdate({ loanBalance })} min={0} step="0.01" />
+        <CalculatorInput id="forgiveness-rate" label="Annual interest rate (%)" value={inputs.interestRate} onChange={interestRate => onUpdate({ interestRate })} min={0} max={100} step="0.01" />
+        <label className="block text-sm font-bold text-slate-700">
+          Confirmed program
+          <select value={inputs.plan} onChange={e => onUpdate({ plan: e.target.value as ForgivenessPlan, qualifyingPayments: 0 })} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <option value="PSLF">PSLF (120 qualifying payments)</option>
+            <option value="IBR20">Eligible IBR (20 years)</option>
+            <option value="IBR25">Eligible IBR (25 years)</option>
+          </select>
+        </label>
+        <CalculatorInput id="forgiveness-payment" label="Confirmed monthly payment (USD)" value={inputs.monthlyPayment} onChange={monthlyPayment => onUpdate({ monthlyPayment })} min={0} step="0.01" helpText="Use the official amount, including $0 only if confirmed." />
+        <CalculatorInput id="forgiveness-count" label="Qualifying payments already credited" value={inputs.qualifyingPayments} onChange={qualifyingPayments => onUpdate({ qualifyingPayments })} min={0} max={FORGIVENESS_TERMS[inputs.plan]} step={1} />
+        <label className="flex items-start gap-3 text-sm text-slate-700">
+          <input type="checkbox" checked={inputs.confirmed} onChange={e => onUpdate({ confirmed: e.target.checked })} className="mt-1" />
+          <span>I confirmed this program, payment amount and payment count with my servicer. I understand this is only a conditional projection, not an eligibility determination.</span>
+        </label>
       </div>
-
-      <div className="mt-4 p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
-        <p className="text-xs text-indigo-700 leading-relaxed">
-          <strong>SAVE Plan:</strong> The new SAVE plan offers the most generous interest subsidies and lower monthly payments for many.
-        </p>
+      <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-800 space-y-2">
+        <p>SAVE ended by court order in March 2026. RAP and plans with interest subsidies require separate calculations and are not modeled here.</p>
+        <a className="underline font-bold" href="https://studentaid.gov/loan-simulator/">Official Federal Student Aid Loan Simulator</a>
+        <p><a className="underline" href="https://studentaid.gov/articles/save/">SAVE transition guidance</a> · <a className="underline" href="https://studentaid.gov/manage-loans/repayment/plans">Current repayment plans</a></p>
       </div>
     </aside>
   );
